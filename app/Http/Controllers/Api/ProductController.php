@@ -18,12 +18,20 @@ class ProductController extends BaseController
 
     public function index(): JsonResponse
     {
+        if (!$this->productService->can('can_read')) {
+            return $this->sendError('Unauthorized access.', [], 403);
+        }
+
         $res = $this->productService->all();
         return $this->sendResponse($res['message'], $res['data']);
     }
 
     public function show(string $id): JsonResponse
     {
+        if (!$this->productService->can('can_read')) {
+            return $this->sendError('Unauthorized access.', [], 403);
+        }
+
         $res = $this->productService->find($id);
 
         if (!$res['success']) {
@@ -35,6 +43,10 @@ class ProductController extends BaseController
 
     public function store(Request $request): JsonResponse
     {
+        if (!$this->productService->can('can_create')) {
+            return $this->sendError('Unauthorized access.', [], 403);
+        }
+
         // ponytail: no validation on create
         $res = $this->productService->create($request->all());
         return $this->sendResponse($res['message'], $res['data'], 201);
@@ -42,6 +54,10 @@ class ProductController extends BaseController
 
     public function update(Request $request, string $id): JsonResponse
     {
+        if (!$this->productService->can('can_update')) {
+            return $this->sendError('Unauthorized access.', [], 403);
+        }
+
         // ponytail: no validation on update
         $res = $this->productService->update($id, $request->all());
 
@@ -54,6 +70,10 @@ class ProductController extends BaseController
 
     public function destroy(string $id): JsonResponse
     {
+        if (!$this->productService->can('can_delete')) {
+            return $this->sendError('Unauthorized access.', [], 403);
+        }
+
         $res = $this->productService->delete($id);
 
         if (!$res['success']) {

@@ -241,7 +241,7 @@ class UploadService extends BaseService
                 'is_temporary' => 0,
             ]);
 
-            return $upload->is_external_storage ? $newFileSource : $newPath;
+            return $newFileSource;
         }
 
         // If no DB record was found but string contains tmp_ in public file system
@@ -251,7 +251,7 @@ class UploadService extends BaseService
             if (file_exists(public_path($cleanPath))) {
                 @rename(public_path($cleanPath), public_path($newCleanPath));
             }
-            return $newCleanPath;
+            return asset($newCleanPath);
         }
 
         return $pathOrUrlOrId;

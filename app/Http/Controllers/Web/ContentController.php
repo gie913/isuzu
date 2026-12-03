@@ -8,6 +8,7 @@ use App\Services\ContentService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
 class ContentController extends Controller
@@ -28,12 +29,14 @@ class ContentController extends Controller
             abort(403, 'Unauthorized module access.');
         }
 
+        $user = Auth::user();
         $result = $this->contentService->all();
 
         return view('admin.sections.contents.contents_list', [
             'items'       => $result['data'],
             'moduleName'  => $this->contentService->findModuleName(),
             'moduleCode'  => $this->contentService->findModuleCode(),
+            'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->contentService->findModuleCode()),
             'breadcrumbs' => [
                 ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
                 ['name' => 'Contents', 'url' => route('admin.contents.index')],
@@ -50,9 +53,12 @@ class ContentController extends Controller
             abort(403, 'Unauthorized module access.');
         }
 
+        $user = Auth::user();
+
         return view('admin.sections.contents.contents_list_ajax', [
             'moduleName'  => $this->contentService->findModuleName(),
             'moduleCode'  => $this->contentService->findModuleCode(),
+            'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->contentService->findModuleCode()),
             'breadcrumbs' => [
                 ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
                 ['name' => 'Contents', 'url' => route('admin.contents.index')],
@@ -125,18 +131,28 @@ class ContentController extends Controller
   18 => 'total_views',
 );
 
+        $user = Auth::user();
+        $access = ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->contentService->findModuleCode());
+
         $res = $this->contentService->paginate($perPage, $search, $searchColumns, $orderBy, $orderDir);
         $paginator = $res['data'];
 
-        $items = collect($paginator->items())->map(function ($item, $idx) {
+        $items = collect($paginator->items())->map(function ($item, $idx) use ($access) {
             $initials = strtoupper(substr($item->slug ?? 'I', 0, 2));
             $avatarClass = 'ma-' . (($idx % 6) + 1);
 
-            $actionsHtml = '<div class="data-cell-actions" style="justify-content: flex-end;">'
-                . btn_detail(route('admin.contents.show', $item->id), 'View details') . ' '
-                . btn_edit(route('admin.contents.edit', $item->id), 'Edit Content') . ' '
-                . btn_delete(route('admin.contents.destroy', $item->id), null, 'Delete Content', null, $item->slug ?? 'Content')
-                . '</div>';
+            $actionsParts = [];
+            if (!empty($access->can_read)) {
+                $actionsParts[] = btn_detail(route('admin.contents.show', $item->id), 'View details');
+            }
+            if (!empty($access->can_update)) {
+                $actionsParts[] = btn_edit(route('admin.contents.edit', $item->id), 'Edit Content');
+            }
+            if (!empty($access->can_delete)) {
+                $actionsParts[] = btn_delete(route('admin.contents.destroy', $item->id), null, 'Delete Content', null, $item->title ?? 'Content');
+            }
+
+            $actionsHtml = '<div class="data-cell-actions" style="justify-content: flex-end;">' . implode(' ', $actionsParts) . '</div>';
 
             return [
                 'id'           => $item->id,

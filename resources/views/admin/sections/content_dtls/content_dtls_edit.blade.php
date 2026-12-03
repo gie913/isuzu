@@ -16,12 +16,12 @@
             <p class="hero-sub">Update record details for <strong>{{ $item->name ?? 'Record' }}</strong>.</p>
         </div>
         <div class="hero-actions">
-            <a href="{{ route('admin.content_dtls.index') }}" class="btn btn--ghost">
-                {{ __('form.back') }}
-            </a>
             <button type="submit" form="editForm" class="btn btn--primary">
                 {{ __('form.submit') }}
             </button>
+            <a href="{{ route('admin.content_dtls.index') }}" class="btn btn--ghost">
+                {{ __('form.back') }}
+            </a>
         </div>
     </section>
 
@@ -145,9 +145,9 @@
                 </div>
 
                 <div class="form-actions" style="margin-top: 24px;">
-                    <a href="{{ route('admin.content_dtls.index') }}" class="btn btn--ghost">{{ __('form.back') }}</a>
-                    <span class="spacer"></span>
                     <button type="submit" class="btn btn--primary">{{ __('form.submit') }}</button>
+                    <span class="spacer"></span>
+                    <a href="{{ route('admin.content_dtls.index') }}" class="btn btn--ghost">{{ __('form.back') }}</a>
                 </div>
             </form>
         </section>

@@ -17,7 +17,10 @@ class CodeGeneratorCommand extends Command
     protected $signature = 'make:module 
                             {name : The name of the module/entity (e.g. Product, OrderCategory)}
                             {--table= : The database table name (default: pluralized snake_case of name)}
-                            {--label= : The display label for the module (default: headline of name)}';
+                            {--label= : The display label for the module (default: headline of name)}
+                            {--standard=true : Include standard publishing fields (is_published, published_at, published_by, published_by_name) and sticky list columns (default: true)}
+                            {--images= : Comma-separated image field names (e.g. "gambar1,gambar2") (default: null)}
+                            {--file= : Comma-separated file field names (e.g. "file" or "brochure,attachment") (default: null)}';
 
     /**
      * The command description.
@@ -45,32 +48,55 @@ class CodeGeneratorCommand extends Command
         $titleName = $customLabel ? trim($customLabel) : Str::headline($entity);
         $pluralTitle = Str::plural($titleName);
 
+        // Standard mode (default: true)
+        $standardOpt = $this->option('standard');
+        $isStandard = $standardOpt === null ? true : filter_var($standardOpt, FILTER_VALIDATE_BOOLEAN);
+
+        // Images array (comma-separated, default: empty)
+        $imagesOpt = $this->option('images');
+        $imageFields = $imagesOpt
+            ? array_values(array_filter(array_map('trim', explode(',', $imagesOpt))))
+            : [];
+
+        // File array (comma-separated, default: empty)
+        $fileOpt = $this->option('file');
+        $fileFields = $fileOpt
+            ? array_values(array_filter(array_map('trim', explode(',', $fileOpt))))
+            : [];
+
         $this->info("Scaffolding architectural module for: [{$entity}]");
         $this->line("  - Entity / Class : {$entity}");
         $this->line("  - Table Name     : {$tableName}");
         $this->line("  - Module Label   : {$titleName} ({$pluralTitle})");
         $this->line("  - Route / Views  : {$pluralKey}");
+        $this->line("  - Standard Mode  : " . ($isStandard ? 'Yes' : 'No'));
+        if (!empty($imageFields)) {
+            $this->line("  - Image Fields   : " . implode(', ', $imageFields));
+        }
+        if (!empty($fileFields)) {
+            $this->line("  - File Fields    : " . implode(', ', $fileFields));
+        }
 
         // 1. Model
-        $this->generateModel($entity, $tableName);
+        $this->generateModel($entity, $tableName, $isStandard, $imageFields, $fileFields);
 
         // 2. Migration
-        $this->generateMigration($tableName, $entity);
+        $this->generateMigration($tableName, $entity, $isStandard, $imageFields, $fileFields);
 
         // 3. Repository
         $this->generateRepository($entity);
 
         // 4. Service
-        $this->generateService($entity, $pluralTitle);
+        $this->generateService($entity, $pluralTitle, $imageFields, $fileFields);
 
         // 5. Api Controller
         $this->generateApiController($entity, $moduleKey);
 
         // 6. Web Controller
-        $this->generateWebController($entity, $moduleKey, $pluralKey, $titleName, $pluralTitle, $tableName);
+        $this->generateWebController($entity, $moduleKey, $pluralKey, $titleName, $pluralTitle, $tableName, $isStandard);
 
         // 7. Blade Views (List Client, List Ajax, Add, Edit, Detail)
-        $this->generateViews($pluralKey, $titleName, $pluralTitle, $tableName);
+        $this->generateViews($moduleKey, $pluralKey, $titleName, $pluralTitle, $tableName, $isStandard, $imageFields, $fileFields);
 
         // 8. Lang files
         $this->generateLangFiles($moduleKey, $titleName, $pluralTitle);
@@ -86,13 +112,52 @@ class CodeGeneratorCommand extends Command
         return Command::SUCCESS;
     }
 
-    protected function generateModel(string $entity, string $tableName): void
-    {
+    protected function generateModel(
+        string $entity,
+        string $tableName,
+        bool $isStandard = true,
+        array $imageFields = [],
+        array $fileFields = []
+    ): void {
         $path = app_path("Models/{$entity}.php");
         if (File::exists($path)) {
             $this->warn("Model {$entity}.php already exists. Skipping.");
             return;
         }
+
+        $fillableList = ['id', 'name', 'description'];
+        foreach ($imageFields as $img) {
+            if (!in_array($img, $fillableList)) {
+                $fillableList[] = $img;
+            }
+        }
+        foreach ($fileFields as $file) {
+            if (!in_array($file, $fillableList)) {
+                $fillableList[] = $file;
+            }
+        }
+        if ($isStandard) {
+            $fillableList = array_values(array_unique(array_merge($fillableList, [
+                'is_published',
+                'published_at',
+                'published_by',
+                'published_by_name',
+            ])));
+        }
+        $fillableList = array_values(array_unique(array_merge($fillableList, [
+            'is_active',
+            'created_by',
+            'updated_by',
+        ])));
+
+        $fillableStr = implode("\n", array_map(fn($f) => "        '{$f}',", $fillableList));
+
+        $castsLines = ["            'is_active' => 'boolean',"];
+        if ($isStandard) {
+            $castsLines[] = "            'is_published' => 'boolean',";
+            $castsLines[] = "            'published_at' => 'datetime',";
+        }
+        $castsStr = implode("\n", $castsLines);
 
         $content = <<<PHP
 <?php
@@ -113,18 +178,13 @@ class {$entity} extends Model
     public \$incrementing = false;
 
     protected \$fillable = [
-        'id',
-        'name',
-        'description',
-        'is_active',
-        'created_by',
-        'updated_by',
+{$fillableStr}
     ];
 
     protected function casts(): array
     {
         return [
-            'is_active' => 'boolean',
+{$castsStr}
         ];
     }
 
@@ -151,11 +211,31 @@ PHP;
         $this->info("Created: app/Models/{$entity}.php");
     }
 
-    protected function generateMigration(string $tableName, string $entity): void
-    {
+    protected function generateMigration(
+        string $tableName,
+        string $entity,
+        bool $isStandard = true,
+        array $imageFields = [],
+        array $fileFields = []
+    ): void {
         $timestamp = date('Y_m_d_His');
         $fileName = "{$timestamp}_create_{$tableName}_table.php";
         $path = database_path("migrations/{$fileName}");
+
+        $extraColumns = [];
+        foreach ($imageFields as $img) {
+            $extraColumns[] = "                \$table->string('{$img}')->nullable();";
+        }
+        foreach ($fileFields as $file) {
+            $extraColumns[] = "                \$table->string('{$file}')->nullable();";
+        }
+        if ($isStandard) {
+            $extraColumns[] = "                \$table->boolean('is_published')->default(true);";
+            $extraColumns[] = "                \$table->timestamp('published_at')->nullable();";
+            $extraColumns[] = "                \$table->uuid('published_by')->nullable();";
+            $extraColumns[] = "                \$table->string('published_by_name', 200)->nullable();";
+        }
+        $extraColumnsStr = !empty($extraColumns) ? "\n" . implode("\n", $extraColumns) : '';
 
         $content = <<<PHP
 <?php
@@ -172,7 +252,7 @@ return new class extends Migration
             Schema::create('{$tableName}', function (Blueprint \$table) {
                 \$table->uuid('id')->primary();
                 \$table->string('name');
-                \$table->text('description')->nullable();
+                \$table->text('description')->nullable();{$extraColumnsStr}
                 \$table->boolean('is_active')->default(true);
                 \$table->uuid('created_by')->nullable();
                 \$table->uuid('updated_by')->nullable();
@@ -236,8 +316,12 @@ PHP;
         $this->info("Created: app/Repositories/Sql/Sql{$entity}Repository.php");
     }
 
-    protected function generateService(string $entity, string $pluralTitle): void
-    {
+    protected function generateService(
+        string $entity,
+        string $pluralTitle,
+        array $imageFields = [],
+        array $fileFields = []
+    ): void {
         $path = app_path("Services/{$entity}Service.php");
         if (File::exists($path)) {
             $this->warn("Service {$entity}Service.php already exists. Skipping.");
@@ -245,6 +329,46 @@ PHP;
         }
 
         $moduleCode = strtolower(Str::snake($entity));
+        $uploadFields = array_values(array_unique(array_merge($imageFields, $fileFields)));
+
+        $uploadMethods = '';
+        if (!empty($uploadFields)) {
+            $fieldsExport = implode("\n", array_map(fn($f) => "            '{$f}',", $uploadFields));
+            $uploadMethods = <<<PHP
+
+    public function create(array \$data): array
+    {
+        \$uploadService = app(\\App\\Services\\UploadService::class);
+        \$uploadFields = [
+{$fieldsExport}
+        ];
+
+        foreach (\$uploadFields as \$field) {
+            if (isset(\$data[\$field])) {
+                \$data[\$field] = \$uploadService->finalizeUpload(\$data[\$field]);
+            }
+        }
+
+        return parent::create(\$data);
+    }
+
+    public function update(string|int \$id, array \$data): array
+    {
+        \$uploadService = app(\\App\\Services\\UploadService::class);
+        \$uploadFields = [
+{$fieldsExport}
+        ];
+
+        foreach (\$uploadFields as \$field) {
+            if (isset(\$data[\$field])) {
+                \$data[\$field] = \$uploadService->finalizeUpload(\$data[\$field]);
+            }
+        }
+
+        return parent::update(\$id, \$data);
+    }
+PHP;
+        }
 
         $content = <<<PHP
 <?php
@@ -262,7 +386,7 @@ class {$entity}Service extends BaseService
         parent::__construct(\${$entity}Repository);
         \$this->{$entity}Repository = \${$entity}Repository;
     }
-
+{$uploadMethods}
     public function findModuleCode(): string
     {
         return '{$moduleCode}';
@@ -389,7 +513,8 @@ PHP;
         string $pluralKey,
         string $titleName,
         string $pluralTitle,
-        ?string $tableName = null
+        ?string $tableName = null,
+        bool $isStandard = true
     ): void {
         $path = app_path("Http/Controllers/Web/{$entity}Controller.php");
         if (File::exists($path)) {
@@ -409,6 +534,13 @@ PHP;
         if (empty($modelColumns)) {
             $modelColumns = ['name', 'description'];
         }
+        if ($isStandard) {
+            foreach (['is_published', 'published_at', 'published_by_name'] as $pubCol) {
+                if (!in_array($pubCol, $modelColumns)) {
+                    $modelColumns[] = $pubCol;
+                }
+            }
+        }
 
         $allowedSortList = array_values(array_unique(array_merge($modelColumns, ['created_at', 'is_active'])));
         $allowedSortStr = var_export($allowedSortList, true);
@@ -418,7 +550,16 @@ PHP;
         $firstCol = $modelColumns[0] ?? 'name';
         $itemMappingLines = [];
         foreach ($modelColumns as $col) {
-            $itemMappingLines[] = "                '{$col}' => \$item->{$col} ?? '-',";
+            if ($col === 'is_published') {
+                $itemMappingLines[] = "                'is_published' => (bool) \$item->is_published,";
+                $itemMappingLines[] = "                'is_published_html' => \$item->is_published\n"
+                    . "                    ? '<span class=\"badge success dot\">' . (__('general.published') ?? 'Published') . '</span>'\n"
+                    . "                    : '<span class=\"badge dot\" style=\"color:var(--t-light)\">' . (__('general.draft') ?? 'Draft') . '</span>',";
+            } elseif ($col === 'published_at') {
+                $itemMappingLines[] = "                'published_at' => \$item->published_at ? \\Illuminate\\Support\\Carbon::parse(\$item->published_at)->format('Y-m-d H:i') : '-',";
+            } else {
+                $itemMappingLines[] = "                '{$col}' => \$item->{$col} ?? '-',";
+            }
         }
         $itemMappingStr = implode("\n", $itemMappingLines);
 
@@ -674,8 +815,16 @@ PHP;
         $this->info("Created: app/Http/Controllers/Web/{$entity}Controller.php");
     }
 
-    protected function generateViews(string $pluralKey, string $titleName, string $pluralTitle, ?string $tableName = null): void
-    {
+    protected function generateViews(
+        string $moduleKey,
+        string $pluralKey,
+        string $titleName,
+        string $pluralTitle,
+        ?string $tableName = null,
+        bool $isStandard = true,
+        array $imageFields = [],
+        array $fileFields = []
+    ): void {
         $dir = resource_path("views/admin/sections/{$pluralKey}");
         File::ensureDirectoryExists($dir);
 
@@ -693,14 +842,38 @@ PHP;
             $formColumns = ['name', 'description'];
         }
 
+        // Append explicitly requested image & file fields
+        foreach ($imageFields as $img) {
+            if (!in_array($img, $formColumns)) {
+                $formColumns[] = $img;
+            }
+        }
+        foreach ($fileFields as $file) {
+            if (!in_array($file, $formColumns)) {
+                $formColumns[] = $file;
+            }
+        }
+
+        // Append standard publishing fields if standard mode is enabled
+        if ($isStandard) {
+            foreach (['is_published', 'published_at', 'published_by', 'published_by_name'] as $pubCol) {
+                if (!in_array($pubCol, $formColumns)) {
+                    $formColumns[] = $pubCol;
+                }
+            }
+        }
+
+        // Columns for list views (exclude published_by UUID)
+        $listColumns = array_values(array_filter($formColumns, fn($col) => $col !== 'published_by'));
+
         // Build table headers and row cells dynamically
-        $firstCol = $formColumns[0] ?? 'name';
+        $firstCol = $listColumns[0] ?? 'name';
         $thList = [];
         $tdList = [];
         $ajaxThList = [];
         $ajaxTdList = [];
 
-        foreach ($formColumns as $idx => $col) {
+        foreach ($listColumns as $idx => $col) {
             $colTitle = Str::headline($col);
             if ($idx === 0) {
                 $thList[] = "                            <th>{$colTitle}</th>";
@@ -732,6 +905,19 @@ PHP;
                     . "                            </div>\n"
                     . "                        </div>\n"
                     . "                    </td>";
+            } elseif ($col === 'is_published') {
+                $thList[] = "                            <th>{{ __('general.is_published') }}</th>";
+                $tdList[] = "                                <td>\n"
+                    . "                                    @if(\$item->is_published)\n"
+                    . "                                        <span class=\"badge success dot\">{{ __('general.published') ?? 'Published' }}</span>\n"
+                    . "                                    @else\n"
+                    . "                                        <span class=\"badge dot\" style=\"color:var(--t-light)\">{{ __('general.draft') ?? 'Draft' }}</span>\n"
+                    . "                                    @endif\n"
+                    . "                                </td>";
+                $ajaxThList[] = "                            <th class=\"is-sortable\" data-sort=\"{$col}\" style=\"cursor:pointer;\">\n"
+                    . "                                {{ __('general.is_published') }} <span class=\"sort\"><svg viewBox=\"0 0 24 24\"><path d=\"m6 9 6 6 6-6\"/></svg></span>\n"
+                    . "                            </th>";
+                $ajaxTdList[] = "                    <td>\${item.is_published_html ?? '-'}</td>";
             } else {
                 $thList[] = "                            <th>{$colTitle}</th>";
                 $tdList[] = "                                <td>{{ \$item->{$col} ?? '-' }}</td>";
@@ -746,7 +932,24 @@ PHP;
         $tdHtml = implode("\n", $tdList);
         $ajaxThHtml = implode("\n", $ajaxThList);
         $ajaxTdHtml = implode("\n", $ajaxTdList);
-        $colCount = count($formColumns) + 2; // + checkbox + actions
+        $colCount = count($listColumns) + 2; // + checkbox + actions
+
+        // Sticky table columns CSS (when standard mode is enabled)
+        $listStickyCss = '';
+        $ajaxStickyCss = '';
+        $listTableWrapOpen = '<div style="overflow-x:auto;margin:0 -22px">';
+        $listTableTag = '<table class="data-table" id="dataTable" style="margin:0 22px;min-width:900px">';
+        $ajaxTableWrapOpen = '<div style="overflow-x:auto;margin:0 -22px">';
+        $ajaxTableTag = '<table class="data-table" id="ajaxTable" style="margin:0 22px;min-width:900px">';
+
+        if ($isStandard) {
+            $listStickyCss = $this->buildStickyTableCss('#dataTable');
+            $ajaxStickyCss = $this->buildStickyTableCss('#ajaxTable');
+            $listTableWrapOpen = '<div class="table-scroll-container">';
+            $listTableTag = '<table class="data-table" id="dataTable">';
+            $ajaxTableWrapOpen = '<div class="table-scroll-container">';
+            $ajaxTableTag = '<table class="data-table" id="ajaxTable">';
+        }
 
         $listFile = "{$dir}/{$pluralKey}_list.blade.php";
         if (!File::exists($listFile)) {
@@ -757,7 +960,7 @@ PHP;
     'breadcrumbsText' => 'Workspace | {$pluralTitle}'
 ])
 
-@section('css')
+@section('css'){$listStickyCss}
 @endsection
 
 @section('content')
@@ -812,8 +1015,8 @@ PHP;
                 </div>
             </div>
 
-            <div style="overflow-x:auto;margin:0 -22px">
-                <table class="data-table" id="dataTable" style="margin:0 22px;min-width:900px">
+            {$listTableWrapOpen}
+                {$listTableTag}
                     <thead>
                         <tr>
                             <th style="width:32px">
@@ -921,7 +1124,7 @@ BLADE;
     'breadcrumbsText' => 'Workspace | {$pluralTitle} | Server-Side Ajax'
 ])
 
-@section('css')
+@section('css'){$ajaxStickyCss}
 @endsection
 
 @section('content')
@@ -983,8 +1186,8 @@ BLADE;
                 </div>
             </div>
 
-            <div style="overflow-x:auto;margin:0 -22px">
-                <table class="data-table" id="ajaxTable" style="margin:0 22px;min-width:900px">
+            {$ajaxTableWrapOpen}
+                {$ajaxTableTag}
                     <thead>
                         <tr>
                             <th style="width:32px">
@@ -1231,12 +1434,115 @@ BLADE;
             $this->info("Created: resources/views/admin/sections/{$pluralKey}/{$pluralKey}_list_ajax.blade.php");
         }
 
-        // Build Add form fields
+        // Build Add form fields (exclude auto-filled published_by and published_by_name)
         $addFieldsHtml = "";
         foreach ($formColumns as $col) {
+            if (in_array($col, ['published_by', 'published_by_name'])) {
+                continue;
+            }
             $colLabel = Str::headline($col);
             $spanClass = ($col === 'description' || count($formColumns) === 1) ? ' span-2' : '';
-            if ($col === 'description') {
+
+            if (in_array($col, $imageFields)) {
+                $addFieldsHtml .= <<<HTML
+
+                    <div class="field{$spanClass}">
+                        <label class="field-label" for="file_{$col}">
+                            {$colLabel}
+                        </label>
+                        <div id="preview_{$col}" class="upload-preview-container">
+                            @if(old('{$col}'))
+                                @php \$currentImg = \\Illuminate\\Support\\Str::startsWith(old('{$col}'), ['http://', 'https://', '//']) ? old('{$col}') : asset(old('{$col}')); @endphp
+                                <div class="upload-preview-card" style="display:inline-flex; align-items:center; gap:12px; background:var(--bg-sub, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px; padding:8px 12px; margin-bottom:8px;">
+                                    <a href="{{ \$currentImg }}" class="glightbox" data-gallery="{$pluralKey}-add-images" data-title="{$colLabel}" style="display:inline-block; line-height:0; text-decoration:none;">
+                                        <img src="{{ \$currentImg }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0); cursor:pointer;">
+                                    </a>
+                                    <div style="font-size:12px; line-height:1.4;">
+                                        <div style="font-weight:600; color:var(--success, #10b981);">Image Ready</div>
+                                        <a href="{{ \$currentImg }}" class="glightbox" data-gallery="{$pluralKey}-add-images" data-title="{$colLabel}" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                    </div>
+                                </div>
+                            @endif
+                        </div>
+                        <div class="input-icon">
+                            <span class="ico">
+                                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                            </span>
+                            <input type="file" id="file_{$col}" class="input upload_file @error('{$col}') is-invalid @enderror" accept="image/*" {!! upload_setup_attrs('{$moduleKey}', '{$col}', ['preview' => '#preview_{$col}', 'setvalue' => '#{$col}']) !!}>
+                        </div>
+                        <input type="hidden" id="{$col}" name="{$col}" value="{{ old('{$col}') }}">
+                        @error('{$col}')
+                            <div class="field-error">{{ \$message }}</div>
+                        @enderror
+                    </div>
+HTML;
+            } elseif (in_array($col, $fileFields)) {
+                $addFieldsHtml .= <<<HTML
+
+                    <div class="field{$spanClass}">
+                        <label class="field-label" for="file_{$col}">
+                            {$colLabel}
+                        </label>
+                        <div id="preview_{$col}" class="upload-preview-container">
+                            @if(old('{$col}'))
+                                @php \$currentFile = old('{$col}'); @endphp
+                                <div class="upload-preview-card" style="display:inline-flex; align-items:center; gap:12px; background:var(--bg-sub, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px; padding:8px 12px; margin-bottom:8px;">
+                                    <div style="width:40px; height:40px; border-radius:6px; background:var(--bg-hover, #f1f5f9); display:flex; align-items:center; justify-content:center; color:var(--t-muted, #64748b);">
+                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                                    </div>
+                                    <div style="font-size:12px; line-height:1.4;">
+                                        <div style="font-weight:600; color:var(--success, #10b981);">File Ready</div>
+                                        <a href="{{ \\Illuminate\\Support\\Str::startsWith(\$currentFile, ['http://', 'https://', '//']) ? \$currentFile : asset(\$currentFile) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">Download file</a>
+                                    </div>
+                                </div>
+                            @endif
+                        </div>
+                        <div class="input-icon">
+                            <span class="ico">
+                                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                            </span>
+                            <input type="file" id="file_{$col}" class="input upload_file @error('{$col}') is-invalid @enderror" accept=".pdf,.doc,.docx,.xls,.xlsx" {!! upload_setup_attrs('{$moduleKey}', '{$col}', ['preview' => '#preview_{$col}', 'setvalue' => '#{$col}']) !!}>
+                        </div>
+                        <input type="hidden" id="{$col}" name="{$col}" value="{{ old('{$col}') }}">
+                        @error('{$col}')
+                            <div class="field-error">{{ \$message }}</div>
+                        @enderror
+                    </div>
+HTML;
+            } elseif ($col === 'is_published') {
+                $addFieldsHtml .= <<<HTML
+
+                    <div class="field">
+                        <label class="field-label" for="is_published">
+                            {{ __('general.is_published') }}
+                        </label>
+                        <div>
+                            <input type="hidden" name="is_published" value="0">
+                            <label class="ui-switch">
+                                <input type="checkbox" id="is_published" name="is_published" value="1" {{ old('is_published', '1') == '1' ? 'checked' : '' }}>
+                                <span class="ui-switch-track"></span>
+                                <span class="ui-switch-label">{{ __('general.published') ?? 'Published' }}</span>
+                            </label>
+                        </div>
+                        @error('is_published')
+                            <div class="field-error">{{ \$message }}</div>
+                        @enderror
+                    </div>
+HTML;
+            } elseif ($col === 'published_at') {
+                $addFieldsHtml .= <<<HTML
+
+                    <div class="field" id="field_published_at">
+                        <label class="field-label" for="published_at">
+                            {{ __('general.published_at') }}
+                        </label>
+                        <input id="published_at" name="published_at" class="input @error('published_at') is-invalid @enderror" type="datetime-local" value="{{ old('published_at', now()->format('Y-m-d\\TH:i')) }}">
+                        @error('published_at')
+                            <div class="field-error">{{ \$message }}</div>
+                        @enderror
+                    </div>
+HTML;
+            } elseif ($col === 'description') {
                 $addFieldsHtml .= <<<HTML
 
                     <div class="field{$spanClass}">
@@ -1263,6 +1569,20 @@ HTML;
             }
         }
 
+        $publishToggleJs = '';
+        if ($isStandard) {
+            $publishToggleJs = <<<JS
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    if (window.AppHelper && typeof window.AppHelper.initPublishedToggle === 'function') {
+        window.AppHelper.initPublishedToggle('#is_published', '#published_at', '#field_published_at');
+    }
+});
+</script>
+JS;
+        }
+
         // 3. Add View
         $addFile = "{$dir}/{$pluralKey}_add.blade.php";
         if (!File::exists($addFile)) {
@@ -1285,12 +1605,12 @@ HTML;
             <p class="hero-sub">Create a new record in {$pluralTitle}.</p>
         </div>
         <div class="hero-actions">
-            <a href="{{ route('admin.{$pluralKey}.index') }}" class="btn btn--ghost">
-                {{ __('form.back') }}
-            </a>
             <button type="submit" form="addForm" class="btn btn--primary">
                 {{ __('form.submit') }}
             </button>
+            <a href="{{ route('admin.{$pluralKey}.index') }}" class="btn btn--ghost">
+                {{ __('form.back') }}
+            </a>
         </div>
     </section>
 
@@ -1322,9 +1642,9 @@ HTML;
                 </div>
 
                 <div class="form-actions" style="margin-top: 24px;">
-                    <a href="{{ route('admin.{$pluralKey}.index') }}" class="btn btn--ghost">{{ __('form.back') }}</a>
-                    <span class="spacer"></span>
                     <button type="submit" class="btn btn--primary">{{ __('form.submit') }}</button>
+                    <span class="spacer"></span>
+                    <a href="{{ route('admin.{$pluralKey}.index') }}" class="btn btn--ghost">{{ __('form.back') }}</a>
                 </div>
             </form>
         </section>
@@ -1332,19 +1652,122 @@ HTML;
 </main>
 @endsection
 
-@section('js')
+@section('js'){$publishToggleJs}
 @endsection
 BLADE;
             File::put($addFile, $addContent);
             $this->info("Created: resources/views/admin/sections/{$pluralKey}/{$pluralKey}_add.blade.php");
         }
 
-        // Build Edit form fields
+        // Build Edit form fields (exclude auto-filled published_by and published_by_name)
         $editFieldsHtml = "";
         foreach ($formColumns as $col) {
+            if (in_array($col, ['published_by', 'published_by_name'])) {
+                continue;
+            }
             $colLabel = Str::headline($col);
             $spanClass = ($col === 'description' || count($formColumns) === 1) ? ' span-2' : '';
-            if ($col === 'description') {
+
+            if (in_array($col, $imageFields)) {
+                $editFieldsHtml .= <<<HTML
+
+                    <div class="field{$spanClass}">
+                        <label class="field-label" for="file_{$col}">
+                            {$colLabel}
+                        </label>
+                        <div id="preview_{$col}" class="upload-preview-container">
+                            @if(old('{$col}', \$item->{$col}))
+                                @php \$currentImgRaw = old('{$col}', \$item->{$col}); \$currentImg = \\Illuminate\\Support\\Str::startsWith(\$currentImgRaw, ['http://', 'https://', '//']) ? \$currentImgRaw : asset(\$currentImgRaw); @endphp
+                                <div class="upload-preview-card" style="display:inline-flex; align-items:center; gap:12px; background:var(--bg-sub, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px; padding:8px 12px; margin-bottom:8px;">
+                                    <a href="{{ \$currentImg }}" class="glightbox" data-gallery="{$pluralKey}-edit-images" data-title="{$colLabel}" style="display:inline-block; line-height:0; text-decoration:none;">
+                                        <img src="{{ \$currentImg }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0); cursor:pointer;">
+                                    </a>
+                                    <div style="font-size:12px; line-height:1.4;">
+                                        <div style="font-weight:600; color:var(--success, #10b981);">Image Ready</div>
+                                        <a href="{{ \$currentImg }}" class="glightbox" data-gallery="{$pluralKey}-edit-images" data-title="{$colLabel}" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                    </div>
+                                </div>
+                            @endif
+                        </div>
+                        <div class="input-icon">
+                            <span class="ico">
+                                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                            </span>
+                            <input type="file" id="file_{$col}" class="input upload_file @error('{$col}') is-invalid @enderror" accept="image/*" {!! upload_setup_attrs('{$moduleKey}', '{$col}', ['preview' => '#preview_{$col}', 'setvalue' => '#{$col}']) !!}>
+                        </div>
+                        <input type="hidden" id="{$col}" name="{$col}" value="{{ old('{$col}', \$item->{$col}) }}">
+                        @error('{$col}')
+                            <div class="field-error">{{ \$message }}</div>
+                        @enderror
+                    </div>
+HTML;
+            } elseif (in_array($col, $fileFields)) {
+                $editFieldsHtml .= <<<HTML
+
+                    <div class="field{$spanClass}">
+                        <label class="field-label" for="file_{$col}">
+                            {$colLabel}
+                        </label>
+                        <div id="preview_{$col}" class="upload-preview-container">
+                            @if(old('{$col}', \$item->{$col}))
+                                @php \$currentFile = old('{$col}', \$item->{$col}); @endphp
+                                <div class="upload-preview-card" style="display:inline-flex; align-items:center; gap:12px; background:var(--bg-sub, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px; padding:8px 12px; margin-bottom:8px;">
+                                    <div style="width:40px; height:40px; border-radius:6px; background:var(--bg-hover, #f1f5f9); display:flex; align-items:center; justify-content:center; color:var(--t-muted, #64748b);">
+                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                                    </div>
+                                    <div style="font-size:12px; line-height:1.4;">
+                                        <div style="font-weight:600; color:var(--success, #10b981);">File Ready</div>
+                                        <a href="{{ \\Illuminate\\Support\\Str::startsWith(\$currentFile, ['http://', 'https://', '//']) ? \$currentFile : asset(\$currentFile) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">Download file</a>
+                                    </div>
+                                </div>
+                            @endif
+                        </div>
+                        <div class="input-icon">
+                            <span class="ico">
+                                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                            </span>
+                            <input type="file" id="file_{$col}" class="input upload_file @error('{$col}') is-invalid @enderror" accept=".pdf,.doc,.docx,.xls,.xlsx" {!! upload_setup_attrs('{$moduleKey}', '{$col}', ['preview' => '#preview_{$col}', 'setvalue' => '#{$col}']) !!}>
+                        </div>
+                        <input type="hidden" id="{$col}" name="{$col}" value="{{ old('{$col}', \$item->{$col}) }}">
+                        @error('{$col}')
+                            <div class="field-error">{{ \$message }}</div>
+                        @enderror
+                    </div>
+HTML;
+            } elseif ($col === 'is_published') {
+                $editFieldsHtml .= <<<HTML
+
+                    <div class="field">
+                        <label class="field-label" for="is_published">
+                            {{ __('general.is_published') }}
+                        </label>
+                        <div>
+                            <input type="hidden" name="is_published" value="0">
+                            <label class="ui-switch">
+                                <input type="checkbox" id="is_published" name="is_published" value="1" {{ old('is_published', \$item->is_published ? '1' : '0') == '1' ? 'checked' : '' }}>
+                                <span class="ui-switch-track"></span>
+                                <span class="ui-switch-label">{{ __('general.published') ?? 'Published' }}</span>
+                            </label>
+                        </div>
+                        @error('is_published')
+                            <div class="field-error">{{ \$message }}</div>
+                        @enderror
+                    </div>
+HTML;
+            } elseif ($col === 'published_at') {
+                $editFieldsHtml .= <<<HTML
+
+                    <div class="field" id="field_published_at">
+                        <label class="field-label" for="published_at">
+                            {{ __('general.published_at') }}
+                        </label>
+                        <input id="published_at" name="published_at" class="input @error('published_at') is-invalid @enderror" type="datetime-local" value="{{ old('published_at', \$item->published_at ? \\Illuminate\\Support\\Carbon::parse(\$item->published_at)->format('Y-m-d\\TH:i') : now()->format('Y-m-d\\TH:i')) }}">
+                        @error('published_at')
+                            <div class="field-error">{{ \$message }}</div>
+                        @enderror
+                    </div>
+HTML;
+            } elseif ($col === 'description') {
                 $editFieldsHtml .= <<<HTML
 
                     <div class="field{$spanClass}">
@@ -1393,12 +1816,12 @@ HTML;
             <p class="hero-sub">Update record details for <strong>{{ \$item->name ?? 'Record' }}</strong>.</p>
         </div>
         <div class="hero-actions">
-            <a href="{{ route('admin.{$pluralKey}.index') }}" class="btn btn--ghost">
-                {{ __('form.back') }}
-            </a>
             <button type="submit" form="editForm" class="btn btn--primary">
                 {{ __('form.submit') }}
             </button>
+            <a href="{{ route('admin.{$pluralKey}.index') }}" class="btn btn--ghost">
+                {{ __('form.back') }}
+            </a>
         </div>
     </section>
 
@@ -1434,9 +1857,9 @@ HTML;
                 </div>
 
                 <div class="form-actions" style="margin-top: 24px;">
-                    <a href="{{ route('admin.{$pluralKey}.index') }}" class="btn btn--ghost">{{ __('form.back') }}</a>
-                    <span class="spacer"></span>
                     <button type="submit" class="btn btn--primary">{{ __('form.submit') }}</button>
+                    <span class="spacer"></span>
+                    <a href="{{ route('admin.{$pluralKey}.index') }}" class="btn btn--ghost">{{ __('form.back') }}</a>
                 </div>
             </form>
         </section>
@@ -1444,7 +1867,7 @@ HTML;
 </main>
 @endsection
 
-@section('js')
+@section('js'){$publishToggleJs}
 @endsection
 BLADE;
             File::put($editFile, $editContent);
@@ -1456,20 +1879,86 @@ BLADE;
         foreach ($formColumns as $col) {
             $colLabel = Str::headline($col);
             $spanClass = ($col === 'description' || count($formColumns) === 1) ? ' span-2' : '';
-            if ($col === 'description') {
+            
+            // Check if column is an image
+            if (in_array($col, $imageFields) || Str::contains($col, ['image', 'photo', 'thumb', 'picture', '_src'])) {
                 $detailFieldsHtml .= <<<HTML
 
-                <div class="field{$spanClass}">
-                    <label class="field-label">{$colLabel}</label>
-                    <textarea class="textarea" readonly disabled>{{ \$item->{$col} ?? '-' }}</textarea>
+                <div class="field{$spanClass} detail-item">
+                    <div class="detail-label">{$colLabel}</div>
+                    @if(!empty(\$item->{$col}))
+                        @php \$imgUrl = Str::startsWith(\$item->{$col}, ['http://', 'https://', '//']) ? \$item->{$col} : asset(\$item->{$col}); @endphp
+                        <div class="upload-preview-card" style="display:inline-flex; align-items:center; gap:12px; background:var(--bg-sub, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px; padding:8px 12px; margin-top:2px;">
+                            <a href="{{ \$imgUrl }}" class="glightbox" data-gallery="{$pluralKey}-images" data-title="{$colLabel}" style="display:inline-block; line-height:0; text-decoration:none;">
+                                <img src="{{ \$imgUrl }}" alt="Preview" style="width:52px; height:52px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0); cursor:pointer;">
+                            </a>
+                            <div style="font-size:12px; line-height:1.4;">
+                                <div style="font-weight:600; color:var(--success, #10b981);">Image Ready</div>
+                                <a href="{{ \$imgUrl }}" class="glightbox" data-gallery="{$pluralKey}-images" data-title="{$colLabel}" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                            </div>
+                        </div>
+                    @else
+                        <div class="detail-value detail-value--empty">-</div>
+                    @endif
+                </div>
+HTML;
+            } elseif (in_array($col, $fileFields) || Str::contains($col, ['file', 'attachment', 'document', 'pdf', 'brochure'])) {
+                $detailFieldsHtml .= <<<HTML
+
+                <div class="field{$spanClass} detail-item">
+                    <div class="detail-label">{$colLabel}</div>
+                    @if(!empty(\$item->{$col}))
+                        @php \$fileUrl = Str::startsWith(\$item->{$col}, ['http://', 'https://', '//']) ? \$item->{$col} : asset(\$item->{$col}); @endphp
+                        <div class="upload-preview-card" style="display:inline-flex; align-items:center; gap:12px; background:var(--bg-sub, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px; padding:8px 12px; margin-top:2px;">
+                            <div style="width:40px; height:40px; border-radius:6px; background:var(--bg-hover, #f1f5f9); display:flex; align-items:center; justify-content:center; color:var(--t-muted, #64748b);">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                            </div>
+                            <div style="font-size:12px; line-height:1.4;">
+                                <div style="font-weight:600; color:var(--success, #10b981);">File Ready</div>
+                                <a href="{{ \$fileUrl }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">Download file</a>
+                            </div>
+                        </div>
+                    @else
+                        <div class="detail-value detail-value--empty">-</div>
+                    @endif
+                </div>
+HTML;
+            } elseif ($col === 'description' || Str::contains($col, ['content', 'body', 'notes'])) {
+                $detailFieldsHtml .= <<<HTML
+
+                <div class="field{$spanClass} detail-item">
+                    <div class="detail-label">{$colLabel}</div>
+                    <div class="detail-value {{ !empty(\$item->{$col}) ? 'detail-value--text' : 'detail-value--empty' }}">
+                        @if(!empty(\$item->{$col}))
+                            {!! \$item->{$col} !!}
+                        @else
+                            -
+                        @endif
+                    </div>
+                </div>
+HTML;
+            } elseif (Str::startsWith($col, 'is_') || $col === 'status') {
+                $detailFieldsHtml .= <<<HTML
+
+                <div class="field{$spanClass} detail-item">
+                    <div class="detail-label">{$colLabel}</div>
+                    <div class="detail-value">
+                        @if(\$item->{$col})
+                            <span class="badge success dot">Yes / Active</span>
+                        @else
+                            <span class="badge dot" style="color:var(--t-muted, #94a3b8);">No / Inactive</span>
+                        @endif
+                    </div>
                 </div>
 HTML;
             } else {
                 $detailFieldsHtml .= <<<HTML
 
-                <div class="field{$spanClass}">
-                    <label class="field-label">{$colLabel}</label>
-                    <input class="input" type="text" value="{{ \$item->{$col} }}" readonly disabled>
+                <div class="field{$spanClass} detail-item">
+                    <div class="detail-label">{$colLabel}</div>
+                    <div class="detail-value {{ empty(\$item->{$col}) ? 'detail-value--empty' : '' }}">
+                        {{ \$item->{$col} ?: '-' }}
+                    </div>
                 </div>
 HTML;
             }
@@ -1486,6 +1975,41 @@ HTML;
 ])
 
 @section('css')
+<style>
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.detail-label {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--t-muted, #64748b);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+.detail-value {
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--t-base, #1e293b);
+    line-height: 1.5;
+    word-break: break-word;
+}
+.detail-value--empty {
+    color: var(--t-light, #94a3b8);
+    font-style: italic;
+    font-weight: 400;
+}
+.detail-value--text {
+    line-height: 1.6;
+    white-space: pre-wrap;
+    background: var(--bg-hover, #f8fafc);
+    border: 1px solid var(--border-soft, #eef1f5);
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-weight: 400;
+}
+</style>
 @endsection
 
 @section('content')
@@ -1497,12 +2021,12 @@ HTML;
             <p class="hero-sub">Complete details and metadata overview.</p>
         </div>
         <div class="hero-actions">
-            <a href="{{ route('admin.{$pluralKey}.index') }}" class="btn btn--ghost">
-                {{ __('form.back') }}
-            </a>
             <a href="{{ route('admin.{$pluralKey}.edit', \$item->id) }}" class="btn btn--primary">
                 <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg>
                 Edit {$titleName}
+            </a>
+            <a href="{{ route('admin.{$pluralKey}.index') }}" class="btn btn--ghost">
+                {{ __('form.back') }}
             </a>
         </div>
     </section>
@@ -1530,30 +2054,36 @@ HTML;
                     </div>
                 </div>
 
-                <div class="field">
-                    <label class="field-label">{{ __('label.created_at') }}</label>
-                    <input class="input" type="text" value="{{ \$item->created_at ? \$item->created_at->format('Y-m-d H:i:s') : '-' }}" readonly disabled>
+                <div class="field detail-item">
+                    <div class="detail-label">{{ __('label.created_at') }}</div>
+                    <div class="detail-value">
+                        {{ \$item->created_at ? \$item->created_at->format('Y-m-d H:i:s') : '-' }}
+                    </div>
                 </div>
 
-                <div class="field">
-                    <label class="field-label">Created By</label>
-                    <input class="input" type="text" value="{{ \$item->creator ? (\$item->creator->name . (\$item->creator->username ? ' (@' . \$item->creator->username . ')' : '')) : (\$item->created_by ?? '-') }}" readonly disabled>
+                <div class="field detail-item">
+                    <div class="detail-label">Created By</div>
+                    <div class="detail-value">
+                        {{ \$item->creator ? (\$item->creator->name . (\$item->creator->username ? ' (@' . \$item->creator->username . ')' : '')) : (\$item->created_by ?? '-') }}
+                    </div>
                 </div>
 
-                <div class="field">
-                    <label class="field-label">Updated At</label>
-                    <input class="input" type="text" value="{{ \$item->updated_at ? \$item->updated_at->format('Y-m-d H:i:s') : '-' }}" readonly disabled>
+                <div class="field detail-item">
+                    <div class="detail-label">Updated At</div>
+                    <div class="detail-value">
+                        {{ \$item->updated_at ? \$item->updated_at->format('Y-m-d H:i:s') : '-' }}
+                    </div>
                 </div>
 
-                <div class="field">
-                    <label class="field-label">Updated By</label>
-                    <input class="input" type="text" value="{{ \$item->updater ? (\$item->updater->name . (\$item->updater->username ? ' (@' . \$item->updater->username . ')' : '')) : (\$item->updated_by ?? '-') }}" readonly disabled>
+                <div class="field detail-item">
+                    <div class="detail-label">Updated By</div>
+                    <div class="detail-value">
+                        {{ \$item->updater ? (\$item->updater->name . (\$item->updater->username ? ' (@' . \$item->updater->username . ')' : '')) : (\$item->updated_by ?? '-') }}
+                    </div>
                 </div>
             </div>
 
             <div class="form-actions" style="margin-top: 24px;">
-                <a href="{{ route('admin.{$pluralKey}.index') }}" class="btn btn--ghost">{{ __('form.back') }}</a>
-                <span class="spacer"></span>
                 <a href="{{ route('admin.{$pluralKey}.edit', \$item->id) }}" class="btn btn--primary">Edit {$titleName}</a>
                 <form action="{{ route('admin.{$pluralKey}.destroy', \$item->id) }}" method="POST" class="form-delete-swal" data-record-name="{{ \$item->name ?? '{$titleName}' }}" style="display:inline;">
                     @csrf
@@ -1562,6 +2092,8 @@ HTML;
                         Delete {$titleName}
                     </button>
                 </form>
+                <span class="spacer"></span>
+                <a href="{{ route('admin.{$pluralKey}.index') }}" class="btn btn--ghost">{{ __('form.back') }}</a>
             </div>
         </section>
     </div>
@@ -1574,6 +2106,81 @@ BLADE;
             File::put($detailFile, $detailContent);
             $this->info("Created: resources/views/admin/sections/{$pluralKey}/{$pluralKey}_detail.blade.php");
         }
+    }
+
+    protected function buildStickyTableCss(string $tableSelector): string
+    {
+        return <<<CSS
+
+<style>
+    /* Fixed Table Columns (Checkbox, Primary & Actions) */
+    .table-scroll-container {
+        overflow-x: auto;
+        margin: 0 -22px;
+        position: relative;
+    }
+
+    {$tableSelector} {
+        margin: 0 22px;
+        min-width: 1500px;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    /* Fixed Checkbox column (1st column) */
+    {$tableSelector} th:nth-child(1),
+    {$tableSelector} td:nth-child(1) {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        background: var(--bg-card);
+        width: 44px;
+        min-width: 44px;
+    }
+
+    /* Fixed Primary column (2nd column) */
+    {$tableSelector} th:nth-child(2),
+    {$tableSelector} td:nth-child(2) {
+        position: sticky;
+        left: 44px;
+        z-index: 2;
+        background: var(--bg-card);
+        min-width: 220px;
+        box-shadow: 2px 0 6px -2px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Fixed Actions column (last column) */
+    {$tableSelector} th:last-child,
+    {$tableSelector} td:last-child {
+        position: sticky;
+        right: 0;
+        z-index: 2;
+        background: var(--bg-card);
+        min-width: 140px;
+        box-shadow: -2px 0 6px -2px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Keep top headers above scrolling cells */
+    {$tableSelector} thead th:nth-child(1),
+    {$tableSelector} thead th:nth-child(2),
+    {$tableSelector} thead th:last-child {
+        z-index: 5;
+    }
+
+    /* Preserve hover & selected row backgrounds on sticky columns */
+    {$tableSelector} tbody tr:hover td:nth-child(1),
+    {$tableSelector} tbody tr:hover td:nth-child(2),
+    {$tableSelector} tbody tr:hover td:last-child {
+        background: var(--bg-hover) !important;
+    }
+
+    {$tableSelector} tbody tr.is-selected td:nth-child(1),
+    {$tableSelector} tbody tr.is-selected td:nth-child(2),
+    {$tableSelector} tbody tr.is-selected td:last-child {
+        background: var(--primary-soft) !important;
+    }
+</style>
+CSS;
     }
 
     protected function generateLangFiles(string $moduleKey, string $titleName, string $pluralTitle): void
@@ -1620,11 +2227,15 @@ BLADE;
             Route::get('/list', [\\App\\Http\\Controllers\\Web\\{$entity}Controller::class, 'listAjaxView'])->name('list');
             Route::get('/list/data', [\\App\\Http\\Controllers\\Web\\{$entity}Controller::class, 'listAjaxData'])->name('list.data');
             Route::get('/add', [\\App\\Http\\Controllers\\Web\\{$entity}Controller::class, 'add'])->name('add');
+            Route::post('/create', [\\App\\Http\\Controllers\\Web\\{$entity}Controller::class, 'store'])->name('create');
             Route::post('/', [\\App\\Http\\Controllers\\Web\\{$entity}Controller::class, 'store'])->name('store');
             Route::get('/{id}', [\\App\\Http\\Controllers\\Web\\{$entity}Controller::class, 'show'])->name('show');
             Route::get('/{id}/edit', [\\App\\Http\\Controllers\\Web\\{$entity}Controller::class, 'edit'])->name('edit');
-            Route::put('/{id}', [\\App\\Http\\Controllers\\Web\\{$entity}Controller::class, 'update'])->name('update');
-            Route::delete('/{id}', [\\App\\Http\\Controllers\\Web\\{$entity}Controller::class, 'destroy'])->name('destroy');
+            Route::put('/update/{id}', [\\App\\Http\\Controllers\\Web\\{$entity}Controller::class, 'update'])->name('update');
+            Route::match(['put', 'post'], '/{id}', [\\App\\Http\\Controllers\\Web\\{$entity}Controller::class, 'update']);
+            Route::delete('/delete/{id}', [\\App\\Http\\Controllers\\Web\\{$entity}Controller::class, 'destroy'])->name('delete');
+            Route::delete('/delete/{id}', [\\App\\Http\\Controllers\\Web\\{$entity}Controller::class, 'destroy'])->name('destroy');
+            Route::delete('/{id}', [\\App\\Http\\Controllers\\Web\\{$entity}Controller::class, 'destroy']);
         });
 
 PHP;
@@ -1656,9 +2267,14 @@ PHP;
         // {$entity} Resource API
         Route::prefix('{$pluralKey}')->group(function () {
             Route::get('/', [\\App\\Http\\Controllers\\Api\\{$entity}Controller::class, 'index']);
-            Route::get('/{id}', [\\App\\Http\\Controllers\\Api\\{$entity}Controller::class, 'show']);
+            Route::get('/list', [\\App\\Http\\Controllers\\Api\\{$entity}Controller::class, 'index']);
+            Route::get('/list/data', [\\App\\Http\\Controllers\\Api\\{$entity}Controller::class, 'index']);
+            Route::post('/create', [\\App\\Http\\Controllers\\Api\\{$entity}Controller::class, 'store']);
             Route::post('/', [\\App\\Http\\Controllers\\Api\\{$entity}Controller::class, 'store']);
+            Route::get('/{id}', [\\App\\Http\\Controllers\\Api\\{$entity}Controller::class, 'show']);
+            Route::put('/update/{id}', [\\App\\Http\\Controllers\\Api\\{$entity}Controller::class, 'update']);
             Route::put('/{id}', [\\App\\Http\\Controllers\\Api\\{$entity}Controller::class, 'update']);
+            Route::delete('/delete/{id}', [\\App\\Http\\Controllers\\Api\\{$entity}Controller::class, 'destroy']);
             Route::delete('/{id}', [\\App\\Http\\Controllers\\Api\\{$entity}Controller::class, 'destroy']);
         });
 

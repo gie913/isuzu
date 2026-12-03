@@ -19,10 +19,12 @@
             <a href="{{ route('admin.messages.list') }}" class="btn btn--ghost">
                 Switch to Ajax List
             </a>
+            @if(!empty($access->can_create))
             <a href="{{ route('admin.messages.add') }}" class="btn btn--primary">
                 <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
                 Add Message
             </a>
+            @endif
         </div>
     </section>
 
@@ -114,9 +116,15 @@
                                 <td>{{ $item->read_at ?? '-' }}</td>
                                 <td>
                                     <div class="data-cell-actions" style="justify-content: flex-end;">
+                                        @if(!empty($access->can_read))
                                         {{ btn_detail(route('admin.messages.show', $item->id), 'View details') }}
+                                        @endif
+                                        @if(!empty($access->can_update))
                                         {{ btn_edit(route('admin.messages.edit', $item->id), 'Edit Message') }}
-                                        {{ btn_delete(route('admin.messages.destroy', $item->id), null, 'Delete Message', null, $item->from_user_id ?? 'Message') }}
+                                        @endif
+                                        @if(!empty($access->can_delete))
+                                        {{ btn_delete(route('admin.messages.destroy', $item->id), null, 'Delete Message', null, $item->name ?? 'Message') }}
+                                        @endif
                                     </div>
                                 </td>
                             </tr>

@@ -16,12 +16,12 @@
             <p class="hero-sub">Complete details and metadata overview.</p>
         </div>
         <div class="hero-actions">
-            <a href="{{ route('admin.messages.index') }}" class="btn btn--ghost">
-                {{ __('form.back') }}
-            </a>
             <a href="{{ route('admin.messages.edit', $item->id) }}" class="btn btn--primary">
                 <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg>
                 Edit Message
+            </a>
+            <a href="{{ route('admin.messages.index') }}" class="btn btn--ghost">
+                {{ __('form.back') }}
             </a>
         </div>
     </section>
@@ -119,8 +119,6 @@
             </div>
 
             <div class="form-actions" style="margin-top: 24px;">
-                <a href="{{ route('admin.messages.index') }}" class="btn btn--ghost">{{ __('form.back') }}</a>
-                <span class="spacer"></span>
                 <a href="{{ route('admin.messages.edit', $item->id) }}" class="btn btn--primary">Edit Message</a>
                 <form action="{{ route('admin.messages.destroy', $item->id) }}" method="POST" class="form-delete-swal" data-record-name="{{ $item->name ?? 'Message' }}" style="display:inline;">
                     @csrf
@@ -129,6 +127,8 @@
                         Delete Message
                     </button>
                 </form>
+                <span class="spacer"></span>
+                <a href="{{ route('admin.messages.index') }}" class="btn btn--ghost">{{ __('form.back') }}</a>
             </div>
         </section>
     </div>

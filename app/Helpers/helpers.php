@@ -80,3 +80,20 @@ if (!function_exists('btn_actions')) {
         return ActionButtonHelper::actions($editUrl, $deleteUrl, $detailUrl, $options);
     }
 }
+
+if (!function_exists('show_image')) {
+    /**
+     * Render an image wrapped in a GLightbox preview.
+     *
+     * @param string|null $url Image source URL or path
+     * @param int|string|null $width Image display width (number in px or CSS dimension string)
+     * @param int|string|null $height Image display height (number in px or CSS dimension string)
+     * @param array $options Additional options (alt, gallery, title, description, class, wrapper_class, fit, radius, border)
+     * @return HtmlString
+     */
+    function show_image(?string $url, int|string|null $width = 80, int|string|null $height = 80, array $options = []): HtmlString
+    {
+        return \App\Helpers\ImageHelper::show($url, $width, $height, $options);
+    }
+}
+

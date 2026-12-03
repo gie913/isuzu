@@ -32,4 +32,7 @@ return [
     'message' => 'Message',
     'client' => 'Client',
     'testimonial' => 'Testimonial',
+    'product_application' => 'Aplikasi Produk',
+    'news' => 'berita',
+    'brochure' => 'Brosur',
 ];

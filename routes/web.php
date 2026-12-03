@@ -86,232 +86,321 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // Users Module
         Route::prefix('users')->name('users.')->group(function () {
-            Route::get('/', [UserController::class, 'index'])->name('index');
-            Route::get('/list', [UserController::class, 'listAjaxView'])->name('list');
-            Route::get('/list/data', [UserController::class, 'listAjaxData'])->name('list.data');
-            Route::get('/add', [UserController::class, 'add'])->name('add');
-            Route::post('/', [UserController::class, 'store'])->name('store');
-            Route::get('/{id}', [UserController::class, 'show'])->name('show');
-            Route::get('/{id}/edit', [UserController::class, 'edit'])->name('edit');
-            Route::put('/{id}', [UserController::class, 'update'])->name('update');
-            Route::delete('/{id}', [UserController::class, 'destroy'])->name('destroy');
+            Route::get('/', [\App\Http\Controllers\Web\UserController::class, 'index'])->name('index');
+            Route::get('/list', [\App\Http\Controllers\Web\UserController::class, 'listAjaxView'])->name('list');
+            Route::get('/list/data', [\App\Http\Controllers\Web\UserController::class, 'listAjaxData'])->name('list.data');
+            Route::get('/add', [\App\Http\Controllers\Web\UserController::class, 'add'])->name('add');
+            Route::post('/create', [\App\Http\Controllers\Web\UserController::class, 'store'])->name('create');
+            Route::post('/', [\App\Http\Controllers\Web\UserController::class, 'store'])->name('store');
+            Route::get('/{id}', [\App\Http\Controllers\Web\UserController::class, 'show'])->name('show');
+            Route::get('/{id}/edit', [\App\Http\Controllers\Web\UserController::class, 'edit'])->name('edit');
+            Route::put('/update/{id}', [\App\Http\Controllers\Web\UserController::class, 'update'])->name('update');
+            Route::match(['put', 'post'], '/{id}', [\App\Http\Controllers\Web\UserController::class, 'update'])->name('update.legacy');
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Web\UserController::class, 'destroy'])->name('delete');
+            Route::delete('/{id}', [\App\Http\Controllers\Web\UserController::class, 'destroy'])->name('destroy');
         });
-
-                // Role Module
+        // Role Module
         Route::prefix('roles')->name('roles.')->group(function () {
             Route::get('/', [\App\Http\Controllers\Web\RoleController::class, 'index'])->name('index');
             Route::get('/list', [\App\Http\Controllers\Web\RoleController::class, 'listAjaxView'])->name('list');
             Route::get('/list/data', [\App\Http\Controllers\Web\RoleController::class, 'listAjaxData'])->name('list.data');
             Route::get('/add', [\App\Http\Controllers\Web\RoleController::class, 'add'])->name('add');
+            Route::post('/create', [\App\Http\Controllers\Web\RoleController::class, 'store'])->name('create');
             Route::post('/', [\App\Http\Controllers\Web\RoleController::class, 'store'])->name('store');
             Route::get('/{id}', [\App\Http\Controllers\Web\RoleController::class, 'show'])->name('show');
             Route::get('/{id}/edit', [\App\Http\Controllers\Web\RoleController::class, 'edit'])->name('edit');
-            Route::put('/{id}', [\App\Http\Controllers\Web\RoleController::class, 'update'])->name('update');
+            Route::put('/update/{id}', [\App\Http\Controllers\Web\RoleController::class, 'update'])->name('update');
+            Route::match(['put', 'post'], '/{id}', [\App\Http\Controllers\Web\RoleController::class, 'update'])->name('update.legacy');
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Web\RoleController::class, 'destroy'])->name('delete');
             Route::delete('/{id}', [\App\Http\Controllers\Web\RoleController::class, 'destroy'])->name('destroy');
         });
-                // Module Module
+        // Module Module
         Route::prefix('modules')->name('modules.')->group(function () {
             Route::get('/', [\App\Http\Controllers\Web\ModuleController::class, 'index'])->name('index');
             Route::get('/list', [\App\Http\Controllers\Web\ModuleController::class, 'listAjaxView'])->name('list');
             Route::get('/list/data', [\App\Http\Controllers\Web\ModuleController::class, 'listAjaxData'])->name('list.data');
             Route::get('/add', [\App\Http\Controllers\Web\ModuleController::class, 'add'])->name('add');
+            Route::post('/create', [\App\Http\Controllers\Web\ModuleController::class, 'store'])->name('create');
             Route::post('/', [\App\Http\Controllers\Web\ModuleController::class, 'store'])->name('store');
             Route::get('/{id}', [\App\Http\Controllers\Web\ModuleController::class, 'show'])->name('show');
             Route::get('/{id}/edit', [\App\Http\Controllers\Web\ModuleController::class, 'edit'])->name('edit');
-            Route::put('/{id}', [\App\Http\Controllers\Web\ModuleController::class, 'update'])->name('update');
+            Route::put('/update/{id}', [\App\Http\Controllers\Web\ModuleController::class, 'update'])->name('update');
+            Route::match(['put', 'post'], '/{id}', [\App\Http\Controllers\Web\ModuleController::class, 'update'])->name('update.legacy');
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Web\ModuleController::class, 'destroy'])->name('delete');
             Route::delete('/{id}', [\App\Http\Controllers\Web\ModuleController::class, 'destroy'])->name('destroy');
         });
-                // GeneralData Module
+        // GeneralData Module
         Route::prefix('general_datas')->name('general_datas.')->group(function () {
             Route::get('/', [\App\Http\Controllers\Web\GeneralDataController::class, 'index'])->name('index');
             Route::get('/list', [\App\Http\Controllers\Web\GeneralDataController::class, 'listAjaxView'])->name('list');
             Route::get('/list/data', [\App\Http\Controllers\Web\GeneralDataController::class, 'listAjaxData'])->name('list.data');
             Route::get('/add', [\App\Http\Controllers\Web\GeneralDataController::class, 'add'])->name('add');
+            Route::post('/create', [\App\Http\Controllers\Web\GeneralDataController::class, 'store'])->name('create');
             Route::post('/', [\App\Http\Controllers\Web\GeneralDataController::class, 'store'])->name('store');
             Route::get('/{id}', [\App\Http\Controllers\Web\GeneralDataController::class, 'show'])->name('show');
             Route::get('/{id}/edit', [\App\Http\Controllers\Web\GeneralDataController::class, 'edit'])->name('edit');
-            Route::put('/{id}', [\App\Http\Controllers\Web\GeneralDataController::class, 'update'])->name('update');
+            Route::put('/update/{id}', [\App\Http\Controllers\Web\GeneralDataController::class, 'update'])->name('update');
+            Route::match(['put', 'post'], '/{id}', [\App\Http\Controllers\Web\GeneralDataController::class, 'update'])->name('update.legacy');
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Web\GeneralDataController::class, 'destroy'])->name('delete');
             Route::delete('/{id}', [\App\Http\Controllers\Web\GeneralDataController::class, 'destroy'])->name('destroy');
         });
-                // Upload Module
+        // Upload Module
         Route::prefix('uploads')->name('uploads.')->group(function () {
             Route::get('/', [\App\Http\Controllers\Web\UploadController::class, 'index'])->name('index');
             Route::get('/list', [\App\Http\Controllers\Web\UploadController::class, 'listAjaxView'])->name('list');
             Route::get('/list/data', [\App\Http\Controllers\Web\UploadController::class, 'listAjaxData'])->name('list.data');
             Route::get('/add', [\App\Http\Controllers\Web\UploadController::class, 'add'])->name('add');
+            Route::post('/create', [\App\Http\Controllers\Web\UploadController::class, 'store'])->name('create');
             Route::post('/', [\App\Http\Controllers\Web\UploadController::class, 'store'])->name('store');
             Route::get('/{id}', [\App\Http\Controllers\Web\UploadController::class, 'show'])->name('show');
             Route::get('/{id}/edit', [\App\Http\Controllers\Web\UploadController::class, 'edit'])->name('edit');
-            Route::put('/{id}', [\App\Http\Controllers\Web\UploadController::class, 'update'])->name('update');
+            Route::put('/update/{id}', [\App\Http\Controllers\Web\UploadController::class, 'update'])->name('update');
+            Route::match(['put', 'post'], '/{id}', [\App\Http\Controllers\Web\UploadController::class, 'update'])->name('update.legacy');
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Web\UploadController::class, 'destroy'])->name('delete');
             Route::delete('/{id}', [\App\Http\Controllers\Web\UploadController::class, 'destroy'])->name('destroy');
         });
-                // UploadSetup Module
+        // UploadSetup Module
         Route::prefix('upload_setups')->name('upload_setups.')->group(function () {
             Route::get('/', [\App\Http\Controllers\Web\UploadSetupController::class, 'index'])->name('index');
             Route::get('/list', [\App\Http\Controllers\Web\UploadSetupController::class, 'listAjaxView'])->name('list');
             Route::get('/list/data', [\App\Http\Controllers\Web\UploadSetupController::class, 'listAjaxData'])->name('list.data');
             Route::get('/add', [\App\Http\Controllers\Web\UploadSetupController::class, 'add'])->name('add');
+            Route::post('/create', [\App\Http\Controllers\Web\UploadSetupController::class, 'store'])->name('create');
             Route::post('/', [\App\Http\Controllers\Web\UploadSetupController::class, 'store'])->name('store');
             Route::get('/{id}', [\App\Http\Controllers\Web\UploadSetupController::class, 'show'])->name('show');
             Route::get('/{id}/edit', [\App\Http\Controllers\Web\UploadSetupController::class, 'edit'])->name('edit');
-            Route::put('/{id}', [\App\Http\Controllers\Web\UploadSetupController::class, 'update'])->name('update');
+            Route::put('/update/{id}', [\App\Http\Controllers\Web\UploadSetupController::class, 'update'])->name('update');
+            Route::match(['put', 'post'], '/{id}', [\App\Http\Controllers\Web\UploadSetupController::class, 'update'])->name('update.legacy');
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Web\UploadSetupController::class, 'destroy'])->name('delete');
             Route::delete('/{id}', [\App\Http\Controllers\Web\UploadSetupController::class, 'destroy'])->name('destroy');
         });
-                // MProduct Module
-        Route::prefix('m_products')->name('m_products.')->group(function () {
-            Route::get('/', [\App\Http\Controllers\Web\MProductController::class, 'index'])->name('index');
-            Route::get('/list', [\App\Http\Controllers\Web\MProductController::class, 'listAjaxView'])->name('list');
-            Route::get('/list/data', [\App\Http\Controllers\Web\MProductController::class, 'listAjaxData'])->name('list.data');
-            Route::get('/add', [\App\Http\Controllers\Web\MProductController::class, 'add'])->name('add');
-            Route::post('/', [\App\Http\Controllers\Web\MProductController::class, 'store'])->name('store');
-            Route::get('/{id}', [\App\Http\Controllers\Web\MProductController::class, 'show'])->name('show');
-            Route::get('/{id}/edit', [\App\Http\Controllers\Web\MProductController::class, 'edit'])->name('edit');
-            Route::put('/{id}', [\App\Http\Controllers\Web\MProductController::class, 'update'])->name('update');
-            Route::delete('/{id}', [\App\Http\Controllers\Web\MProductController::class, 'destroy'])->name('destroy');
-        });
-                // TProductApplication Module
+        // TProductApplication Module
         Route::prefix('t_product_applications')->name('t_product_applications.')->group(function () {
-            Route::get('/', [\App\Http\Controllers\Web\TProductApplicationController::class, 'index'])->name('index');
-            Route::get('/list', [\App\Http\Controllers\Web\TProductApplicationController::class, 'listAjaxView'])->name('list');
-            Route::get('/list/data', [\App\Http\Controllers\Web\TProductApplicationController::class, 'listAjaxData'])->name('list.data');
-            Route::get('/add', [\App\Http\Controllers\Web\TProductApplicationController::class, 'add'])->name('add');
-            Route::post('/', [\App\Http\Controllers\Web\TProductApplicationController::class, 'store'])->name('store');
-            Route::get('/{id}', [\App\Http\Controllers\Web\TProductApplicationController::class, 'show'])->name('show');
-            Route::get('/{id}/edit', [\App\Http\Controllers\Web\TProductApplicationController::class, 'edit'])->name('edit');
-            Route::put('/{id}', [\App\Http\Controllers\Web\TProductApplicationController::class, 'update'])->name('update');
-            Route::delete('/{id}', [\App\Http\Controllers\Web\TProductApplicationController::class, 'destroy'])->name('destroy');
+            Route::get('/', [\App\Http\Controllers\Web\ProductApplicationController::class, 'index'])->name('index');
+            Route::get('/list', [\App\Http\Controllers\Web\ProductApplicationController::class, 'listAjaxView'])->name('list');
+            Route::get('/list/data', [\App\Http\Controllers\Web\ProductApplicationController::class, 'listAjaxData'])->name('list.data');
+            Route::get('/add', [\App\Http\Controllers\Web\ProductApplicationController::class, 'add'])->name('add');
+            Route::post('/create', [\App\Http\Controllers\Web\ProductApplicationController::class, 'store'])->name('create');
+            Route::post('/', [\App\Http\Controllers\Web\ProductApplicationController::class, 'store'])->name('store');
+            Route::get('/{id}', [\App\Http\Controllers\Web\ProductApplicationController::class, 'show'])->name('show');
+            Route::get('/{id}/edit', [\App\Http\Controllers\Web\ProductApplicationController::class, 'edit'])->name('edit');
+            Route::put('/update/{id}', [\App\Http\Controllers\Web\ProductApplicationController::class, 'update'])->name('update');
+            Route::match(['put', 'post'], '/{id}', [\App\Http\Controllers\Web\ProductApplicationController::class, 'update'])->name('update.legacy');
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Web\ProductApplicationController::class, 'destroy'])->name('delete');
+            Route::delete('/{id}', [\App\Http\Controllers\Web\ProductApplicationController::class, 'destroy'])->name('destroy');
         });
-                // Product Module
+        // Product Module
         Route::prefix('products')->name('products.')->group(function () {
             Route::get('/', [\App\Http\Controllers\Web\ProductController::class, 'index'])->name('index');
             Route::get('/list', [\App\Http\Controllers\Web\ProductController::class, 'listAjaxView'])->name('list');
             Route::get('/list/data', [\App\Http\Controllers\Web\ProductController::class, 'listAjaxData'])->name('list.data');
             Route::get('/add', [\App\Http\Controllers\Web\ProductController::class, 'add'])->name('add');
+            Route::post('/create', [\App\Http\Controllers\Web\ProductController::class, 'store'])->name('create');
             Route::post('/', [\App\Http\Controllers\Web\ProductController::class, 'store'])->name('store');
             Route::get('/{id}', [\App\Http\Controllers\Web\ProductController::class, 'show'])->name('show');
             Route::get('/{id}/edit', [\App\Http\Controllers\Web\ProductController::class, 'edit'])->name('edit');
-            Route::put('/{id}', [\App\Http\Controllers\Web\ProductController::class, 'update'])->name('update');
+            Route::put('/update/{id}', [\App\Http\Controllers\Web\ProductController::class, 'update'])->name('update');
+            Route::match(['put', 'post'], '/{id}', [\App\Http\Controllers\Web\ProductController::class, 'update'])->name('update.legacy');
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Web\ProductController::class, 'destroy'])->name('delete');
             Route::delete('/{id}', [\App\Http\Controllers\Web\ProductController::class, 'destroy'])->name('destroy');
         });
-                // BaseSetup Module
+        // BaseSetup Module
         Route::prefix('base-setup')->name('base_setups.')->group(function () {
             Route::get('/', [\App\Http\Controllers\Web\BaseSetupController::class, 'index'])->name('index');
             Route::get('/list', [\App\Http\Controllers\Web\BaseSetupController::class, 'listAjaxView'])->name('list');
             Route::get('/list/data', [\App\Http\Controllers\Web\BaseSetupController::class, 'listAjaxData'])->name('list.data');
             Route::get('/add', [\App\Http\Controllers\Web\BaseSetupController::class, 'add'])->name('add');
+            Route::post('/create', [\App\Http\Controllers\Web\BaseSetupController::class, 'store'])->name('create');
             Route::post('/', [\App\Http\Controllers\Web\BaseSetupController::class, 'store'])->name('store');
             Route::get('/{id}', [\App\Http\Controllers\Web\BaseSetupController::class, 'show'])->name('show');
             Route::get('/{id}/edit', [\App\Http\Controllers\Web\BaseSetupController::class, 'edit'])->name('edit');
-            Route::put('/{id}', [\App\Http\Controllers\Web\BaseSetupController::class, 'update'])->name('update');
+            Route::put('/update/{id}', [\App\Http\Controllers\Web\BaseSetupController::class, 'update'])->name('update');
+            Route::match(['put', 'post'], '/{id}', [\App\Http\Controllers\Web\BaseSetupController::class, 'update'])->name('update.legacy');
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Web\BaseSetupController::class, 'destroy'])->name('delete');
             Route::delete('/{id}', [\App\Http\Controllers\Web\BaseSetupController::class, 'destroy'])->name('destroy');
         });
-                // Banner Module
+        // Banner Module
         Route::prefix('banners')->name('banners.')->group(function () {
             Route::get('/', [\App\Http\Controllers\Web\BannerController::class, 'index'])->name('index');
             Route::get('/list', [\App\Http\Controllers\Web\BannerController::class, 'listAjaxView'])->name('list');
             Route::get('/list/data', [\App\Http\Controllers\Web\BannerController::class, 'listAjaxData'])->name('list.data');
             Route::get('/add', [\App\Http\Controllers\Web\BannerController::class, 'add'])->name('add');
+            Route::post('/create', [\App\Http\Controllers\Web\BannerController::class, 'store'])->name('create');
             Route::post('/', [\App\Http\Controllers\Web\BannerController::class, 'store'])->name('store');
             Route::get('/{id}', [\App\Http\Controllers\Web\BannerController::class, 'show'])->name('show');
             Route::get('/{id}/edit', [\App\Http\Controllers\Web\BannerController::class, 'edit'])->name('edit');
-            Route::put('/{id}', [\App\Http\Controllers\Web\BannerController::class, 'update'])->name('update');
+            Route::put('/update/{id}', [\App\Http\Controllers\Web\BannerController::class, 'update'])->name('update');
+            Route::match(['put', 'post'], '/{id}', [\App\Http\Controllers\Web\BannerController::class, 'update'])->name('update.legacy');
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Web\BannerController::class, 'destroy'])->name('delete');
             Route::delete('/{id}', [\App\Http\Controllers\Web\BannerController::class, 'destroy'])->name('destroy');
         });
-                // Content Module
+        // Content Module
         Route::prefix('contents')->name('contents.')->group(function () {
             Route::get('/', [\App\Http\Controllers\Web\ContentController::class, 'index'])->name('index');
             Route::get('/list', [\App\Http\Controllers\Web\ContentController::class, 'listAjaxView'])->name('list');
             Route::get('/list/data', [\App\Http\Controllers\Web\ContentController::class, 'listAjaxData'])->name('list.data');
             Route::get('/add', [\App\Http\Controllers\Web\ContentController::class, 'add'])->name('add');
+            Route::post('/create', [\App\Http\Controllers\Web\ContentController::class, 'store'])->name('create');
             Route::post('/', [\App\Http\Controllers\Web\ContentController::class, 'store'])->name('store');
             Route::get('/{id}', [\App\Http\Controllers\Web\ContentController::class, 'show'])->name('show');
             Route::get('/{id}/edit', [\App\Http\Controllers\Web\ContentController::class, 'edit'])->name('edit');
-            Route::put('/{id}', [\App\Http\Controllers\Web\ContentController::class, 'update'])->name('update');
+            Route::put('/update/{id}', [\App\Http\Controllers\Web\ContentController::class, 'update'])->name('update');
+            Route::match(['put', 'post'], '/{id}', [\App\Http\Controllers\Web\ContentController::class, 'update'])->name('update.legacy');
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Web\ContentController::class, 'destroy'])->name('delete');
             Route::delete('/{id}', [\App\Http\Controllers\Web\ContentController::class, 'destroy'])->name('destroy');
         });
-                // ContentDtl Module
+        // ContentDtl Module
         Route::prefix('content_dtls')->name('content_dtls.')->group(function () {
             Route::get('/', [\App\Http\Controllers\Web\ContentDtlController::class, 'index'])->name('index');
             Route::get('/list', [\App\Http\Controllers\Web\ContentDtlController::class, 'listAjaxView'])->name('list');
             Route::get('/list/data', [\App\Http\Controllers\Web\ContentDtlController::class, 'listAjaxData'])->name('list.data');
             Route::get('/add', [\App\Http\Controllers\Web\ContentDtlController::class, 'add'])->name('add');
+            Route::post('/create', [\App\Http\Controllers\Web\ContentDtlController::class, 'store'])->name('create');
             Route::post('/', [\App\Http\Controllers\Web\ContentDtlController::class, 'store'])->name('store');
             Route::get('/{id}', [\App\Http\Controllers\Web\ContentDtlController::class, 'show'])->name('show');
             Route::get('/{id}/edit', [\App\Http\Controllers\Web\ContentDtlController::class, 'edit'])->name('edit');
-            Route::put('/{id}', [\App\Http\Controllers\Web\ContentDtlController::class, 'update'])->name('update');
+            Route::put('/update/{id}', [\App\Http\Controllers\Web\ContentDtlController::class, 'update'])->name('update');
+            Route::match(['put', 'post'], '/{id}', [\App\Http\Controllers\Web\ContentDtlController::class, 'update'])->name('update.legacy');
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Web\ContentDtlController::class, 'destroy'])->name('delete');
             Route::delete('/{id}', [\App\Http\Controllers\Web\ContentDtlController::class, 'destroy'])->name('destroy');
         });
-                // Page Module
+        // Page Module
         Route::prefix('pages')->name('pages.')->group(function () {
             Route::get('/', [\App\Http\Controllers\Web\PageController::class, 'index'])->name('index');
             Route::get('/list', [\App\Http\Controllers\Web\PageController::class, 'listAjaxView'])->name('list');
             Route::get('/list/data', [\App\Http\Controllers\Web\PageController::class, 'listAjaxData'])->name('list.data');
             Route::get('/add', [\App\Http\Controllers\Web\PageController::class, 'add'])->name('add');
+            Route::post('/create', [\App\Http\Controllers\Web\PageController::class, 'store'])->name('create');
             Route::post('/', [\App\Http\Controllers\Web\PageController::class, 'store'])->name('store');
             Route::get('/{id}', [\App\Http\Controllers\Web\PageController::class, 'show'])->name('show');
             Route::get('/{id}/edit', [\App\Http\Controllers\Web\PageController::class, 'edit'])->name('edit');
-            Route::put('/{id}', [\App\Http\Controllers\Web\PageController::class, 'update'])->name('update');
+            Route::put('/update/{id}', [\App\Http\Controllers\Web\PageController::class, 'update'])->name('update');
+            Route::match(['put', 'post'], '/{id}', [\App\Http\Controllers\Web\PageController::class, 'update'])->name('update.legacy');
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Web\PageController::class, 'destroy'])->name('delete');
             Route::delete('/{id}', [\App\Http\Controllers\Web\PageController::class, 'destroy'])->name('destroy');
         });
-                // Attachment Module
+        // Attachment Module
         Route::prefix('attachments')->name('attachments.')->group(function () {
             Route::get('/', [\App\Http\Controllers\Web\AttachmentController::class, 'index'])->name('index');
             Route::get('/list', [\App\Http\Controllers\Web\AttachmentController::class, 'listAjaxView'])->name('list');
             Route::get('/list/data', [\App\Http\Controllers\Web\AttachmentController::class, 'listAjaxData'])->name('list.data');
             Route::get('/add', [\App\Http\Controllers\Web\AttachmentController::class, 'add'])->name('add');
+            Route::post('/create', [\App\Http\Controllers\Web\AttachmentController::class, 'store'])->name('create');
             Route::post('/', [\App\Http\Controllers\Web\AttachmentController::class, 'store'])->name('store');
             Route::get('/{id}', [\App\Http\Controllers\Web\AttachmentController::class, 'show'])->name('show');
             Route::get('/{id}/edit', [\App\Http\Controllers\Web\AttachmentController::class, 'edit'])->name('edit');
-            Route::put('/{id}', [\App\Http\Controllers\Web\AttachmentController::class, 'update'])->name('update');
+            Route::put('/update/{id}', [\App\Http\Controllers\Web\AttachmentController::class, 'update'])->name('update');
+            Route::match(['put', 'post'], '/{id}', [\App\Http\Controllers\Web\AttachmentController::class, 'update'])->name('update.legacy');
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Web\AttachmentController::class, 'destroy'])->name('delete');
             Route::delete('/{id}', [\App\Http\Controllers\Web\AttachmentController::class, 'destroy'])->name('destroy');
         });
-                // Menu Module
+        // Menu Module
         Route::prefix('menus')->name('menus.')->group(function () {
             Route::get('/', [\App\Http\Controllers\Web\MenuController::class, 'index'])->name('index');
             Route::get('/list', [\App\Http\Controllers\Web\MenuController::class, 'listAjaxView'])->name('list');
             Route::get('/list/data', [\App\Http\Controllers\Web\MenuController::class, 'listAjaxData'])->name('list.data');
             Route::get('/add', [\App\Http\Controllers\Web\MenuController::class, 'add'])->name('add');
+            Route::post('/create', [\App\Http\Controllers\Web\MenuController::class, 'store'])->name('create');
             Route::post('/', [\App\Http\Controllers\Web\MenuController::class, 'store'])->name('store');
             Route::get('/{id}', [\App\Http\Controllers\Web\MenuController::class, 'show'])->name('show');
             Route::get('/{id}/edit', [\App\Http\Controllers\Web\MenuController::class, 'edit'])->name('edit');
-            Route::put('/{id}', [\App\Http\Controllers\Web\MenuController::class, 'update'])->name('update');
+            Route::put('/update/{id}', [\App\Http\Controllers\Web\MenuController::class, 'update'])->name('update');
+            Route::match(['put', 'post'], '/{id}', [\App\Http\Controllers\Web\MenuController::class, 'update'])->name('update.legacy');
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Web\MenuController::class, 'destroy'])->name('delete');
             Route::delete('/{id}', [\App\Http\Controllers\Web\MenuController::class, 'destroy'])->name('destroy');
         });
-                // Message Module
+        // Message Module
         Route::prefix('messages')->name('messages.')->group(function () {
             Route::get('/', [\App\Http\Controllers\Web\MessageController::class, 'index'])->name('index');
             Route::get('/list', [\App\Http\Controllers\Web\MessageController::class, 'listAjaxView'])->name('list');
             Route::get('/list/data', [\App\Http\Controllers\Web\MessageController::class, 'listAjaxData'])->name('list.data');
             Route::get('/add', [\App\Http\Controllers\Web\MessageController::class, 'add'])->name('add');
+            Route::post('/create', [\App\Http\Controllers\Web\MessageController::class, 'store'])->name('create');
             Route::post('/', [\App\Http\Controllers\Web\MessageController::class, 'store'])->name('store');
             Route::get('/{id}', [\App\Http\Controllers\Web\MessageController::class, 'show'])->name('show');
             Route::get('/{id}/edit', [\App\Http\Controllers\Web\MessageController::class, 'edit'])->name('edit');
-            Route::put('/{id}', [\App\Http\Controllers\Web\MessageController::class, 'update'])->name('update');
+            Route::put('/update/{id}', [\App\Http\Controllers\Web\MessageController::class, 'update'])->name('update');
+            Route::match(['put', 'post'], '/{id}', [\App\Http\Controllers\Web\MessageController::class, 'update'])->name('update.legacy');
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Web\MessageController::class, 'destroy'])->name('delete');
             Route::delete('/{id}', [\App\Http\Controllers\Web\MessageController::class, 'destroy'])->name('destroy');
         });
-                // Client Module
+        // Client Module
         Route::prefix('clients')->name('clients.')->group(function () {
             Route::get('/', [\App\Http\Controllers\Web\ClientController::class, 'index'])->name('index');
             Route::get('/list', [\App\Http\Controllers\Web\ClientController::class, 'listAjaxView'])->name('list');
             Route::get('/list/data', [\App\Http\Controllers\Web\ClientController::class, 'listAjaxData'])->name('list.data');
             Route::get('/add', [\App\Http\Controllers\Web\ClientController::class, 'add'])->name('add');
+            Route::post('/create', [\App\Http\Controllers\Web\ClientController::class, 'store'])->name('create');
             Route::post('/', [\App\Http\Controllers\Web\ClientController::class, 'store'])->name('store');
             Route::get('/{id}', [\App\Http\Controllers\Web\ClientController::class, 'show'])->name('show');
             Route::get('/{id}/edit', [\App\Http\Controllers\Web\ClientController::class, 'edit'])->name('edit');
-            Route::put('/{id}', [\App\Http\Controllers\Web\ClientController::class, 'update'])->name('update');
+            Route::put('/update/{id}', [\App\Http\Controllers\Web\ClientController::class, 'update'])->name('update');
+            Route::match(['put', 'post'], '/{id}', [\App\Http\Controllers\Web\ClientController::class, 'update'])->name('update.legacy');
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Web\ClientController::class, 'destroy'])->name('delete');
             Route::delete('/{id}', [\App\Http\Controllers\Web\ClientController::class, 'destroy'])->name('destroy');
         });
-                // Testimonial Module
+        // Testimonial Module
         Route::prefix('testimonials')->name('testimonials.')->group(function () {
             Route::get('/', [\App\Http\Controllers\Web\TestimonialController::class, 'index'])->name('index');
             Route::get('/list', [\App\Http\Controllers\Web\TestimonialController::class, 'listAjaxView'])->name('list');
             Route::get('/list/data', [\App\Http\Controllers\Web\TestimonialController::class, 'listAjaxData'])->name('list.data');
             Route::get('/add', [\App\Http\Controllers\Web\TestimonialController::class, 'add'])->name('add');
+            Route::post('/create', [\App\Http\Controllers\Web\TestimonialController::class, 'store'])->name('create');
             Route::post('/', [\App\Http\Controllers\Web\TestimonialController::class, 'store'])->name('store');
             Route::get('/{id}', [\App\Http\Controllers\Web\TestimonialController::class, 'show'])->name('show');
             Route::get('/{id}/edit', [\App\Http\Controllers\Web\TestimonialController::class, 'edit'])->name('edit');
-            Route::put('/{id}', [\App\Http\Controllers\Web\TestimonialController::class, 'update'])->name('update');
+            Route::put('/update/{id}', [\App\Http\Controllers\Web\TestimonialController::class, 'update'])->name('update');
+            Route::match(['put', 'post'], '/{id}', [\App\Http\Controllers\Web\TestimonialController::class, 'update'])->name('update.legacy');
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Web\TestimonialController::class, 'destroy'])->name('delete');
             Route::delete('/{id}', [\App\Http\Controllers\Web\TestimonialController::class, 'destroy'])->name('destroy');
+        });
+        // ProductApplication Module
+        Route::prefix('product_applications')->name('product_applications.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Web\ProductApplicationController::class, 'index'])->name('index');
+            Route::get('/list', [\App\Http\Controllers\Web\ProductApplicationController::class, 'listAjaxView'])->name('list');
+            Route::get('/list/data', [\App\Http\Controllers\Web\ProductApplicationController::class, 'listAjaxData'])->name('list.data');
+            Route::get('/add', [\App\Http\Controllers\Web\ProductApplicationController::class, 'add'])->name('add');
+            Route::post('/create', [\App\Http\Controllers\Web\ProductApplicationController::class, 'store'])->name('create');
+            Route::post('/', [\App\Http\Controllers\Web\ProductApplicationController::class, 'store'])->name('store');
+            Route::get('/{id}', [\App\Http\Controllers\Web\ProductApplicationController::class, 'show'])->name('show');
+            Route::get('/{id}/edit', [\App\Http\Controllers\Web\ProductApplicationController::class, 'edit'])->name('edit');
+            Route::put('/update/{id}', [\App\Http\Controllers\Web\ProductApplicationController::class, 'update'])->name('update');
+            Route::match(['put', 'post'], '/{id}', [\App\Http\Controllers\Web\ProductApplicationController::class, 'update'])->name('update.legacy');
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Web\ProductApplicationController::class, 'destroy'])->name('delete');
+            Route::delete('/{id}', [\App\Http\Controllers\Web\ProductApplicationController::class, 'destroy'])->name('destroy');
+        });
+                // News Module
+        Route::prefix('news')->name('news.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Web\NewsController::class, 'index'])->name('index');
+            Route::get('/list', [\App\Http\Controllers\Web\NewsController::class, 'listAjaxView'])->name('list');
+            Route::get('/list/data', [\App\Http\Controllers\Web\NewsController::class, 'listAjaxData'])->name('list.data');
+            Route::get('/add', [\App\Http\Controllers\Web\NewsController::class, 'add'])->name('add');
+            Route::post('/create', [\App\Http\Controllers\Web\NewsController::class, 'store'])->name('create');
+            Route::post('/', [\App\Http\Controllers\Web\NewsController::class, 'store'])->name('store');
+            Route::get('/{id}', [\App\Http\Controllers\Web\NewsController::class, 'show'])->name('show');
+            Route::get('/{id}/edit', [\App\Http\Controllers\Web\NewsController::class, 'edit'])->name('edit');
+            Route::put('/update/{id}', [\App\Http\Controllers\Web\NewsController::class, 'update'])->name('update');
+            Route::match(['put', 'post'], '/{id}', [\App\Http\Controllers\Web\NewsController::class, 'update']);
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Web\NewsController::class, 'destroy'])->name('delete');
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Web\NewsController::class, 'destroy'])->name('destroy');
+            Route::delete('/{id}', [\App\Http\Controllers\Web\NewsController::class, 'destroy']);
+        });
+                // Brochure Module
+        Route::prefix('brochures')->name('brochures.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Web\BrochureController::class, 'index'])->name('index');
+            Route::get('/list', [\App\Http\Controllers\Web\BrochureController::class, 'listAjaxView'])->name('list');
+            Route::get('/list/data', [\App\Http\Controllers\Web\BrochureController::class, 'listAjaxData'])->name('list.data');
+            Route::get('/add', [\App\Http\Controllers\Web\BrochureController::class, 'add'])->name('add');
+            Route::post('/create', [\App\Http\Controllers\Web\BrochureController::class, 'store'])->name('create');
+            Route::post('/', [\App\Http\Controllers\Web\BrochureController::class, 'store'])->name('store');
+            Route::get('/{id}', [\App\Http\Controllers\Web\BrochureController::class, 'show'])->name('show');
+            Route::get('/{id}/edit', [\App\Http\Controllers\Web\BrochureController::class, 'edit'])->name('edit');
+            Route::post('/{id}/toggle-publish', [\App\Http\Controllers\Web\BrochureController::class, 'togglePublish'])->name('toggle_publish');
+            Route::put('/update/{id}', [\App\Http\Controllers\Web\BrochureController::class, 'update'])->name('update');
+            Route::match(['put', 'post'], '/{id}', [\App\Http\Controllers\Web\BrochureController::class, 'update']);
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Web\BrochureController::class, 'destroy'])->name('delete');
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Web\BrochureController::class, 'destroy'])->name('destroy');
+            Route::delete('/{id}', [\App\Http\Controllers\Web\BrochureController::class, 'destroy']);
         });
         /*==new route==*/
     });

@@ -38,6 +38,25 @@ class ArchitectureIntegrationTest extends TestCase
         $responseId->assertSee('Dasbor');
     }
 
+    public function test_default_locale_comes_from_m_base_setup_default_lang(): void
+    {
+        $user = User::factory()->create([
+            'username' => 'admin_test',
+            'is_active' => true,
+        ]);
+
+        \App\Models\BaseSetup::create([
+            'title' => 'Test Base Setup',
+            'default_lang' => 'id',
+            'is_active' => true,
+        ]);
+
+        // Access dashboard without any ?lang or session
+        $response = $this->actingAs($user)->get('/admin/dashboard');
+        $response->assertStatus(200);
+        $response->assertSee('Dasbor');
+    }
+
     public function test_passport_login_and_authenticated_api_flow(): void
     {
         $user = User::factory()->create([

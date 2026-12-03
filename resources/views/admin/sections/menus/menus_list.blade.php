@@ -19,10 +19,12 @@
             <a href="{{ route('admin.menus.list') }}" class="btn btn--ghost">
                 Switch to Ajax List
             </a>
+            @if(!empty($access->can_create))
             <a href="{{ route('admin.menus.add') }}" class="btn btn--primary">
                 <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
                 Add Menu
             </a>
+            @endif
         </div>
     </section>
 
@@ -126,9 +128,15 @@
                                 <td>{{ $item->is_footer ?? '-' }}</td>
                                 <td>
                                     <div class="data-cell-actions" style="justify-content: flex-end;">
+                                        @if(!empty($access->can_read))
                                         {{ btn_detail(route('admin.menus.show', $item->id), 'View details') }}
+                                        @endif
+                                        @if(!empty($access->can_update))
                                         {{ btn_edit(route('admin.menus.edit', $item->id), 'Edit Menu') }}
-                                        {{ btn_delete(route('admin.menus.destroy', $item->id), null, 'Delete Menu', null, $item->code ?? 'Menu') }}
+                                        @endif
+                                        @if(!empty($access->can_delete))
+                                        {{ btn_delete(route('admin.menus.destroy', $item->id), null, 'Delete Menu', null, $item->title ?? 'Menu') }}
+                                        @endif
                                     </div>
                                 </td>
                             </tr>

@@ -13,13 +13,15 @@
 
     <!-- Dynamic / Generated Sidebar Menu -->
     @php
-        $sidebarmenuPath = storage_path('app/private/sidebarmenu.html');
+        $user = Auth::user();
+        $sidebarMenuService = app(\App\Services\SidebarMenuService::class);
+        $sidebarmenuHtml = $sidebarMenuService->getMenuHtml($user?->m_role_id, $user?->id);
     @endphp
 
-    @if(file_exists($sidebarmenuPath))
-        {!! file_get_contents($sidebarmenuPath) !!}
+    @if(!empty($sidebarmenuHtml))
+        {!! $sidebarmenuHtml !!}
     @else
-        <!-- Fallback Workspace Section if sidebarmenu.html not yet generated -->
+        <!-- Fallback Workspace Section if no dynamic menus configured -->
         <nav class="nav-section">
             <div class="nav-label">Workspace</div>
             <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'is-active' : '' }}" href="{{ route('admin.dashboard') }}">

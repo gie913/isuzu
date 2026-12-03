@@ -4,7 +4,9 @@ namespace App\Repositories\Sql;
 
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
 abstract class SqlBaseRepository
@@ -101,6 +103,8 @@ abstract class SqlBaseRepository
             $attributes['is_active'] = true;
         }
 
+        $attributes = $this->preparePublishAttributes($attributes);
+
         return $this->model->newQuery()->create($attributes);
     }
 
@@ -124,9 +128,58 @@ abstract class SqlBaseRepository
             $attributes['updated_by'] = (string) Auth::id();
         }
 
+        $attributes = $this->preparePublishAttributes($attributes);
+
         $record->update($attributes);
 
         return $record;
+    }
+
+    /**
+     * Standardize is_published lifecycle logic:
+     * - If is_published is present in attributes and model table supports it:
+     *   - If is_published is truthy (1/true/'1'):
+     *     - published_at: use provided date or default to now()
+     *     - published_by: set to current user id if table has column
+     *     - published_by_name: set to current user name if table has column
+     *   - If is_published is falsy (0/false/'0'):
+     *     - is_published = 0
+     *
+     * @param array $attributes
+     * @return array
+     */
+    protected function preparePublishAttributes(array $attributes): array
+    {
+        $table = $this->model->getTable();
+
+        if (array_key_exists('is_published', $attributes) && Schema::hasColumn($table, 'is_published')) {
+            $isPublished = filter_var($attributes['is_published'], FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
+            if ($isPublished === null) {
+                $isPublished = ((string) $attributes['is_published'] === '1' || (int) $attributes['is_published'] === 1);
+            }
+
+            $attributes['is_published'] = $isPublished ? 1 : 0;
+
+            if ($isPublished) {
+                if (Schema::hasColumn($table, 'published_at')) {
+                    $attributes['published_at'] = !empty($attributes['published_at'])
+                        ? Carbon::parse($attributes['published_at'])->toDateTimeString()
+                        : Carbon::now()->toDateTimeString();
+                }
+
+                $user = Auth::user();
+                if ($user) {
+                    if (Schema::hasColumn($table, 'published_by')) {
+                        $attributes['published_by'] = (string) $user->id;
+                    }
+                    if (Schema::hasColumn($table, 'published_by_name')) {
+                        $attributes['published_by_name'] = $user->name ?? $user->username ?? '';
+                    }
+                }
+            }
+        }
+
+        return $attributes;
     }
 
     /**

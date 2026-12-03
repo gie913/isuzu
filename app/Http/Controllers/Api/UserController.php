@@ -36,10 +36,11 @@ class UserController extends BaseController
     public function store(Request $request): JsonResponse
     {
         $validator = Validator::make($request->all(), [
-            'name'     => 'required|string|max:255',
-            'username' => 'nullable|string|max:50|unique:m_user,username',
-            'email'    => 'required|email|unique:m_user,email',
-            'password' => 'required|string|min:8',
+            'name'      => 'required|string|max:255',
+            'username'  => 'nullable|string|max:50|unique:m_user,username',
+            'email'     => 'required|email|unique:m_user,email',
+            'password'  => 'required|string|min:8',
+            'image_src' => 'nullable|string',
         ]);
 
         if ($validator->fails()) {
@@ -53,9 +54,10 @@ class UserController extends BaseController
     public function update(Request $request, string $id): JsonResponse
     {
         $validator = Validator::make($request->all(), [
-            'name'     => 'sometimes|string|max:255',
-            'username' => 'sometimes|nullable|string|max:50|unique:m_user,username,' . $id,
-            'email'    => 'sometimes|email|unique:m_user,email,' . $id,
+            'name'      => 'sometimes|string|max:255',
+            'username'  => 'sometimes|nullable|string|max:50|unique:m_user,username,' . $id,
+            'email'     => 'sometimes|email|unique:m_user,email,' . $id,
+            'image_src' => 'sometimes|nullable|string',
         ]);
 
         if ($validator->fails()) {

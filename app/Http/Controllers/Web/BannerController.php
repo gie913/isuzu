@@ -8,6 +8,7 @@ use App\Services\BannerService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
 class BannerController extends Controller
@@ -28,12 +29,14 @@ class BannerController extends Controller
             abort(403, 'Unauthorized module access.');
         }
 
+        $user = Auth::user();
         $result = $this->bannerService->all();
 
         return view('admin.sections.banners.banners_list', [
             'items'       => $result['data'],
             'moduleName'  => $this->bannerService->findModuleName(),
             'moduleCode'  => $this->bannerService->findModuleCode(),
+            'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->bannerService->findModuleCode()),
             'breadcrumbs' => [
                 ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
                 ['name' => 'Banners', 'url' => route('admin.banners.index')],
@@ -50,9 +53,12 @@ class BannerController extends Controller
             abort(403, 'Unauthorized module access.');
         }
 
+        $user = Auth::user();
+
         return view('admin.sections.banners.banners_list_ajax', [
             'moduleName'  => $this->bannerService->findModuleName(),
             'moduleCode'  => $this->bannerService->findModuleCode(),
+            'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->bannerService->findModuleCode()),
             'breadcrumbs' => [
                 ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
                 ['name' => 'Banners', 'url' => route('admin.banners.index')],
@@ -109,18 +115,28 @@ class BannerController extends Controller
   10 => 'published_by_name',
 );
 
+        $user = Auth::user();
+        $access = ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->bannerService->findModuleCode());
+
         $res = $this->bannerService->paginate($perPage, $search, $searchColumns, $orderBy, $orderDir);
         $paginator = $res['data'];
 
-        $items = collect($paginator->items())->map(function ($item, $idx) {
+        $items = collect($paginator->items())->map(function ($item, $idx) use ($access) {
             $initials = strtoupper(substr($item->title ?? 'I', 0, 2));
             $avatarClass = 'ma-' . (($idx % 6) + 1);
 
-            $actionsHtml = '<div class="data-cell-actions" style="justify-content: flex-end;">'
-                . btn_detail(route('admin.banners.show', $item->id), 'View details') . ' '
-                . btn_edit(route('admin.banners.edit', $item->id), 'Edit Banner') . ' '
-                . btn_delete(route('admin.banners.destroy', $item->id), null, 'Delete Banner', null, $item->title ?? 'Banner')
-                . '</div>';
+            $actionsParts = [];
+            if (!empty($access->can_read)) {
+                $actionsParts[] = btn_detail(route('admin.banners.show', $item->id), 'View details');
+            }
+            if (!empty($access->can_update)) {
+                $actionsParts[] = btn_edit(route('admin.banners.edit', $item->id), 'Edit Banner');
+            }
+            if (!empty($access->can_delete)) {
+                $actionsParts[] = btn_delete(route('admin.banners.destroy', $item->id), null, 'Delete Banner', null, $item->title ?? 'Banner');
+            }
+
+            $actionsHtml = '<div class="data-cell-actions" style="justify-content: flex-end;">' . implode(' ', $actionsParts) . '</div>';
 
             return [
                 'id'           => $item->id,

@@ -5,6 +5,74 @@
 ])
 
 @section('css')
+<style>
+    /* Fixed Table Columns (Checkbox, Name & Actions) like users_list */
+    .table-scroll-container {
+        overflow-x: auto;
+        margin: 0 -22px;
+        position: relative;
+    }
+
+    #dataTable {
+        margin: 0 22px;
+        min-width: 1700px;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    /* Fixed Checkbox column (1st column) */
+    #dataTable th:nth-child(1),
+    #dataTable td:nth-child(1) {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        background: var(--bg-card);
+        width: 44px;
+        min-width: 44px;
+    }
+
+    /* Fixed Name column (2nd column) */
+    #dataTable th:nth-child(2),
+    #dataTable td:nth-child(2) {
+        position: sticky;
+        left: 44px;
+        z-index: 2;
+        background: var(--bg-card);
+        min-width: 200px;
+        box-shadow: 2px 0 6px -2px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Fixed Actions column (last column) */
+    #dataTable th:last-child,
+    #dataTable td:last-child {
+        position: sticky;
+        right: 0;
+        z-index: 2;
+        background: var(--bg-card);
+        min-width: 140px;
+        box-shadow: -2px 0 6px -2px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Keep top-left and top-right headers above scrolling body cells */
+    #dataTable thead th:nth-child(1),
+    #dataTable thead th:nth-child(2),
+    #dataTable thead th:last-child {
+        z-index: 5;
+    }
+
+    /* Preserve hover & selected row backgrounds on sticky columns */
+    #dataTable tbody tr:hover td:nth-child(1),
+    #dataTable tbody tr:hover td:nth-child(2),
+    #dataTable tbody tr:hover td:last-child {
+        background: var(--bg-hover) !important;
+    }
+
+    #dataTable tbody tr.is-selected td:nth-child(1),
+    #dataTable tbody tr.is-selected td:nth-child(2),
+    #dataTable tbody tr.is-selected td:last-child {
+        background: var(--primary-soft) !important;
+    }
+</style>
 @endsection
 
 @section('content')
@@ -19,10 +87,12 @@
             <a href="{{ route('admin.products.list') }}" class="btn btn--ghost">
                 Switch to Ajax List
             </a>
+            @if(!empty($access->can_create))
             <a href="{{ route('admin.products.add') }}" class="btn btn--primary">
                 <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
                 Add Products
             </a>
+            @endif
         </div>
     </section>
 
@@ -57,49 +127,47 @@
                 </div>
             </div>
 
-            <div style="overflow-x:auto;margin:0 -22px">
-                <table class="data-table" id="dataTable" style="margin:0 22px;min-width:900px">
+            <div class="table-scroll-container">
+                <table class="data-table" id="dataTable">
                     <thead>
                         <tr>
                             <th style="width:32px">
                                 <label class="check"><input type="checkbox" id="selectAll"><span class="box"></span></label>
                             </th>
-                            <th>Slug</th>
-                            <th>Meta Description</th>
-                            <th>Name</th>
-                            <th>M Product Type Id</th>
-                            <th>M Product Category Id</th>
-                            <th>Wheel Configuration Id</th>
-                            <th>Load Capacity Id</th>
-                            <th>Wheelbase Id</th>
-                            <th>Horse Power Id</th>
-                            <th>Seating Capacity Id</th>
-                            <th>Production Year</th>
-                            <th>Price</th>
-                            <th>Description</th>
-                            <th>Image1 Src</th>
-                            <th>Image2 Src</th>
-                            <th>Image3 Src</th>
-                            <th>Image4 Src</th>
-                            <th>Image5 Src</th>
-                            <th>File</th>
-                            <th>Tag</th>
-                            <th>Is Published</th>
-                            <th>Published At</th>
-                            <th>Published By</th>
-                            <th>Published By Name</th>
-                            <th>Show As Banner</th>
-                            <th>Total Views</th>
+                            <th>{{ __('label.name') ?? 'Nama' }}</th>
+                            <th>Gambar</th>
+                            <th>{{ __('general.product_type') }}</th>
+                            <th>{{ __('general.product_category') }}</th>
+                            <th>{{ __('general.load_capacity') }}</th>
+                            <th>{{ __('general.wheel_configuration') }}</th>
+                            <th>{{ __('general.wheelbase') }}</th>
+                            <th>{{ __('general.price') }}</th>
+                            <th>{{ __('general.tag') }}</th>
+                            <th>Status Publikasi</th>
+                          
                             <th style="text-align:right">{{ __('label.actions') }}</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse($items as $index => $item)
                             @php
-                                $initials = strtoupper(substr($item->slug ?? 'I', 0, 2));
+                                $initials = strtoupper(substr($item->name ?? $item->slug ?? 'PR', 0, 2));
                                 $avatarClass = 'ma-' . (($index % 6) + 1);
+                                $searchTokens = strtolower(implode(' ', array_filter([
+                                    $item->name,
+                                    $item->slug,
+                                    $item->tag,
+                                    $item->production_year,
+                                    $item->product_type_name,
+                                    $item->product_category_name,
+                                    $item->product_load_name,
+                                    $item->product_wheel_configuration_name,
+                                    $item->product_wheelbase_name,
+                                    $item->product_horse_power_name,
+                                    $item->product_applications,
+                                ])));
                             @endphp
-                            <tr class="data-row" data-name="{{ strtolower($item->slug ?? '') }}">
+                            <tr class="data-row" data-name="{{ $searchTokens }}">
                                 <td>
                                     <label class="check"><input type="checkbox" class="row-checkbox"><span class="box"></span></label>
                                 </td>
@@ -109,48 +177,59 @@
                                         <div class="data-cell-user-meta">
                                             <div class="data-cell-user-name">
                                                 <a href="{{ route('admin.products.show', $item->id) }}" style="color:inherit;text-decoration:none;font-weight:600;">
-                                                    {{ $item->slug ?? '-' }}
+                                                    {{ $item->name ?? '-' }}
                                                 </a>
+                                            </div>
+                                            <div class="data-cell-user-sub" style="font-size: 11px; color: var(--t-light);">
+                                                {{ $item->slug ?? '-' }}
                                             </div>
                                         </div>
                                     </div>
                                 </td>
-                                <td>{{ $item->meta_description ?? '-' }}</td>
-                                <td>{{ $item->name ?? '-' }}</td>
-                                <td>{{ $item->m_product_type_id ?? '-' }}</td>
-                                <td>{{ $item->m_product_category_id ?? '-' }}</td>
-                                <td>{{ $item->wheel_configuration_id ?? '-' }}</td>
-                                <td>{{ $item->load_capacity_id ?? '-' }}</td>
-                                <td>{{ $item->wheelbase_id ?? '-' }}</td>
-                                <td>{{ $item->horse_power_id ?? '-' }}</td>
-                                <td>{{ $item->seating_capacity_id ?? '-' }}</td>
-                                <td>{{ $item->production_year ?? '-' }}</td>
-                                <td>{{ $item->price ?? '-' }}</td>
-                                <td>{{ $item->description ?? '-' }}</td>
-                                <td>{{ $item->image1_src ?? '-' }}</td>
-                                <td>{{ $item->image2_src ?? '-' }}</td>
-                                <td>{{ $item->image3_src ?? '-' }}</td>
-                                <td>{{ $item->image4_src ?? '-' }}</td>
-                                <td>{{ $item->image5_src ?? '-' }}</td>
-                                <td>{{ $item->file ?? '-' }}</td>
-                                <td>{{ $item->tag ?? '-' }}</td>
-                                <td>{{ $item->is_published ?? '-' }}</td>
-                                <td>{{ $item->published_at ?? '-' }}</td>
-                                <td>{{ $item->published_by ?? '-' }}</td>
-                                <td>{{ $item->published_by_name ?? '-' }}</td>
-                                <td>{{ $item->show_as_banner ?? '-' }}</td>
-                                <td>{{ $item->total_views ?? '-' }}</td>
+                                <td>{!! show_image($item->image1_src, 50, 50) !!}</td>
+                                <td>
+                                    @if(!empty($item->product_type_name))
+                                        <span class="badge info">{{ $item->product_type_name }}</span>
+                                    @else
+                                        <span style="color:var(--t-light)">-</span>
+                                    @endif
+                                </td>
+                                <td>{{ $item->product_category_name ?? '-' }}</td>
+                                <td>{{ $item->product_load_name ?? '-' }}</td>
+                                <td>{{ $item->product_wheel_configuration_name ?? '-' }}</td>
+                                <td>{{ $item->product_wheelbase_name ?? '-' }}</td>
+                                <td>{{ $item->price ? 'Rp ' . number_format($item->price, 0, ',', '.') : '-' }}</td>
+                                <td>
+                                    @if(!empty($item->tag))
+                                        <span class="badge success">{{ $item->tag }}</span>
+                                    @else
+                                        <span style="color:var(--t-light)">-</span>
+                                    @endif
+                                </td>
+                                <td>
+                                    @if($item->is_published)
+                                        <span class="badge success dot">Published</span>
+                                    @else
+                                        <span class="badge dot" style="color:var(--t-light)">Draft</span>
+                                    @endif
+                                </td>
                                 <td>
                                     <div class="data-cell-actions" style="justify-content: flex-end;">
+                                        @if(!empty($access->can_read))
                                         {{ btn_detail(route('admin.products.show', $item->id), 'View details') }}
-                                        {{ btn_edit(route('admin.products.edit', $item->id), 'Edit Products') }}
-                                        {{ btn_delete(route('admin.products.destroy', $item->id), null, 'Delete Products', null, $item->slug ?? 'Products') }}
+                                        @endif
+                                        @if(!empty($access->can_update))
+                                        {{ btn_edit(route('admin.products.edit', $item->id), 'Edit Product') }}
+                                        @endif
+                                        @if(!empty($access->can_delete))
+                                        {{ btn_delete(route('admin.products.destroy', $item->id), null, 'Delete Product', null, $item->name ?? 'Product') }}
+                                        @endif
                                     </div>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="28" style="text-align:center;padding:32px;color:var(--t-light);">
+                                <td colspan="16" style="text-align:center;padding:32px;color:var(--t-light);">
                                     {{ __('message.not_found') }}
                                 </td>
                             </tr>

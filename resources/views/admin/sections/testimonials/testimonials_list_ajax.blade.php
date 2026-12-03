@@ -19,10 +19,12 @@
             <a href="{{ route('admin.testimonials.index') }}" class="btn btn--ghost">
                 Standard View
             </a>
+            @if(!empty($access->can_create))
             <a href="{{ route('admin.testimonials.add') }}" class="btn btn--primary">
                 <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
                 Add Testimonial
             </a>
+            @endif
         </div>
     </section>
 

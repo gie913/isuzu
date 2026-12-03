@@ -19,10 +19,12 @@
             <a href="{{ route('admin.banners.index') }}" class="btn btn--ghost">
                 Standard View
             </a>
+            @if(!empty($access->can_create))
             <a href="{{ route('admin.banners.add') }}" class="btn btn--primary">
                 <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
                 Add Banner
             </a>
+            @endif
         </div>
     </section>
 

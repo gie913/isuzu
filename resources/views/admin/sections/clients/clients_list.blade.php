@@ -19,10 +19,12 @@
             <a href="{{ route('admin.clients.list') }}" class="btn btn--ghost">
                 Switch to Ajax List
             </a>
+            @if(!empty($access->can_create))
             <a href="{{ route('admin.clients.add') }}" class="btn btn--primary">
                 <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
                 Add Client
             </a>
+            @endif
         </div>
     </section>
 
@@ -112,9 +114,15 @@
                                 <td>{{ $item->published_by_name ?? '-' }}</td>
                                 <td>
                                     <div class="data-cell-actions" style="justify-content: flex-end;">
+                                        @if(!empty($access->can_read))
                                         {{ btn_detail(route('admin.clients.show', $item->id), 'View details') }}
+                                        @endif
+                                        @if(!empty($access->can_update))
                                         {{ btn_edit(route('admin.clients.edit', $item->id), 'Edit Client') }}
+                                        @endif
+                                        @if(!empty($access->can_delete))
                                         {{ btn_delete(route('admin.clients.destroy', $item->id), null, 'Delete Client', null, $item->name ?? 'Client') }}
+                                        @endif
                                     </div>
                                 </td>
                             </tr>

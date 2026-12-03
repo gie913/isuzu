@@ -16,12 +16,12 @@
             <p class="hero-sub">Create a new record in Menus.</p>
         </div>
         <div class="hero-actions">
-            <a href="{{ route('admin.menus.index') }}" class="btn btn--ghost">
-                {{ __('form.back') }}
-            </a>
             <button type="submit" form="addForm" class="btn btn--primary">
                 {{ __('form.submit') }}
             </button>
+            <a href="{{ route('admin.menus.index') }}" class="btn btn--ghost">
+                {{ __('form.back') }}
+            </a>
         </div>
     </section>
 
@@ -215,9 +215,9 @@
                 </div>
 
                 <div class="form-actions" style="margin-top: 24px;">
-                    <a href="{{ route('admin.menus.index') }}" class="btn btn--ghost">{{ __('form.back') }}</a>
-                    <span class="spacer"></span>
                     <button type="submit" class="btn btn--primary">{{ __('form.submit') }}</button>
+                    <span class="spacer"></span>
+                    <a href="{{ route('admin.menus.index') }}" class="btn btn--ghost">{{ __('form.back') }}</a>
                 </div>
             </form>
         </section>

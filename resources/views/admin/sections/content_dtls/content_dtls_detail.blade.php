@@ -16,12 +16,12 @@
             <p class="hero-sub">Complete details and metadata overview.</p>
         </div>
         <div class="hero-actions">
-            <a href="{{ route('admin.content_dtls.index') }}" class="btn btn--ghost">
-                {{ __('form.back') }}
-            </a>
             <a href="{{ route('admin.content_dtls.edit', $item->id) }}" class="btn btn--primary">
                 <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg>
                 Edit Content_dtl
+            </a>
+            <a href="{{ route('admin.content_dtls.index') }}" class="btn btn--ghost">
+                {{ __('form.back') }}
             </a>
         </div>
     </section>
@@ -111,8 +111,6 @@
             </div>
 
             <div class="form-actions" style="margin-top: 24px;">
-                <a href="{{ route('admin.content_dtls.index') }}" class="btn btn--ghost">{{ __('form.back') }}</a>
-                <span class="spacer"></span>
                 <a href="{{ route('admin.content_dtls.edit', $item->id) }}" class="btn btn--primary">Edit Content_dtl</a>
                 <form action="{{ route('admin.content_dtls.destroy', $item->id) }}" method="POST" class="form-delete-swal" data-record-name="{{ $item->name ?? 'Content_dtl' }}" style="display:inline;">
                     @csrf
@@ -121,6 +119,8 @@
                         Delete Content_dtl
                     </button>
                 </form>
+                <span class="spacer"></span>
+                <a href="{{ route('admin.content_dtls.index') }}" class="btn btn--ghost">{{ __('form.back') }}</a>
             </div>
         </section>
     </div>

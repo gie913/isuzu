@@ -8,6 +8,7 @@ use App\Services\TestimonialService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
 class TestimonialController extends Controller
@@ -28,12 +29,14 @@ class TestimonialController extends Controller
             abort(403, 'Unauthorized module access.');
         }
 
+        $user = Auth::user();
         $result = $this->testimonialService->all();
 
         return view('admin.sections.testimonials.testimonials_list', [
             'items'       => $result['data'],
             'moduleName'  => $this->testimonialService->findModuleName(),
             'moduleCode'  => $this->testimonialService->findModuleCode(),
+            'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->testimonialService->findModuleCode()),
             'breadcrumbs' => [
                 ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
                 ['name' => 'Testimonials', 'url' => route('admin.testimonials.index')],
@@ -50,9 +53,12 @@ class TestimonialController extends Controller
             abort(403, 'Unauthorized module access.');
         }
 
+        $user = Auth::user();
+
         return view('admin.sections.testimonials.testimonials_list_ajax', [
             'moduleName'  => $this->testimonialService->findModuleName(),
             'moduleCode'  => $this->testimonialService->findModuleCode(),
+            'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->testimonialService->findModuleCode()),
             'breadcrumbs' => [
                 ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
                 ['name' => 'Testimonials', 'url' => route('admin.testimonials.index')],
@@ -103,18 +109,28 @@ class TestimonialController extends Controller
   7 => 'published_by_name',
 );
 
+        $user = Auth::user();
+        $access = ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->testimonialService->findModuleCode());
+
         $res = $this->testimonialService->paginate($perPage, $search, $searchColumns, $orderBy, $orderDir);
         $paginator = $res['data'];
 
-        $items = collect($paginator->items())->map(function ($item, $idx) {
+        $items = collect($paginator->items())->map(function ($item, $idx) use ($access) {
             $initials = strtoupper(substr($item->name ?? 'I', 0, 2));
             $avatarClass = 'ma-' . (($idx % 6) + 1);
 
-            $actionsHtml = '<div class="data-cell-actions" style="justify-content: flex-end;">'
-                . btn_detail(route('admin.testimonials.show', $item->id), 'View details') . ' '
-                . btn_edit(route('admin.testimonials.edit', $item->id), 'Edit Testimonial') . ' '
-                . btn_delete(route('admin.testimonials.destroy', $item->id), null, 'Delete Testimonial', null, $item->name ?? 'Testimonial')
-                . '</div>';
+            $actionsParts = [];
+            if (!empty($access->can_read)) {
+                $actionsParts[] = btn_detail(route('admin.testimonials.show', $item->id), 'View details');
+            }
+            if (!empty($access->can_update)) {
+                $actionsParts[] = btn_edit(route('admin.testimonials.edit', $item->id), 'Edit Testimonial');
+            }
+            if (!empty($access->can_delete)) {
+                $actionsParts[] = btn_delete(route('admin.testimonials.destroy', $item->id), null, 'Delete Testimonial', null, $item->name ?? 'Testimonial');
+            }
+
+            $actionsHtml = '<div class="data-cell-actions" style="justify-content: flex-end;">' . implode(' ', $actionsParts) . '</div>';
 
             return [
                 'id'           => $item->id,

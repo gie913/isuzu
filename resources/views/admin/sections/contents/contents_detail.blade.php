@@ -16,12 +16,12 @@
             <p class="hero-sub">Complete details and metadata overview.</p>
         </div>
         <div class="hero-actions">
-            <a href="{{ route('admin.contents.index') }}" class="btn btn--ghost">
-                {{ __('form.back') }}
-            </a>
             <a href="{{ route('admin.contents.edit', $item->id) }}" class="btn btn--primary">
                 <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg>
                 Edit Content
+            </a>
+            <a href="{{ route('admin.contents.index') }}" class="btn btn--ghost">
+                {{ __('form.back') }}
             </a>
         </div>
     </section>
@@ -147,8 +147,6 @@
             </div>
 
             <div class="form-actions" style="margin-top: 24px;">
-                <a href="{{ route('admin.contents.index') }}" class="btn btn--ghost">{{ __('form.back') }}</a>
-                <span class="spacer"></span>
                 <a href="{{ route('admin.contents.edit', $item->id) }}" class="btn btn--primary">Edit Content</a>
                 <form action="{{ route('admin.contents.destroy', $item->id) }}" method="POST" class="form-delete-swal" data-record-name="{{ $item->name ?? 'Content' }}" style="display:inline;">
                     @csrf
@@ -157,6 +155,8 @@
                         Delete Content
                     </button>
                 </form>
+                <span class="spacer"></span>
+                <a href="{{ route('admin.contents.index') }}" class="btn btn--ghost">{{ __('form.back') }}</a>
             </div>
         </section>
     </div>

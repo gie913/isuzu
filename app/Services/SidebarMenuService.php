@@ -8,7 +8,9 @@ use Illuminate\Support\Facades\File;
 class SidebarMenuService
 {
     /**
-     * Generate the sidebarmenu.html file in storage/app/private.
+     * Generate the sidebarmenu HTML file in storage/app/private.
+     * Generates a role-specific file: sidebarmenu_{roleId}.html
+     * (and maintains sidebarmenu.html as general fallback).
      *
      * @param string|null $roleId
      * @param string|null $userId
@@ -35,6 +37,29 @@ class SidebarMenuService
                   and m_m.is_menubar = 1
                 order by m_m.sort_number
             ", [$roleId]);
+
+            // Auto-include parents if child modules are accessible but parent module access entry is missing
+            $existingIds = array_column($rows, 'id');
+            $missingParentIds = [];
+            foreach ($rows as $r) {
+                if (!empty($r->parent_id) && !in_array($r->parent_id, $existingIds)) {
+                    $missingParentIds[] = $r->parent_id;
+                }
+            }
+            $missingParentIds = array_unique($missingParentIds);
+
+            if (!empty($missingParentIds)) {
+                $parentRows = DB::table('m_module')
+                    ->whereIn('id', $missingParentIds)
+                    ->where('is_active', 1)
+                    ->select('id', 'icon', 'path', 'resource_class', 'parent_id', 'sort_number', 'label')
+                    ->get();
+                foreach ($parentRows as $pr) {
+                    $rows[] = $pr;
+                }
+                // Sort by sort_number
+                usort($rows, fn($a, $b) => ($a->sort_number ?? 0) <=> ($b->sort_number ?? 0));
+            }
         }
 
         // Organize tree structure
@@ -96,16 +121,58 @@ class SidebarMenuService
 
         $html .= "</nav>\n";
 
-        // Save file in storage/app/private/sidebarmenu.html
+        // Save file in storage/app/private
         $dir = storage_path('app/private');
         if (!File::isDirectory($dir)) {
             File::makeDirectory($dir, 0755, true, true);
         }
 
-        $filePath = $dir . '/sidebarmenu.html';
-        File::put($filePath, $html);
+        // If roleId is present, write role-specific file to prevent multi-user collision
+        if (!empty($roleId)) {
+            $safeRoleId = preg_replace('/[^a-zA-Z0-9_\-]/', '_', $roleId);
+            $roleFilePath = $dir . "/sidebarmenu_{$safeRoleId}.html";
+            File::put($roleFilePath, $html);
+        }
 
-        return $filePath;
+        // Also update standard sidebarmenu.html (only if roleId is non-empty to prevent empty overwrite by unauthenticated/dummy tests)
+        $filePath = $dir . '/sidebarmenu.html';
+        if (!empty($roleId) || !File::exists($filePath)) {
+            File::put($filePath, $html);
+        }
+
+        return !empty($roleFilePath) ? $roleFilePath : $filePath;
+    }
+
+    /**
+     * Get the HTML content of the sidebar menu for a given role ID.
+     * Automatically generates and caches the file if it does not yet exist.
+     *
+     * @param string|null $roleId
+     * @param string|null $userId
+     * @return string
+     */
+    public function getMenuHtml(?string $roleId = null, ?string $userId = null): string
+    {
+        $dir = storage_path('app/private');
+        $safeRoleId = !empty($roleId) ? preg_replace('/[^a-zA-Z0-9_\-]/', '_', $roleId) : null;
+        $roleFilePath = $safeRoleId ? "{$dir}/sidebarmenu_{$safeRoleId}.html" : null;
+        $fallbackPath = "{$dir}/sidebarmenu.html";
+
+        if ($roleFilePath && File::exists($roleFilePath)) {
+            return File::get($roleFilePath);
+        }
+
+        // Generate on-demand if file is missing
+        $generatedPath = $this->generate($roleId, $userId);
+        if (File::exists($generatedPath)) {
+            return File::get($generatedPath);
+        }
+
+        if (File::exists($fallbackPath)) {
+            return File::get($fallbackPath);
+        }
+
+        return '';
     }
 
     /**

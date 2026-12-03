@@ -25,4 +25,16 @@ class SqlBaseSetupRepository extends SqlBaseRepository
             ->where('is_active', true)
             ->first();
     }
+
+    /**
+     * Find the first active base setup configuration.
+     *
+     * @return BaseSetup|null
+     */
+    public function findFirstActive(): ?BaseSetup
+    {
+        return $this->model->newQuery()
+            ->where('is_active', true)
+            ->first();
+    }
 }

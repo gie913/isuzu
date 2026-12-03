@@ -64,7 +64,9 @@ You are a senior software architect. Implement the following project architectur
 - No direct database queries or raw SQL logic inside models.
 
 #### E. Middleware Layer (`app/Http/Middleware/`)
-- `LanguageMiddleware` / `LangMiddleware`: Resolve locale from query string `?lang=` (fallback to session/config), persist to session if provided, set `app()->setLocale($lang)`.
+- `LanguageMiddleware` / `LangMiddleware`:
+  - **Default Locale**: Resolves dynamically from `m_base_setup.default_lang` via `BaseSetupService`, with graceful fallback to `config('app.locale', 'en')`.
+  - **Locale Switching & Dynamic Keys**: Verifies active locales against available directories in `lang/{key}` (specifically validating presence of `general.php` / `label.php`). When requested via `?lang={key}` or session, sets `app()->setLocale($key)` and persists to session.
 - `AuthorizationMiddleware`: Verify role-based permissions against module codes and actions (`can_read`, `can_create`, `can_update`, `can_delete`).
 - `HttpLogMiddleware`: Audit log incoming requests, user agent, IP address, and response statuses.
 
@@ -77,21 +79,102 @@ You are a senior software architect. Implement the following project architectur
 - Static helpers and Facades for transversal concerns:
   - `CMSAccessMenuHelper` / `CMSAccessHelper`: Menu rendering, access permission checks.
   - `GeneralHelper`: String formatting, reference generation, date transforms.
+  - `UploadSetupHelper`: Attribute builder for dynamic upload setups and modal cropper integrations (`upload_setup_attrs($moduleId, $name, $extra)`).
   - `TranslationHelper`: Dynamic translation lookups.
   - `NotificationHelper`: System alerts and notification dispatches.
 
-#### H. Localization / Languages (`resources/lang/` or `lang/`)
-- Organized by locale subdirectories (`en/`, `id/`, etc.).
-- Categorized files: `label.php`, `form.php`, `message.php`, `validation.php`.
-- Views and controllers reference translations via `__('file.key')`.
+#### H. File Upload & Media Lifecycle (`app/Services/UploadService.php`)
+- Managed upload system governed by configuration (`m_upload_setup`):
+  - **Asynchronous/Temporary Uploads**: Files uploaded via `POST /api/v1/upload-file` or `POST /api/v1/upload-cropped-image` stored as `tmp_{uuid}` with `is_temporary = 1` in `t_upload`.
+  - **Blade Form Integration**: File inputs tagged with `upload_file` class and `{!! upload_setup_attrs(...) !!}` paired with hidden input target for relative path or URL. Client uploader (`public/assets/js/uploader.js`) handles instant preview, dimension verification, and Cropper.js modals.
+  - **Preview Placement Standard**: In form fields, the upload preview container (`.upload-preview-container`) must be positioned **above** the input file element (`.input-icon` / `<input type="file">`), with `.upload-preview-card` styled with `margin-bottom: 8px` to ensure clean vertical hierarchy where users see existing or selected media directly above the file picker.
+  - **Finalization Lifecycle**: Entity services (`UserService`, etc.) call `UploadService::finalizeUpload($path)` during `create()` and `update()`, stripping `tmp_` prefix to make storage permanent and marking `is_temporary = 0` in `t_upload`.
 
-#### I. Blade Views (`resources/views/`)
+#### I. Client-Side Helpers & Sluggable Utility (`public/assets/js/helper.js`)
+- **Global Helper API (`window.AppHelper`)**:
+  - `AppHelper.slugify(text)`: Converts string to a clean, URL-friendly slug (normalizes unicode accents, strips illegal characters, converts spaces/underscores to hyphens).
+  - `AppHelper.initSluggable(source, target, force)`: Binds `blur` event on a source field (`#name` or `#title`) to auto-populate the target slug input (`#slug`) when empty.
+  - **Form Layout Conventions**: In add/edit views, place `#name` / `#title` first, followed by a dedicated **SEO Section Card** grouping `#slug` and `#meta_description`. Call `AppHelper.initSluggable('#name', '#slug')` inside `@section('js')`.
+
+#### J. Publishing Lifecycle Standard (`is_published`)
+- For entities featuring publishing attributes (`is_published`, `published_at`, `published_by`, `published_by_name`):
+  - **Database & Model**:
+    - `is_published`: `tinyint` / `boolean` (`1` = Published, `0` = Draft/Unpublished).
+    - `published_at`: `datetime` / `timestamp` (Nullable).
+    - `published_by`: `varchar(36)` / `uuid` (Nullable, user UUID).
+    - `published_by_name`: `varchar(200)` (Nullable, user full name/username).
+  - **Backend Hook (`SqlBaseRepository`)**:
+    - During `create()` and `update()`, `preparePublishAttributes()` checks if the table has `is_published`.
+    - If `is_published == 1`:
+      - `published_at` defaults to current timestamp (`Carbon::now()`) if not supplied.
+      - `published_by` is auto-filled with authenticated user ID (`Auth::id()`).
+      - `published_by_name` is auto-filled with authenticated user name (`Auth::user()->name`).
+    - If `is_published == 0`:
+      - Normalized to `0`.
+  - **UI / Blade Form Standard**:
+    - `is_published` uses a toggle switch component (`.ui-switch`) paired with a fallback `<input type="hidden" name="is_published" value="0">`.
+    - `published_at` uses `<input type="datetime-local">` (defaults to current local time).
+    - Exclude manual form inputs for `published_by` and `published_by_name` (handled securely server-side).
+    - Client interaction managed by `AppHelper.initPublishedToggle('#is_published', '#published_at', '#field_published_at')` in `public/assets/js/helper.js` (dynamically shows/hides datetime picker and populates current datetime when enabled).
+
+#### K. Localization / Languages (`resources/lang/` or `lang/`)
+- Default system locale originates from active `m_base_setup.default_lang` (fallback: `config('app.locale', 'en')`).
+- Organized by locale subdirectories (`en/`, `id/`, etc.) where `{key}` matches the language code.
+- Core language dictionary: `general.php` (contains primary navigation, module labels, actions, and UI terms), along with `label.php`, `form.php`, `message.php`, and `validation.php`.
+- Views and controllers reference translations via `__('file.key')` or `__('general.key')`.
+- Dynamic language switcher adapts to available `lang/{key}` directories featuring `general.php`.
+
+#### L. Blade Views (`resources/views/`)
 - Structured under `resources/views/admin/sections/[module]/`:
   - `[module]_list.blade.php`: DataTable / listing, action buttons (add, edit, delete modals/links).
   - `[module]_add.blade.php`: Create form with CSRF and validation alerts.
   - `[module]_edit.blade.php`: Update form prefilled with record data.
+  - `[module]_detail.blade.php`: Read-only detail overview of the record.
   - Partials: `modals/`, `cards/`, `components/`.
 - Views consume data passed by Web Controller only; zero business computation in templates.
+
+#### M. Record Detail Views Standard (`[module]_detail.blade.php`)
+- **No Form Elements**: Detail views are strictly read-only informational cards. Do **NOT** use `<form>`, `<input readonly disabled>`, `<select readonly disabled>`, or `<textarea readonly disabled>` controls.
+- **Direct Label & Value Printing**:
+  - Encapsulate each field in `.field.detail-item` (with optional grid span such as `.span-2`).
+  - Render labels using `.detail-label` (`font-size: 11.5px`, uppercase, muted color).
+  - Render values using `.detail-value` (`font-size: 14.5px`, medium weight).
+  - When a value is null or empty, display a hyphen (`-`) styled with `.detail-value--empty` (italicized, light color).
+  - Long text or multi-line descriptions (e.g., `description`, `content`) use `.detail-value.detail-value--text` (`white-space: pre-wrap; background: var(--bg-hover); border: 1px solid var(--border-soft); padding: 12px 14px; border-radius: 8px;`).
+- **Images & GLightbox Preview**:
+  - Image attributes (e.g., `image_src`, `photo`, `thumbnail`) must be rendered using `.upload-preview-card` containing a thumbnail `<img>` and preview link.
+  - Both image and preview link must use `class="glightbox"` with `data-gallery="[module]-images"` and `data-title="[Label]"` to open high-resolution previews in GLightbox.
+- **Documents & Downloadable Files**:
+  - File attributes (e.g., `file`, `attachment`, `brochure`) must be rendered using a document card layout with an SVG file icon, status label ("File Ready"), and direct `<a href="..." target="_blank">Download file</a>` link.
+- **Badges & Booleans**:
+  - Boolean flags (e.g., `is_active`, `is_published`, `status`) must be displayed as UI badges (`.badge.success.dot` or `.badge.dot`) rather than checkboxes or raw 1/0 text.
+- **Audit & Metadata Section**:
+  - Bottom of the card contains an "Audit & System Information" divider followed by standard audit `.detail-item` elements for `created_at`, `created_by`, `updated_at`, and `updated_by`.
+- **Top and Bottom Actions**:
+  - Action buttons include `Back` (ghost button), `Edit` (primary button linking to edit route), and `Delete` (ghost button triggering SweetAlert2 deletion form), guarded by access permission checks (`$access->can_update`, `$access->can_delete`).
+
+#### N. Routing Architecture Standard (`routes/web.php` & `routes/api.php`)
+Every module follows a unified endpoint and naming convention across both Web and API routes:
+
+- **Web Routes (`routes/web.php` under `admin/{module}`)**:
+  - `GET /admin/{module}`: Standard SSR listing / DataTable view (`name: index`).
+  - `GET /admin/{module}/list`: Server-side Ajax DataTable UI view (`name: list`).
+  - `GET /admin/{module}/list/data`: Asynchronous JSON data endpoint feeding the Ajax DataTable (`name: list.data`).
+  - `GET /admin/{module}/add`: Create form view (`name: add`).
+  - `POST /admin/{module}/create` & `POST /admin/{module}`: Form action endpoint to store newly created records (`names: create`, `store`).
+  - `GET /admin/{module}/{id}`: Read-only detail overview of the record (`name: show`).
+  - `GET /admin/{module}/{id}/edit`: Edit form view (`name: edit`).
+  - `PUT /admin/{module}/update/{id}` & `PUT/POST /admin/{module}/{id}`: Form action endpoint to update existing records (`name: update`).
+  - `DELETE /admin/{module}/delete/{id}` & `DELETE /admin/{module}/{id}`: Endpoint to soft-delete records via SweetAlert2 (`names: delete`, `destroy`).
+
+- **API Routes (`routes/api.php` under `api/v1/{module}`)**:
+  - `GET /api/v1/{module}`: Fetch list of records.
+  - `GET /api/v1/{module}/list`: Alias for list endpoint.
+  - `GET /api/v1/{module}/list/data`: Alias for paginated list data endpoint.
+  - `POST /api/v1/{module}/create` & `POST /api/v1/{module}`: Create record endpoint.
+  - `GET /api/v1/{module}/{id}`: Retrieve record details.
+  - `PUT /api/v1/{module}/update/{id}` & `PUT /api/v1/{module}/{id}`: Update record endpoint.
+  - `DELETE /api/v1/{module}/delete/{id}` & `DELETE /api/v1/{module}/{id}`: Delete record endpoint.
 
 ---
 
@@ -127,6 +210,11 @@ app/
 lang/ (or resources/lang/)
 ├── en/
 └── id/
+public/
+└── assets/
+    └── js/
+        ├── helper.js
+        └── uploader.js
 resources/
 └── views/
     └── admin/
@@ -134,7 +222,8 @@ resources/
             └── [module]/
                 ├── [module]_list.blade.php
                 ├── [module]_add.blade.php
-                └── [module]_edit.blade.php
+                ├── [module]_edit.blade.php
+                └── [module]_detail.blade.php
 routes/
 ├── api.php
 └── web.php

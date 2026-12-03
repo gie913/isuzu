@@ -92,12 +92,12 @@
             <p class="hero-sub">Update record details for <strong>{{ $item->name ?? 'Record' }}</strong>.</p>
         </div>
         <div class="hero-actions">
-            <a href="{{ route('admin.base_setups.index') }}" class="btn btn--ghost">
-                {{ __('form.back') }}
-            </a>
             <button type="submit" form="editForm" class="btn btn--primary">
                 {{ __('form.submit') }}
             </button>
+            <a href="{{ route('admin.base_setups.index') }}" class="btn btn--ghost">
+                {{ __('form.back') }}
+            </a>
         </div>
     </section>
 
@@ -132,7 +132,7 @@
                 <div class="form-grid">
                     <div class="field">
                         <label class="field-label" for="title">
-                            Title
+                           {{ __('general.title') }}
                         </label>
                         <input id="title" name="title" class="input @error('title') is-invalid @enderror" type="text" value="{{ old('title', $item->title) }}">
                         @error('title')
@@ -194,59 +194,192 @@
                             <div class="field-error">{{ $message }}</div>
                         @enderror
                     </div>
-                    <div class="field">
-                        <label class="field-label" for="primary_image_src">
-                            Primary Image Src
-                        </label>
-                        <input id="primary_image_src" name="primary_image_src" class="input @error('primary_image_src') is-invalid @enderror" type="text" value="{{ old('primary_image_src', $item->primary_image_src) }}">
-                        @error('primary_image_src')
-                            <div class="field-error">{{ $message }}</div>
-                        @enderror
-                    </div>
-                    <div class="field">
-                        <label class="field-label" for="secondary_image_src">
-                            Secondary Image Src
-                        </label>
-                        <input id="secondary_image_src" name="secondary_image_src" class="input @error('secondary_image_src') is-invalid @enderror" type="text" value="{{ old('secondary_image_src', $item->secondary_image_src) }}">
-                        @error('secondary_image_src')
-                            <div class="field-error">{{ $message }}</div>
-                        @enderror
-                    </div>
-                    <div class="field">
-                        <label class="field-label" for="alternative1_image_src">
-                            Alternative1 Image Src
-                        </label>
-                        <input id="alternative1_image_src" name="alternative1_image_src" class="input @error('alternative1_image_src') is-invalid @enderror" type="text" value="{{ old('alternative1_image_src', $item->alternative1_image_src) }}">
-                        @error('alternative1_image_src')
-                            <div class="field-error">{{ $message }}</div>
-                        @enderror
-                    </div>
-                    <div class="field">
-                        <label class="field-label" for="alternative2_image_src">
-                            Alternative2 Image Src
-                        </label>
-                        <input id="alternative2_image_src" name="alternative2_image_src" class="input @error('alternative2_image_src') is-invalid @enderror" type="text" value="{{ old('alternative2_image_src', $item->alternative2_image_src) }}">
-                        @error('alternative2_image_src')
-                            <div class="field-error">{{ $message }}</div>
-                        @enderror
-                    </div>
-                    <div class="field">
-                        <label class="field-label" for="alternative_image_src">
-                            Alternative Image Src
-                        </label>
-                        <input id="alternative_image_src" name="alternative_image_src" class="input @error('alternative_image_src') is-invalid @enderror" type="text" value="{{ old('alternative_image_src', $item->alternative_image_src) }}">
-                        @error('alternative_image_src')
-                            <div class="field-error">{{ $message }}</div>
-                        @enderror
-                    </div>
-                    <div class="field">
-                        <label class="field-label" for="x_icon_src">
-                            X Icon Src
-                        </label>
-                        <input id="x_icon_src" name="x_icon_src" class="input @error('x_icon_src') is-invalid @enderror" type="text" value="{{ old('x_icon_src', $item->x_icon_src) }}">
-                        @error('x_icon_src')
-                            <div class="field-error">{{ $message }}</div>
-                        @enderror
+                    <div class="subform-card">
+                        <div class="subform-head">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                            <span>Images</span>
+                        </div>
+                        <div class="form-grid">
+                            <!-- Primary Image -->
+                            <div class="field">
+                                <label class="field-label" for="file_primary_image_src">
+                                    Primary Image Src
+                                </label>
+                                <div class="input-icon">
+                                    <span class="ico">
+                                        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                    </span>
+                                    <input type="file" id="file_primary_image_src" class="input upload_file @error('primary_image_src') is-invalid @enderror" accept="image/*" {!! upload_setup_attrs('base-setup', 'primary_image_src', ['preview' => '#preview_primary_image_src', 'setvalue' => '#primary_image_src']) !!}>
+                                </div>
+                                <input type="hidden" id="primary_image_src" name="primary_image_src" value="{{ old('primary_image_src', $item->primary_image_src) }}">
+                                <div id="preview_primary_image_src" class="upload-preview-container">
+                                    @php $currentPrimary = old('primary_image_src', $item->primary_image_src); @endphp
+                                    @if($currentPrimary)
+                                        <div class="upload-preview-card" style="display:inline-flex; align-items:center; gap:12px; background:var(--bg-sub, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px; padding:8px 12px; margin-top:8px;">
+                                            <img src="{{ Str::startsWith($currentPrimary, 'http') ? $currentPrimary : asset($currentPrimary) }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0); cursor:pointer;" onclick="window.open('{{ Str::startsWith($currentPrimary, 'http') ? $currentPrimary : asset($currentPrimary) }}', '_blank')">
+                                            <div style="font-size:12px; line-height:1.4;">
+                                                <div style="font-weight:600; color:var(--success, #10b981);">Current Image</div>
+                                                <a href="{{ Str::startsWith($currentPrimary, 'http') ? $currentPrimary : asset($currentPrimary) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                            </div>
+                                            <button type="button" class="btn-remove-upload" onclick="document.getElementById('primary_image_src').value=''; this.closest('.upload-preview-card').remove();" style="background:transparent; border:none; color:var(--t-muted, #64748b); font-size:16px; cursor:pointer; padding:2px 6px; margin-left:auto; border-radius:4px;" title="Remove image">&times;</button>
+                                        </div>
+                                    @endif
+                                </div>
+                                @error('primary_image_src')
+                                    <div class="field-error">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <!-- Secondary Image -->
+                            <div class="field">
+                                <label class="field-label" for="file_secondary_image_src">
+                                    Secondary Image Src
+                                </label>
+                                <div class="input-icon">
+                                    <span class="ico">
+                                        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                    </span>
+                                    <input type="file" id="file_secondary_image_src" class="input upload_file @error('secondary_image_src') is-invalid @enderror" accept="image/*" {!! upload_setup_attrs('base-setup', 'secondary_image_src', ['preview' => '#preview_secondary_image_src', 'setvalue' => '#secondary_image_src']) !!}>
+                                </div>
+                                <input type="hidden" id="secondary_image_src" name="secondary_image_src" value="{{ old('secondary_image_src', $item->secondary_image_src) }}">
+                                <div id="preview_secondary_image_src" class="upload-preview-container">
+                                    @php $currentSecondary = old('secondary_image_src', $item->secondary_image_src); @endphp
+                                    @if($currentSecondary)
+                                        <div class="upload-preview-card" style="display:inline-flex; align-items:center; gap:12px; background:var(--bg-sub, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px; padding:8px 12px; margin-top:8px;">
+                                            <img src="{{ Str::startsWith($currentSecondary, 'http') ? $currentSecondary : asset($currentSecondary) }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0); cursor:pointer;" onclick="window.open('{{ Str::startsWith($currentSecondary, 'http') ? $currentSecondary : asset($currentSecondary) }}', '_blank')">
+                                            <div style="font-size:12px; line-height:1.4;">
+                                                <div style="font-weight:600; color:var(--success, #10b981);">Current Image</div>
+                                                <a href="{{ Str::startsWith($currentSecondary, 'http') ? $currentSecondary : asset($currentSecondary) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                            </div>
+                                            <button type="button" class="btn-remove-upload" onclick="document.getElementById('secondary_image_src').value=''; this.closest('.upload-preview-card').remove();" style="background:transparent; border:none; color:var(--t-muted, #64748b); font-size:16px; cursor:pointer; padding:2px 6px; margin-left:auto; border-radius:4px;" title="Remove image">&times;</button>
+                                        </div>
+                                    @endif
+                                </div>
+                                @error('secondary_image_src')
+                                    <div class="field-error">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <!-- Alternative Image -->
+                            <div class="field">
+                                <label class="field-label" for="file_alternative_image_src">
+                                    Alternative Image Src
+                                </label>
+                                <div class="input-icon">
+                                    <span class="ico">
+                                        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                    </span>
+                                    <input type="file" id="file_alternative_image_src" class="input upload_file @error('alternative_image_src') is-invalid @enderror" accept="image/*" {!! upload_setup_attrs('base-setup', 'alternative_image_src', ['preview' => '#preview_alternative_image_src', 'setvalue' => '#alternative_image_src']) !!}>
+                                </div>
+                                <input type="hidden" id="alternative_image_src" name="alternative_image_src" value="{{ old('alternative_image_src', $item->alternative_image_src) }}">
+                                <div id="preview_alternative_image_src" class="upload-preview-container">
+                                    @php $currentAlternative = old('alternative_image_src', $item->alternative_image_src); @endphp
+                                    @if($currentAlternative)
+                                        <div class="upload-preview-card" style="display:inline-flex; align-items:center; gap:12px; background:var(--bg-sub, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px; padding:8px 12px; margin-top:8px;">
+                                            <img src="{{ Str::startsWith($currentAlternative, 'http') ? $currentAlternative : asset($currentAlternative) }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0); cursor:pointer;" onclick="window.open('{{ Str::startsWith($currentAlternative, 'http') ? $currentAlternative : asset($currentAlternative) }}', '_blank')">
+                                            <div style="font-size:12px; line-height:1.4;">
+                                                <div style="font-weight:600; color:var(--success, #10b981);">Current Image</div>
+                                                <a href="{{ Str::startsWith($currentAlternative, 'http') ? $currentAlternative : asset($currentAlternative) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                            </div>
+                                            <button type="button" class="btn-remove-upload" onclick="document.getElementById('alternative_image_src').value=''; this.closest('.upload-preview-card').remove();" style="background:transparent; border:none; color:var(--t-muted, #64748b); font-size:16px; cursor:pointer; padding:2px 6px; margin-left:auto; border-radius:4px;" title="Remove image">&times;</button>
+                                        </div>
+                                    @endif
+                                </div>
+                                @error('alternative_image_src')
+                                    <div class="field-error">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <!-- Alternative1 Image -->
+                            <div class="field">
+                                <label class="field-label" for="file_alternative1_image_src">
+                                    Alternative1 Image Src
+                                </label>
+                                <div class="input-icon">
+                                    <span class="ico">
+                                        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                    </span>
+                                    <input type="file" id="file_alternative1_image_src" class="input upload_file @error('alternative1_image_src') is-invalid @enderror" accept="image/*" {!! upload_setup_attrs('base-setup', 'alternative1_image_src', ['preview' => '#preview_alternative1_image_src', 'setvalue' => '#alternative1_image_src']) !!}>
+                                </div>
+                                <input type="hidden" id="alternative1_image_src" name="alternative1_image_src" value="{{ old('alternative1_image_src', $item->alternative1_image_src) }}">
+                                <div id="preview_alternative1_image_src" class="upload-preview-container">
+                                    @php $currentAlternative1 = old('alternative1_image_src', $item->alternative1_image_src); @endphp
+                                    @if($currentAlternative1)
+                                        <div class="upload-preview-card" style="display:inline-flex; align-items:center; gap:12px; background:var(--bg-sub, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px; padding:8px 12px; margin-top:8px;">
+                                            <img src="{{ Str::startsWith($currentAlternative1, 'http') ? $currentAlternative1 : asset($currentAlternative1) }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0); cursor:pointer;" onclick="window.open('{{ Str::startsWith($currentAlternative1, 'http') ? $currentAlternative1 : asset($currentAlternative1) }}', '_blank')">
+                                            <div style="font-size:12px; line-height:1.4;">
+                                                <div style="font-weight:600; color:var(--success, #10b981);">Current Image</div>
+                                                <a href="{{ Str::startsWith($currentAlternative1, 'http') ? $currentAlternative1 : asset($currentAlternative1) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                            </div>
+                                            <button type="button" class="btn-remove-upload" onclick="document.getElementById('alternative1_image_src').value=''; this.closest('.upload-preview-card').remove();" style="background:transparent; border:none; color:var(--t-muted, #64748b); font-size:16px; cursor:pointer; padding:2px 6px; margin-left:auto; border-radius:4px;" title="Remove image">&times;</button>
+                                        </div>
+                                    @endif
+                                </div>
+                                @error('alternative1_image_src')
+                                    <div class="field-error">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <!-- Alternative2 Image -->
+                            <div class="field">
+                                <label class="field-label" for="file_alternative2_image_src">
+                                    Alternative2 Image Src
+                                </label>
+                                <div class="input-icon">
+                                    <span class="ico">
+                                        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                    </span>
+                                    <input type="file" id="file_alternative2_image_src" class="input upload_file @error('alternative2_image_src') is-invalid @enderror" accept="image/*" {!! upload_setup_attrs('base-setup', 'alternative2_image_src', ['preview' => '#preview_alternative2_image_src', 'setvalue' => '#alternative2_image_src']) !!}>
+                                </div>
+                                <input type="hidden" id="alternative2_image_src" name="alternative2_image_src" value="{{ old('alternative2_image_src', $item->alternative2_image_src) }}">
+                                <div id="preview_alternative2_image_src" class="upload-preview-container">
+                                    @php $currentAlternative2 = old('alternative2_image_src', $item->alternative2_image_src); @endphp
+                                    @if($currentAlternative2)
+                                        <div class="upload-preview-card" style="display:inline-flex; align-items:center; gap:12px; background:var(--bg-sub, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px; padding:8px 12px; margin-top:8px;">
+                                            <img src="{{ Str::startsWith($currentAlternative2, 'http') ? $currentAlternative2 : asset($currentAlternative2) }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0); cursor:pointer;" onclick="window.open('{{ Str::startsWith($currentAlternative2, 'http') ? $currentAlternative2 : asset($currentAlternative2) }}', '_blank')">
+                                            <div style="font-size:12px; line-height:1.4;">
+                                                <div style="font-weight:600; color:var(--success, #10b981);">Current Image</div>
+                                                <a href="{{ Str::startsWith($currentAlternative2, 'http') ? $currentAlternative2 : asset($currentAlternative2) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                            </div>
+                                            <button type="button" class="btn-remove-upload" onclick="document.getElementById('alternative2_image_src').value=''; this.closest('.upload-preview-card').remove();" style="background:transparent; border:none; color:var(--t-muted, #64748b); font-size:16px; cursor:pointer; padding:2px 6px; margin-left:auto; border-radius:4px;" title="Remove image">&times;</button>
+                                        </div>
+                                    @endif
+                                </div>
+                                @error('alternative2_image_src')
+                                    <div class="field-error">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <!-- X Icon -->
+                            <div class="field">
+                                <label class="field-label" for="file_x_icon_src">
+                                    X Icon Src
+                                </label>
+                                <div class="input-icon">
+                                    <span class="ico">
+                                        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                    </span>
+                                    <input type="file" id="file_x_icon_src" class="input upload_file @error('x_icon_src') is-invalid @enderror" accept="image/*" {!! upload_setup_attrs('base-setup', 'x_icon_src', ['preview' => '#preview_x_icon_src', 'setvalue' => '#x_icon_src']) !!}>
+                                </div>
+                                <input type="hidden" id="x_icon_src" name="x_icon_src" value="{{ old('x_icon_src', $item->x_icon_src) }}">
+                                <div id="preview_x_icon_src" class="upload-preview-container">
+                                    @php $currentXIcon = old('x_icon_src', $item->x_icon_src); @endphp
+                                    @if($currentXIcon)
+                                        <div class="upload-preview-card" style="display:inline-flex; align-items:center; gap:12px; background:var(--bg-sub, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px; padding:8px 12px; margin-top:8px;">
+                                            <img src="{{ Str::startsWith($currentXIcon, 'http') ? $currentXIcon : asset($currentXIcon) }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0); cursor:pointer;" onclick="window.open('{{ Str::startsWith($currentXIcon, 'http') ? $currentXIcon : asset($currentXIcon) }}', '_blank')">
+                                            <div style="font-size:12px; line-height:1.4;">
+                                                <div style="font-weight:600; color:var(--success, #10b981);">Current Image</div>
+                                                <a href="{{ Str::startsWith($currentXIcon, 'http') ? $currentXIcon : asset($currentXIcon) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                            </div>
+                                            <button type="button" class="btn-remove-upload" onclick="document.getElementById('x_icon_src').value=''; this.closest('.upload-preview-card').remove();" style="background:transparent; border:none; color:var(--t-muted, #64748b); font-size:16px; cursor:pointer; padding:2px 6px; margin-left:auto; border-radius:4px;" title="Remove image">&times;</button>
+                                        </div>
+                                    @endif
+                                </div>
+                                @error('x_icon_src')
+                                    <div class="field-error">{{ $message }}</div>
+                                @enderror
+                            </div>
+                        </div>
                     </div>
                     <div class="field">
                         <label class="field-label" for="author">
@@ -354,9 +487,9 @@
                 </div>
 
                 <div class="form-actions" style="margin-top: 24px;">
-                    <a href="{{ route('admin.base_setups.index') }}" class="btn btn--ghost">{{ __('form.back') }}</a>
-                    <span class="spacer"></span>
                     <button type="submit" class="btn btn--primary">{{ __('form.submit') }}</button>
+                    <span class="spacer"></span>
+                    <a href="{{ route('admin.base_setups.index') }}" class="btn btn--ghost">{{ __('form.back') }}</a>
                 </div>
             </form>
         </section>

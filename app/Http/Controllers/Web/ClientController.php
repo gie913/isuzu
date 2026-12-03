@@ -8,6 +8,7 @@ use App\Services\ClientService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
 class ClientController extends Controller
@@ -28,12 +29,14 @@ class ClientController extends Controller
             abort(403, 'Unauthorized module access.');
         }
 
+        $user = Auth::user();
         $result = $this->clientService->all();
 
         return view('admin.sections.clients.clients_list', [
             'items'       => $result['data'],
             'moduleName'  => $this->clientService->findModuleName(),
             'moduleCode'  => $this->clientService->findModuleCode(),
+            'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->clientService->findModuleCode()),
             'breadcrumbs' => [
                 ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
                 ['name' => 'Clients', 'url' => route('admin.clients.index')],
@@ -50,9 +53,12 @@ class ClientController extends Controller
             abort(403, 'Unauthorized module access.');
         }
 
+        $user = Auth::user();
+
         return view('admin.sections.clients.clients_list_ajax', [
             'moduleName'  => $this->clientService->findModuleName(),
             'moduleCode'  => $this->clientService->findModuleCode(),
+            'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->clientService->findModuleCode()),
             'breadcrumbs' => [
                 ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
                 ['name' => 'Clients', 'url' => route('admin.clients.index')],
@@ -109,18 +115,28 @@ class ClientController extends Controller
   10 => 'published_by_name',
 );
 
+        $user = Auth::user();
+        $access = ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->clientService->findModuleCode());
+
         $res = $this->clientService->paginate($perPage, $search, $searchColumns, $orderBy, $orderDir);
         $paginator = $res['data'];
 
-        $items = collect($paginator->items())->map(function ($item, $idx) {
+        $items = collect($paginator->items())->map(function ($item, $idx) use ($access) {
             $initials = strtoupper(substr($item->name ?? 'I', 0, 2));
             $avatarClass = 'ma-' . (($idx % 6) + 1);
 
-            $actionsHtml = '<div class="data-cell-actions" style="justify-content: flex-end;">'
-                . btn_detail(route('admin.clients.show', $item->id), 'View details') . ' '
-                . btn_edit(route('admin.clients.edit', $item->id), 'Edit Client') . ' '
-                . btn_delete(route('admin.clients.destroy', $item->id), null, 'Delete Client', null, $item->name ?? 'Client')
-                . '</div>';
+            $actionsParts = [];
+            if (!empty($access->can_read)) {
+                $actionsParts[] = btn_detail(route('admin.clients.show', $item->id), 'View details');
+            }
+            if (!empty($access->can_update)) {
+                $actionsParts[] = btn_edit(route('admin.clients.edit', $item->id), 'Edit Client');
+            }
+            if (!empty($access->can_delete)) {
+                $actionsParts[] = btn_delete(route('admin.clients.destroy', $item->id), null, 'Delete Client', null, $item->name ?? 'Client');
+            }
+
+            $actionsHtml = '<div class="data-cell-actions" style="justify-content: flex-end;">' . implode(' ', $actionsParts) . '</div>';
 
             return [
                 'id'           => $item->id,

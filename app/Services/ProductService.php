@@ -2,7 +2,11 @@
 
 namespace App\Services;
 
+use App\Models\GeneralData;
+use App\Models\ProductApplication;
 use App\Repositories\Sql\SqlProductRepository;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 
 class ProductService extends BaseService
 {
@@ -14,6 +18,99 @@ class ProductService extends BaseService
         $this->ProductRepository = $ProductRepository;
     }
 
+    public function create(array $data): array
+    {
+        $uploadService = app(\App\Services\UploadService::class);
+        $fileFields = [
+            'image1_src',
+            'image2_src',
+            'image3_src',
+            'image4_src',
+            'image5_src',
+            'file',
+        ];
+
+        foreach ($fileFields as $field) {
+            if (isset($data[$field])) {
+                $data[$field] = $uploadService->finalizeUpload($data[$field]);
+            }
+        }
+
+        $productApplications = $data['product_applications'] ?? null;
+        unset($data['product_applications']);
+
+        $result = parent::create($data);
+
+        if ($result['success'] && isset($result['data'])) {
+            $productId = $result['data']->id;
+            $this->syncProductApplications($productId, $productApplications);
+        }
+
+        return $result;
+    }
+
+    public function update(string|int $id, array $data): array
+    {
+        $uploadService = app(\App\Services\UploadService::class);
+        $fileFields = [
+            'image1_src',
+            'image2_src',
+            'image3_src',
+            'image4_src',
+            'image5_src',
+            'file',
+        ];
+
+        foreach ($fileFields as $field) {
+            if (isset($data[$field])) {
+                $data[$field] = $uploadService->finalizeUpload($data[$field]);
+            }
+        }
+
+        $productApplications = $data['product_applications'] ?? null;
+        unset($data['product_applications']);
+
+        $result = parent::update($id, $data);
+
+        if ($result['success'] && isset($result['data'])) {
+            $this->syncProductApplications($id, $productApplications);
+        }
+
+        return $result;
+    }
+
+    /**
+     * Delete existing product_applications and insert new ones.
+     */
+    public function syncProductApplications(string|int $productId, ?array $selectedIds): void
+    {
+        // Delete all existing applications for this product
+        ProductApplication::where('m_product_id', $productId)->delete();
+
+        if (empty($selectedIds)) {
+            return;
+        }
+
+        // Fetch general data records matching the selected IDs
+        $generalDataList = GeneralData::where('group_', 'product_application')
+            ->whereIn('id', $selectedIds)
+            ->get();
+
+        $userId = Auth::check() ? (string) Auth::id() : null;
+
+        foreach ($generalDataList as $item) {
+            ProductApplication::create([
+                'id' => (string) Str::uuid(),
+                'm_product_id' => (string) $productId,
+                'product_application_name' => $item->list_data,
+                'product_application_code' => $item->code,
+                'is_active' => true,
+                'created_by' => $userId,
+                'updated_by' => $userId,
+            ]);
+        }
+    }
+
     public function findModuleCode(): string
     {
         return 'product';
@@ -21,6 +118,6 @@ class ProductService extends BaseService
 
     public function findModuleName(): string
     {
-        return 'Products';
+        return 'product';
     }
 }

@@ -19,10 +19,12 @@
             <a href="{{ route('admin.products.index') }}" class="btn btn--ghost">
                 Standard View
             </a>
+            @if(!empty($access->can_create))
             <a href="{{ route('admin.products.add') }}" class="btn btn--primary">
                 <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
                 Add Products
             </a>
+            @endif
         </div>
     </section>
 
@@ -80,11 +82,11 @@
                             <th class="is-sortable" data-sort="name" style="cursor:pointer;">
                                 Name <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
                             </th>
-                            <th class="is-sortable" data-sort="m_product_type_id" style="cursor:pointer;">
-                                M Product Type Id <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+                            <th class="is-sortable" data-sort="product_type" style="cursor:pointer;">
+                                Product Type <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
                             </th>
-                            <th class="is-sortable" data-sort="m_product_category_id" style="cursor:pointer;">
-                                M Product Category Id <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+                            <th class="is-sortable" data-sort="product_category" style="cursor:pointer;">
+                                Product Category <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
                             </th>
                             <th class="is-sortable" data-sort="wheel_configuration_id" style="cursor:pointer;">
                                 Wheel Configuration Id <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
@@ -270,8 +272,8 @@ document.addEventListener('DOMContentLoaded', function () {
                     </td>
                     <td>${item.meta_description ?? '-'}</td>
                     <td>${item.name ?? '-'}</td>
-                    <td>${item.m_product_type_id ?? '-'}</td>
-                    <td>${item.m_product_category_id ?? '-'}</td>
+                    <td>${item.product_type ?? '-'}</td>
+                    <td>${item.product_category ?? '-'}</td>
                     <td>${item.wheel_configuration_id ?? '-'}</td>
                     <td>${item.load_capacity_id ?? '-'}</td>
                     <td>${item.wheelbase_id ?? '-'}</td>

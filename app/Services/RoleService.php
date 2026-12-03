@@ -105,5 +105,12 @@ class RoleService extends BaseService
                 ]);
             }
         }
+
+        // Refresh sidebar menu cache for this role
+        try {
+            app(\App\Services\SidebarMenuService::class)->generate($roleId);
+        } catch (\Throwable $e) {
+            report($e);
+        }
     }
 }

@@ -342,20 +342,22 @@
         let previewHtml = '';
         if (isImage) {
             previewHtml = `
-            <div class="upload-preview-card" style="display:inline-flex; align-items:center; gap:12px; background:var(--bg-sub, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px; padding:8px 12px; margin-top:8px;">
-                <img src="${url}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0); cursor:pointer;" onclick="window.open('${url}','_blank')">
+            <div class="upload-preview-card" style="display:inline-flex; align-items:center; gap:12px; background:var(--bg-sub, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px; padding:8px 12px; margin-bottom:8px;">
+                <a href="${url}" class="glightbox" data-gallery="uploader-preview" data-title="Image Preview" style="display:inline-block; line-height:0; text-decoration:none;">
+                    <img src="${url}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0); cursor:pointer;">
+                </a>
                 <div style="font-size:12px; line-height:1.4;">
                     <div style="font-weight:600; color:var(--success, #10b981); display:flex; align-items:center; gap:4px;">
                         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                         <span>Uploaded Successfully</span>
                     </div>
-                    <a href="${url}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                    <a href="${url}" class="glightbox" data-gallery="uploader-preview" data-title="Image Preview" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
                 </div>
                 <button type="button" class="btn-remove-upload" style="background:transparent; border:none; color:var(--t-muted, #64748b); font-size:16px; cursor:pointer; padding:2px 6px; margin-left:auto; border-radius:4px;" title="Remove image">&times;</button>
             </div>`;
         } else {
             previewHtml = `
-            <div class="upload-preview-card" style="display:inline-flex; align-items:center; gap:12px; background:var(--bg-sub, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px; padding:8px 12px; margin-top:8px;">
+            <div class="upload-preview-card" style="display:inline-flex; align-items:center; gap:12px; background:var(--bg-sub, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px; padding:8px 12px; margin-bottom:8px;">
                 <div style="width:40px; height:40px; border-radius:6px; background:var(--bg-hover, #f1f5f9); display:flex; align-items:center; justify-content:center; color:var(--t-muted, #64748b);">
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
                 </div>
@@ -368,6 +370,14 @@
         }
 
         container.innerHTML = previewHtml;
+
+        if (isImage && typeof GLightbox !== 'undefined') {
+            try {
+                GLightbox({ selector: '.glightbox' });
+            } catch (e) {
+                console.warn('GLightbox re-init warning:', e);
+            }
+        }
 
         const removeBtn = container.querySelector('.btn-remove-upload');
         if (removeBtn) {

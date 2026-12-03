@@ -1,5 +1,20 @@
 <header class="d-topbar">
     <div class="crumbs">
+        <!-- Desktop Sidebar Collapse Toggle -->
+        <button class="sidebar-toggle-btn d-none d-md-flex" id="sidebarCollapseBtn" type="button" aria-label="Toggle sidebar" title="Toggle sidebar">
+            <svg class="toggle-icon-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <line x1="9" y1="3" x2="9" y2="21"/>
+                <path d="m15 9-3 3 3 3"/>
+            </svg>
+            <svg class="toggle-icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <line x1="9" y1="3" x2="9" y2="21"/>
+                <path d="m13 9 3 3-3 3"/>
+            </svg>
+        </button>
+
+        <!-- Mobile Drawer Hamburger -->
         <button class="hamburger" data-drawer-open aria-label="Open navigation">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <line x1="3" y1="6" x2="21" y2="6"/>

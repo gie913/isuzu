@@ -19,10 +19,12 @@
             <a href="{{ route('admin.pages.list') }}" class="btn btn--ghost">
                 Switch to Ajax List
             </a>
+            @if(!empty($access->can_create))
             <a href="{{ route('admin.pages.add') }}" class="btn btn--primary">
                 <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
                 Add Page
             </a>
+            @endif
         </div>
     </section>
 
@@ -112,9 +114,15 @@
                                 <td>{{ $item->published_by_name ?? '-' }}</td>
                                 <td>
                                     <div class="data-cell-actions" style="justify-content: flex-end;">
+                                        @if(!empty($access->can_read))
                                         {{ btn_detail(route('admin.pages.show', $item->id), 'View details') }}
+                                        @endif
+                                        @if(!empty($access->can_update))
                                         {{ btn_edit(route('admin.pages.edit', $item->id), 'Edit Page') }}
-                                        {{ btn_delete(route('admin.pages.destroy', $item->id), null, 'Delete Page', null, $item->slug ?? 'Page') }}
+                                        @endif
+                                        @if(!empty($access->can_delete))
+                                        {{ btn_delete(route('admin.pages.destroy', $item->id), null, 'Delete Page', null, $item->title ?? 'Page') }}
+                                        @endif
                                     </div>
                                 </td>
                             </tr>
