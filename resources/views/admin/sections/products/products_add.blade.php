@@ -17,12 +17,8 @@
             <p class="hero-sub">Create a new record in Products.</p>
         </div>
         <div class="hero-actions">
-            <button type="submit" form="addForm" class="btn btn--primary">
-                {{ __('form.submit') }}
-            </button>
-            <a href="{{ route('admin.products.index') }}" class="btn btn--ghost">
-                {{ __('form.back') }}
-            </a>
+            {{ btn_save(null, 'addForm') }}
+            {{ btn_cancel(route('admin.products.index')) }}
         </div>
     </section>
 
@@ -507,9 +503,9 @@
                 </div>
 
                 <div class="form-actions" style="margin-top: 24px;">
-                    <button type="submit" class="btn btn--primary">{{ __('form.submit') }}</button>
+                    {{ btn_save() }}
                     <span class="spacer"></span>
-                    <a href="{{ route('admin.products.index') }}" class="btn btn--ghost">{{ __('form.back') }}</a>
+                    {{ btn_cancel(route('admin.products.index')) }}
                 </div>
             </form>
         </section>

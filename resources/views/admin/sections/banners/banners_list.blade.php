@@ -5,6 +5,74 @@
 ])
 
 @section('css')
+<style>
+    /* Fixed Table Columns (Checkbox, Primary & Actions) */
+    .table-scroll-container {
+        overflow-x: auto;
+        margin: 0 -22px;
+        position: relative;
+    }
+
+    #dataTable {
+        margin: 0 22px;
+        min-width: 1500px;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    /* Fixed Checkbox column (1st column) */
+    #dataTable th:nth-child(1),
+    #dataTable td:nth-child(1) {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        background: var(--bg-card);
+        width: 44px;
+        min-width: 44px;
+    }
+
+    /* Fixed Primary column (2nd column) */
+    #dataTable th:nth-child(2),
+    #dataTable td:nth-child(2) {
+        position: sticky;
+        left: 44px;
+        z-index: 2;
+        background: var(--bg-card);
+        min-width: 220px;
+        box-shadow: 2px 0 6px -2px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Fixed Actions column (last column) */
+    #dataTable th:last-child,
+    #dataTable td:last-child {
+        position: sticky;
+        right: 0;
+        z-index: 2;
+        background: var(--bg-card);
+        min-width: 140px;
+        box-shadow: -2px 0 6px -2px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Keep top headers above scrolling cells */
+    #dataTable thead th:nth-child(1),
+    #dataTable thead th:nth-child(2),
+    #dataTable thead th:last-child {
+        z-index: 5;
+    }
+
+    /* Preserve hover & selected row backgrounds on sticky columns */
+    #dataTable tbody tr:hover td:nth-child(1),
+    #dataTable tbody tr:hover td:nth-child(2),
+    #dataTable tbody tr:hover td:last-child {
+        background: var(--bg-hover) !important;
+    }
+
+    #dataTable tbody tr.is-selected td:nth-child(1),
+    #dataTable tbody tr.is-selected td:nth-child(2),
+    #dataTable tbody tr.is-selected td:last-child {
+        background: var(--primary-soft) !important;
+    }
+</style>
 @endsection
 
 @section('content')
@@ -20,10 +88,7 @@
                 Switch to Ajax List
             </a>
             @if(!empty($access->can_create))
-            <a href="{{ route('admin.banners.add') }}" class="btn btn--primary">
-                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-                Add Banner
-            </a>
+            {{ btn_add(route('admin.banners.add')) }}
             @endif
         </div>
     </section>
@@ -59,24 +124,23 @@
                 </div>
             </div>
 
-            <div style="overflow-x:auto;margin:0 -22px">
-                <table class="data-table" id="dataTable" style="margin:0 22px;min-width:900px">
+            <div class="table-scroll-container">
+                <table class="data-table" id="dataTable">
                     <thead>
                         <tr>
                             <th style="width:32px">
                                 <label class="check"><input type="checkbox" id="selectAll"><span class="box"></span></label>
                             </th>
-                            <th>Title</th>
-                            <th>Subtitle</th>
-                            <th>Description</th>
-                            <th>Image Large</th>
-                            <th>Image Small</th>
-                            <th>Link</th>
-                            <th>Link Text</th>
-                            <th>Is Published</th>
-                            <th>Published At</th>
-                            <th>Published By</th>
-                            <th>Published By Name</th>
+                            <th class="is-sortable" data-col="1" style="cursor:pointer;">Title <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></th>
+                            <th class="is-sortable" data-col="2" style="cursor:pointer;">Subtitle <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></th>
+                            <th class="is-sortable" data-col="3" style="cursor:pointer;">Description <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></th>
+                            <th class="is-sortable" data-col="4" style="cursor:pointer;">Image Large <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></th>
+                            <th class="is-sortable" data-col="5" style="cursor:pointer;">Image Small <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></th>
+                            <th class="is-sortable" data-col="6" style="cursor:pointer;">Link <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></th>
+                            <th class="is-sortable" data-col="7" style="cursor:pointer;">Link Text <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></th>
+                            <th class="is-sortable" data-col="8" style="cursor:pointer;">{{ __('general.is_published') }} <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></th>
+                            <th class="is-sortable" data-col="9" style="cursor:pointer;">Published At <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></th>
+                            <th class="is-sortable" data-col="10" style="cursor:pointer;">Published By Name <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></th>
                             <th style="text-align:right">{{ __('label.actions') }}</th>
                         </tr>
                     </thead>
@@ -104,13 +168,18 @@
                                 </td>
                                 <td>{{ $item->subtitle ?? '-' }}</td>
                                 <td>{{ $item->description ?? '-' }}</td>
-                                <td>{{ $item->image_large ?? '-' }}</td>
+                                <td>{!! show_image($item->image_large, 50, 50) !!}</td>
                                 <td>{{ $item->image_small ?? '-' }}</td>
                                 <td>{{ $item->link ?? '-' }}</td>
                                 <td>{{ $item->link_text ?? '-' }}</td>
-                                <td>{{ $item->is_published ?? '-' }}</td>
+                                <td>
+                                    @if($item->is_published)
+                                        <span class="badge success dot">{{ __('general.published') ?? 'Published' }}</span>
+                                    @else
+                                        <span class="badge dot" style="color:var(--t-light)">{{ __('general.draft') ?? 'Draft' }}</span>
+                                    @endif
+                                </td>
                                 <td>{{ $item->published_at ?? '-' }}</td>
-                                <td>{{ $item->published_by ?? '-' }}</td>
                                 <td>{{ $item->published_by_name ?? '-' }}</td>
                                 <td>
                                     <div class="data-cell-actions" style="justify-content: flex-end;">
@@ -128,7 +197,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="13" style="text-align:center;padding:32px;color:var(--t-light);">
+                                <td colspan="12" style="text-align:center;padding:32px;color:var(--t-light);">
                                     {{ __('message.not_found') }}
                                 </td>
                             </tr>
@@ -179,6 +248,50 @@ document.addEventListener('DOMContentLoaded', function () {
         cb.addEventListener('change', function () {
             const row = cb.closest('tr');
             if (row) row.classList.toggle('is-selected', cb.checked);
+        });
+    });
+
+    // Client-side column sorting (all data columns except Actions)
+    const tbody = document.querySelector('#dataTable tbody');
+    const sortableHeaders = document.querySelectorAll('#dataTable thead th.is-sortable');
+    let currentSortCol = null;
+    let currentSortDir = 'asc';
+
+    sortableHeaders.forEach(th => {
+        th.addEventListener('click', function () {
+            const colIndex = parseInt(this.getAttribute('data-col'), 10);
+            const sortType = this.getAttribute('data-type') || 'text';
+
+            if (currentSortCol === colIndex) {
+                currentSortDir = currentSortDir === 'asc' ? 'desc' : 'asc';
+            } else {
+                currentSortCol = colIndex;
+                currentSortDir = 'asc';
+            }
+
+            sortableHeaders.forEach(h => h.classList.remove('sorted-asc', 'sorted-desc'));
+            this.classList.add(currentSortDir === 'asc' ? 'sorted-asc' : 'sorted-desc');
+
+            const rows = Array.from(tbody.querySelectorAll('tr.data-row'));
+            rows.sort((a, b) => {
+                const cellA = a.children[colIndex];
+                const cellB = b.children[colIndex];
+                const valA = (cellA ? cellA.textContent : '').trim();
+                const valB = (cellB ? cellB.textContent : '').trim();
+
+                let cmp = 0;
+                if (sortType === 'number') {
+                    const numA = parseFloat(valA.replace(/[^0-9.-]+/g, '')) || 0;
+                    const numB = parseFloat(valB.replace(/[^0-9.-]+/g, '')) || 0;
+                    cmp = numA - numB;
+                } else {
+                    cmp = valA.localeCompare(valB, undefined, { numeric: true, sensitivity: 'base' });
+                }
+
+                return currentSortDir === 'asc' ? cmp : -cmp;
+            });
+
+            rows.forEach(row => tbody.appendChild(row));
         });
     });
 });

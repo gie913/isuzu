@@ -50,7 +50,7 @@
         <section class="col-12 card">
             <div class="card-head">
                 <div class="card-title-wrap">
-                    <span class="eyebrow">Identity Card</span>
+                    <span class="eyebrow">Information detail</span>
                     <h2 class="card-title">My Profile Details</h2>
                 </div>
                 <span class="badge {{ $user->is_active ? 'success dot' : 'dot' }}">

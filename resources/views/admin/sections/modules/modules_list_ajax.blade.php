@@ -16,10 +16,7 @@
             <a href="{{ route('admin.modules.index') }}" class="btn btn--ghost">
                 Standard View
             </a>
-            <a href="{{ route('admin.modules.add') }}" class="btn btn--primary">
-                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-                Add Module
-            </a>
+            {{ btn_add(route('admin.modules.add')) }}
         </div>
     </section>
 

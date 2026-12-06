@@ -1,10 +1,78 @@
 @extends('admin.layouts.theme', [
-    'title' => 'beritas (Server-Side Ajax)',
+    'title' => 'News (Server-Side Ajax)',
     'activeMenu' => 'news',
-    'breadcrumbsText' => 'Workspace | beritas | Server-Side Ajax'
+    'breadcrumbsText' => 'Workspace | News | Server-Side Ajax'
 ])
 
 @section('css')
+<style>
+    /* Fixed Table Columns (Checkbox, Primary & Actions) */
+    .table-scroll-container {
+        overflow-x: auto;
+        margin: 0 -22px;
+        position: relative;
+    }
+
+    #ajaxTable {
+        margin: 0 22px;
+        min-width: 1500px;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    /* Fixed Checkbox column (1st column) */
+    #ajaxTable th:nth-child(1),
+    #ajaxTable td:nth-child(1) {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        background: var(--bg-card);
+        width: 44px;
+        min-width: 44px;
+    }
+
+    /* Fixed Primary column (2nd column) */
+    #ajaxTable th:nth-child(2),
+    #ajaxTable td:nth-child(2) {
+        position: sticky;
+        left: 44px;
+        z-index: 2;
+        background: var(--bg-card);
+        min-width: 220px;
+        box-shadow: 2px 0 6px -2px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Fixed Actions column (last column) */
+    #ajaxTable th:last-child,
+    #ajaxTable td:last-child {
+        position: sticky;
+        right: 0;
+        z-index: 2;
+        background: var(--bg-card);
+        min-width: 140px;
+        box-shadow: -2px 0 6px -2px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Keep top headers above scrolling cells */
+    #ajaxTable thead th:nth-child(1),
+    #ajaxTable thead th:nth-child(2),
+    #ajaxTable thead th:last-child {
+        z-index: 5;
+    }
+
+    /* Preserve hover & selected row backgrounds on sticky columns */
+    #ajaxTable tbody tr:hover td:nth-child(1),
+    #ajaxTable tbody tr:hover td:nth-child(2),
+    #ajaxTable tbody tr:hover td:last-child {
+        background: var(--bg-hover) !important;
+    }
+
+    #ajaxTable tbody tr.is-selected td:nth-child(1),
+    #ajaxTable tbody tr.is-selected td:nth-child(2),
+    #ajaxTable tbody tr.is-selected td:last-child {
+        background: var(--primary-soft) !important;
+    }
+</style>
 @endsection
 
 @section('content')
@@ -12,7 +80,7 @@
     <section class="hero">
         <div class="hero-text">
             <span class="eyebrow">Workspace · Server-Side DataTable</span>
-            <h1 class="hero-title">beritas <span class="badge solid primary" style="font-size:12px;vertical-align:middle;margin-left:8px;">AJAX</span></h1>
+            <h1 class="hero-title">News <span class="badge solid primary" style="font-size:12px;vertical-align:middle;margin-left:8px;">AJAX</span></h1>
             <p class="hero-sub">Dynamic server-side pagination, search, and sorting powered by asynchronous JSON API.</p>
         </div>
         <div class="hero-actions">
@@ -20,10 +88,7 @@
                 Standard View
             </a>
             @if(!empty($access->can_create))
-            <a href="{{ route('admin.news.add') }}" class="btn btn--primary">
-                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-                Add berita
-            </a>
+            {{ btn_add(route('admin.news.add')) }}
             @endif
         </div>
     </section>
@@ -50,7 +115,7 @@
                         <span class="ico">
                             <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
                         </span>
-                        <input id="ajaxSearchInput" class="input" type="search" placeholder="Search beritas...">
+                        <input id="ajaxSearchInput" class="input" type="search" placeholder="Search News...">
                     </div>
                     <span class="badge primary" id="ajaxTotalBadge">Loading…</span>
                     <span id="ajaxLoadingSpinner" style="display:none;font-size:12px;color:var(--t-light);">
@@ -66,8 +131,8 @@
                 </div>
             </div>
 
-            <div style="overflow-x:auto;margin:0 -22px">
-                <table class="data-table" id="ajaxTable" style="margin:0 22px;min-width:900px">
+            <div class="table-scroll-container">
+                <table class="data-table" id="ajaxTable">
                     <thead>
                         <tr>
                             <th style="width:32px">
@@ -91,12 +156,8 @@
                             <th class="is-sortable" data-sort="image_description" style="cursor:pointer;">
                                 Image Description <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
                             </th>
-                            <th class="is-sortable" data-sort="image_large" style="cursor:pointer;">
-                                Image Large <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
-                            </th>
-                            <th class="is-sortable" data-sort="image_small" style="cursor:pointer;">
-                                Image Small <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
-                            </th>
+                            <th>Image Large</th>
+                            <th>Image Small</th>
                             <th class="is-sortable" data-sort="file" style="cursor:pointer;">
                                 File <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
                             </th>
@@ -116,13 +177,10 @@
                                 Total Views <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
                             </th>
                             <th class="is-sortable" data-sort="is_published" style="cursor:pointer;">
-                                Is Published <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+                                {{ __('general.is_published') }} <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
                             </th>
                             <th class="is-sortable" data-sort="published_at" style="cursor:pointer;">
                                 Published At <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
-                            </th>
-                            <th class="is-sortable" data-sort="published_by" style="cursor:pointer;">
-                                Published By <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
                             </th>
                             <th class="is-sortable" data-sort="published_by_name" style="cursor:pointer;">
                                 Published By Name <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
@@ -132,7 +190,7 @@
                     </thead>
                     <tbody id="ajaxTableBody">
                         <tr>
-                            <td colspan="20" style="text-align:center;padding:32px;color:var(--t-light);">
+                            <td colspan="19" style="text-align:center;padding:32px;color:var(--t-light);">
                                 Loading data from server…
                             </td>
                         </tr>
@@ -210,7 +268,7 @@ document.addEventListener('DOMContentLoaded', function () {
         })
         .catch(err => {
             console.error('Ajax Table Error:', err);
-            tbody.innerHTML = `<tr><td colspan="20" style="text-align:center;padding:32px;color:var(--danger,#ef4444);">Failed to load data from server.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="19" style="text-align:center;padding:32px;color:var(--danger,#ef4444);">Failed to load data from server.</td></tr>`;
             if (spinner) spinner.style.display = 'none';
         });
     }
@@ -220,7 +278,7 @@ document.addEventListener('DOMContentLoaded', function () {
         totalBadge.textContent = `${response.total} items`;
 
         if (response.total === 0 || rows.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="20" style="text-align:center;padding:32px;color:var(--t-light);">No records found.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="19" style="text-align:center;padding:32px;color:var(--t-light);">No records found.</td></tr>`;
             pagingInfo.innerHTML = `Showing <strong style="color:var(--t-base)">0</strong> of <strong style="color:var(--t-base)">0</strong>`;
             return;
         }
@@ -251,17 +309,16 @@ document.addEventListener('DOMContentLoaded', function () {
                     <td>${item.subtitle ?? '-'}</td>
                     <td>${item.description ?? '-'}</td>
                     <td>${item.image_description ?? '-'}</td>
-                    <td>${item.image_large ?? '-'}</td>
-                    <td>${item.image_small ?? '-'}</td>
+                    <td>${item.image_large_html ?? '-'}</td>
+                    <td>${item.image_small_html ?? '-'}</td>
                     <td>${item.file ?? '-'}</td>
                     <td>${item.news_datetime ?? '-'}</td>
                     <td>${item.redirect_to ?? '-'}</td>
                     <td>${item.location ?? '-'}</td>
                     <td>${item.show_as_banner ?? '-'}</td>
                     <td>${item.total_views ?? '-'}</td>
-                    <td>${item.is_published ?? '-'}</td>
+                    <td>${item.is_published_html ?? '-'}</td>
                     <td>${item.published_at ?? '-'}</td>
-                    <td>${item.published_by ?? '-'}</td>
                     <td>${item.published_by_name ?? '-'}</td>
                     <td>${item.actions}</td>
                 </tr>

@@ -17,8 +17,16 @@ class ContentDtl extends Model
 
     protected $fillable = [
         'id',
-        'name',
+        't_content_id',
+        'title',
+        'subtitle',
         'description',
+        'sort_number',
+        'image',
+        'background',
+        'icon',
+        'redirect_to',
+        'file',
         'is_active',
         'created_by',
         'updated_by',

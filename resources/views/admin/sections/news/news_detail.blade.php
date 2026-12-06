@@ -1,7 +1,7 @@
 @extends('admin.layouts.theme', [
-    'title' => 'berita Details',
+    'title' => 'News Details',
     'activeMenu' => 'news',
-    'breadcrumbsText' => 'Workspace | beritas | Details'
+    'breadcrumbsText' => 'Workspace | News | Details'
 ])
 
 @section('css')
@@ -46,18 +46,16 @@
 <main class="content">
     <section class="hero">
         <div class="hero-text">
-            <span class="eyebrow">Workspace · beritas</span>
+            <span class="eyebrow">Workspace · News</span>
             <h1 class="hero-title">{{ $item->name ?? 'Record' }}</h1>
             <p class="hero-sub">Complete details and metadata overview.</p>
         </div>
         <div class="hero-actions">
             <a href="{{ route('admin.news.edit', $item->id) }}" class="btn btn--primary">
                 <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg>
-                Edit berita
+                Edit News
             </a>
-            <a href="{{ route('admin.news.index') }}" class="btn btn--ghost">
-                {{ __('form.back') }}
-            </a>
+            {{ btn_cancel(route('admin.news.index')) }}
         </div>
     </section>
 
@@ -65,8 +63,8 @@
         <section class="col-12 card">
             <div class="card-head">
                 <div class="card-title-wrap">
-                    <span class="eyebrow">Identity Card</span>
-                    <h2 class="card-title">berita overview</h2>
+                    <span class="eyebrow">Information detail</span>
+                    <h2 class="card-title">News overview</h2>
                 </div>
                 @if($item->is_active)
                     <span class="badge success dot">{{ __('label.active') }}</span>
@@ -274,16 +272,10 @@
             </div>
 
             <div class="form-actions" style="margin-top: 24px;">
-                <a href="{{ route('admin.news.edit', $item->id) }}" class="btn btn--primary">Edit berita</a>
-                <form action="{{ route('admin.news.destroy', $item->id) }}" method="POST" class="form-delete-swal" data-record-name="{{ $item->name ?? 'berita' }}" style="display:inline;">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="btn btn--ghost" style="color:var(--danger, #ef4444); border-color: rgba(239, 68, 68, 0.2);">
-                        Delete berita
-                    </button>
-                </form>
+                <a href="{{ route('admin.news.edit', $item->id) }}" class="btn btn--primary">Edit News</a>
+                {{ btn_delete_action(route('admin.news.destroy', $item->id), null, $item->name ?? 'News') }}
                 <span class="spacer"></span>
-                <a href="{{ route('admin.news.index') }}" class="btn btn--ghost">{{ __('form.back') }}</a>
+                {{ btn_cancel(route('admin.news.index')) }}
             </div>
         </section>
     </div>

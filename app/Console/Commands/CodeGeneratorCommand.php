@@ -20,7 +20,14 @@ class CodeGeneratorCommand extends Command
                             {--label= : The display label for the module (default: headline of name)}
                             {--standard=true : Include standard publishing fields (is_published, published_at, published_by, published_by_name) and sticky list columns (default: true)}
                             {--images= : Comma-separated image field names (e.g. "gambar1,gambar2") (default: null)}
-                            {--file= : Comma-separated file field names (e.g. "file" or "brochure,attachment") (default: null)}';
+                            {--file= : Comma-separated file field names (e.g. "file" or "brochure,attachment") (default: null)}
+                            {--wysiwyg= : Comma-separated WYSIWYG (Summernote) field names (e.g. "description,content") (default: null)}
+                            {--date_picker= : Comma-separated date picker field names (e.g. "brochure_date,birth_date") (default: null)}
+                            {--date_time_picker= : Comma-separated datetime picker field names (e.g. "news_datetime,event_at") (default: null)}
+                            {--mandatory= : Comma-separated mandatory/required field names (default: null)}
+                            {--read_only= : Comma-separated read-only field names (default: null)}
+                            {--hidden= : Comma-separated hidden input field names (default: null)}
+                            {--not_used= : Comma-separated unused field names to exclude from views (default: null)}';
 
     /**
      * The command description.
@@ -64,6 +71,48 @@ class CodeGeneratorCommand extends Command
             ? array_values(array_filter(array_map('trim', explode(',', $fileOpt))))
             : [];
 
+        // WYSIWYG array (comma-separated, default: empty)
+        $wysiwygOpt = $this->option('wysiwyg');
+        $wysiwygFields = $wysiwygOpt
+            ? array_values(array_filter(array_map('trim', explode(',', $wysiwygOpt))))
+            : [];
+
+        // Date picker array (comma-separated, default: empty)
+        $datePickerOpt = $this->option('date_picker');
+        $datePickerFields = $datePickerOpt
+            ? array_values(array_filter(array_map('trim', explode(',', $datePickerOpt))))
+            : [];
+
+        // Date-time picker array (comma-separated, default: empty)
+        $dateTimePickerOpt = $this->option('date_time_picker');
+        $dateTimePickerFields = $dateTimePickerOpt
+            ? array_values(array_filter(array_map('trim', explode(',', $dateTimePickerOpt))))
+            : [];
+
+        // Mandatory array (comma-separated, default: empty)
+        $mandatoryOpt = $this->option('mandatory');
+        $mandatoryFields = $mandatoryOpt
+            ? array_values(array_filter(array_map('trim', explode(',', $mandatoryOpt))))
+            : [];
+
+        // Read-only array (comma-separated, default: empty)
+        $readOnlyOpt = $this->option('read_only');
+        $readOnlyFields = $readOnlyOpt
+            ? array_values(array_filter(array_map('trim', explode(',', $readOnlyOpt))))
+            : [];
+
+        // Hidden array (comma-separated, default: empty)
+        $hiddenOpt = $this->option('hidden');
+        $hiddenFields = $hiddenOpt
+            ? array_values(array_filter(array_map('trim', explode(',', $hiddenOpt))))
+            : [];
+
+        // Not used array (comma-separated, default: empty)
+        $notUsedOpt = $this->option('not_used');
+        $notUsedFields = $notUsedOpt
+            ? array_values(array_filter(array_map('trim', explode(',', $notUsedOpt))))
+            : [];
+
         $this->info("Scaffolding architectural module for: [{$entity}]");
         $this->line("  - Entity / Class : {$entity}");
         $this->line("  - Table Name     : {$tableName}");
@@ -76,12 +125,33 @@ class CodeGeneratorCommand extends Command
         if (!empty($fileFields)) {
             $this->line("  - File Fields    : " . implode(', ', $fileFields));
         }
+        if (!empty($wysiwygFields)) {
+            $this->line("  - WYSIWYG Fields : " . implode(', ', $wysiwygFields));
+        }
+        if (!empty($datePickerFields)) {
+            $this->line("  - Date Pickers   : " . implode(', ', $datePickerFields));
+        }
+        if (!empty($dateTimePickerFields)) {
+            $this->line("  - DateTime Pick. : " . implode(', ', $dateTimePickerFields));
+        }
+        if (!empty($mandatoryFields)) {
+            $this->line("  - Mandatory      : " . implode(', ', $mandatoryFields));
+        }
+        if (!empty($readOnlyFields)) {
+            $this->line("  - Read Only      : " . implode(', ', $readOnlyFields));
+        }
+        if (!empty($hiddenFields)) {
+            $this->line("  - Hidden         : " . implode(', ', $hiddenFields));
+        }
+        if (!empty($notUsedFields)) {
+            $this->line("  - Not Used       : " . implode(', ', $notUsedFields));
+        }
 
         // 1. Model
-        $this->generateModel($entity, $tableName, $isStandard, $imageFields, $fileFields);
+        $this->generateModel($entity, $tableName, $isStandard, $imageFields, $fileFields, $wysiwygFields);
 
         // 2. Migration
-        $this->generateMigration($tableName, $entity, $isStandard, $imageFields, $fileFields);
+        $this->generateMigration($tableName, $entity, $isStandard, $imageFields, $fileFields, $wysiwygFields);
 
         // 3. Repository
         $this->generateRepository($entity);
@@ -93,10 +163,26 @@ class CodeGeneratorCommand extends Command
         $this->generateApiController($entity, $moduleKey);
 
         // 6. Web Controller
-        $this->generateWebController($entity, $moduleKey, $pluralKey, $titleName, $pluralTitle, $tableName, $isStandard);
+        $this->generateWebController($entity, $moduleKey, $pluralKey, $titleName, $pluralTitle, $tableName, $isStandard, $imageFields);
 
         // 7. Blade Views (List Client, List Ajax, Add, Edit, Detail)
-        $this->generateViews($moduleKey, $pluralKey, $titleName, $pluralTitle, $tableName, $isStandard, $imageFields, $fileFields);
+        $this->generateViews(
+            $moduleKey,
+            $pluralKey,
+            $titleName,
+            $pluralTitle,
+            $tableName,
+            $isStandard,
+            $imageFields,
+            $fileFields,
+            $wysiwygFields,
+            $datePickerFields,
+            $dateTimePickerFields,
+            $mandatoryFields,
+            $readOnlyFields,
+            $hiddenFields,
+            $notUsedFields
+        );
 
         // 8. Lang files
         $this->generateLangFiles($moduleKey, $titleName, $pluralTitle);
@@ -117,7 +203,8 @@ class CodeGeneratorCommand extends Command
         string $tableName,
         bool $isStandard = true,
         array $imageFields = [],
-        array $fileFields = []
+        array $fileFields = [],
+        array $wysiwygFields = []
     ): void {
         $path = app_path("Models/{$entity}.php");
         if (File::exists($path)) {
@@ -125,30 +212,43 @@ class CodeGeneratorCommand extends Command
             return;
         }
 
-        $fillableList = ['id', 'name', 'description'];
-        foreach ($imageFields as $img) {
-            if (!in_array($img, $fillableList)) {
-                $fillableList[] = $img;
+        if ($tableName && Schema::hasTable($tableName)) {
+            $tableColumns = Schema::getColumnListing($tableName);
+            $fillableList = array_values(array_filter(
+                $tableColumns,
+                fn($col) => !in_array($col, ['created_at', 'updated_at'])
+            ));
+        } else {
+            $fillableList = ['id', 'name', 'description'];
+            foreach ($wysiwygFields as $wf) {
+                if (!in_array($wf, $fillableList)) {
+                    $fillableList[] = $wf;
+                }
             }
-        }
-        foreach ($fileFields as $file) {
-            if (!in_array($file, $fillableList)) {
-                $fillableList[] = $file;
+            foreach ($imageFields as $img) {
+                if (!in_array($img, $fillableList)) {
+                    $fillableList[] = $img;
+                }
             }
-        }
-        if ($isStandard) {
+            foreach ($fileFields as $file) {
+                if (!in_array($file, $fillableList)) {
+                    $fillableList[] = $file;
+                }
+            }
+            if ($isStandard) {
+                $fillableList = array_values(array_unique(array_merge($fillableList, [
+                    'is_published',
+                    'published_at',
+                    'published_by',
+                    'published_by_name',
+                ])));
+            }
             $fillableList = array_values(array_unique(array_merge($fillableList, [
-                'is_published',
-                'published_at',
-                'published_by',
-                'published_by_name',
+                'is_active',
+                'created_by',
+                'updated_by',
             ])));
         }
-        $fillableList = array_values(array_unique(array_merge($fillableList, [
-            'is_active',
-            'created_by',
-            'updated_by',
-        ])));
 
         $fillableStr = implode("\n", array_map(fn($f) => "        '{$f}',", $fillableList));
 
@@ -216,13 +316,19 @@ PHP;
         string $entity,
         bool $isStandard = true,
         array $imageFields = [],
-        array $fileFields = []
+        array $fileFields = [],
+        array $wysiwygFields = []
     ): void {
         $timestamp = date('Y_m_d_His');
         $fileName = "{$timestamp}_create_{$tableName}_table.php";
         $path = database_path("migrations/{$fileName}");
 
         $extraColumns = [];
+        foreach ($wysiwygFields as $wf) {
+            if ($wf !== 'description') {
+                $extraColumns[] = "                \$table->longText('{$wf}')->nullable();";
+            }
+        }
         foreach ($imageFields as $img) {
             $extraColumns[] = "                \$table->string('{$img}')->nullable();";
         }
@@ -514,7 +620,8 @@ PHP;
         string $titleName,
         string $pluralTitle,
         ?string $tableName = null,
-        bool $isStandard = true
+        bool $isStandard = true,
+        array $imageFields = []
     ): void {
         $path = app_path("Http/Controllers/Web/{$entity}Controller.php");
         if (File::exists($path)) {
@@ -534,6 +641,11 @@ PHP;
         if (empty($modelColumns)) {
             $modelColumns = ['name', 'description'];
         }
+        foreach ($imageFields as $img) {
+            if (!in_array($img, $modelColumns)) {
+                $modelColumns[] = $img;
+            }
+        }
         if ($isStandard) {
             foreach (['is_published', 'published_at', 'published_by_name'] as $pubCol) {
                 if (!in_array($pubCol, $modelColumns)) {
@@ -550,7 +662,10 @@ PHP;
         $firstCol = $modelColumns[0] ?? 'name';
         $itemMappingLines = [];
         foreach ($modelColumns as $col) {
-            if ($col === 'is_published') {
+            if (in_array($col, $imageFields)) {
+                $itemMappingLines[] = "                '{$col}' => \$item->{$col} ?? '-',";
+                $itemMappingLines[] = "                '{$col}_html' => show_image(\$item->{$col}, 50, 50),";
+            } elseif ($col === 'is_published') {
                 $itemMappingLines[] = "                'is_published' => (bool) \$item->is_published,";
                 $itemMappingLines[] = "                'is_published_html' => \$item->is_published\n"
                     . "                    ? '<span class=\"badge success dot\">' . (__('general.published') ?? 'Published') . '</span>'\n"
@@ -823,7 +938,14 @@ PHP;
         ?string $tableName = null,
         bool $isStandard = true,
         array $imageFields = [],
-        array $fileFields = []
+        array $fileFields = [],
+        array $wysiwygFields = [],
+        array $datePickerFields = [],
+        array $dateTimePickerFields = [],
+        array $mandatoryFields = [],
+        array $readOnlyFields = [],
+        array $hiddenFields = [],
+        array $notUsedFields = []
     ): void {
         $dir = resource_path("views/admin/sections/{$pluralKey}");
         File::ensureDirectoryExists($dir);
@@ -834,23 +956,18 @@ PHP;
             $columns = Schema::getColumnListing($tableName);
         }
 
-        // Exclude default fields: id, created_at, created_by, updated_at, updated_by, is_active
-        $excluded = ['id', 'created_at', 'created_by', 'updated_at', 'updated_by', 'is_active'];
+        // Exclude default fields: id, created_at, created_by, updated_at, updated_by, is_active + not_used
+        $excluded = array_merge(['id', 'created_at', 'created_by', 'updated_at', 'updated_by', 'is_active'], $notUsedFields);
         $formColumns = array_values(array_filter($columns, fn($col) => !in_array($col, $excluded)));
 
         if (empty($formColumns)) {
             $formColumns = ['name', 'description'];
         }
 
-        // Append explicitly requested image & file fields
-        foreach ($imageFields as $img) {
-            if (!in_array($img, $formColumns)) {
-                $formColumns[] = $img;
-            }
-        }
-        foreach ($fileFields as $file) {
-            if (!in_array($file, $formColumns)) {
-                $formColumns[] = $file;
+        // Append explicitly requested WYSIWYG, image, file, date & datetime fields
+        foreach (array_merge($wysiwygFields, $imageFields, $fileFields, $datePickerFields, $dateTimePickerFields) as $extraCol) {
+            if (!in_array($extraCol, $notUsedFields) && !in_array($extraCol, $formColumns)) {
+                $formColumns[] = $extraCol;
             }
         }
 
@@ -875,8 +992,12 @@ PHP;
 
         foreach ($listColumns as $idx => $col) {
             $colTitle = Str::headline($col);
+            $colPos = $idx + 1;
+            $sortTypeAttr = Str::contains($col, ['number', 'order', 'sort', 'price', 'total', 'count', 'qty', 'amount']) ? ' data-type="number"' : '';
+            $sortIcon = '<span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>';
+
             if ($idx === 0) {
-                $thList[] = "                            <th>{$colTitle}</th>";
+                $thList[] = "                            <th class=\"is-sortable\" data-col=\"{$colPos}\"{$sortTypeAttr} style=\"cursor:pointer;\">{$colTitle} {$sortIcon}</th>";
                 $tdList[] = "                                <td>\n"
                     . "                                    <div class=\"data-cell-user\">\n"
                     . "                                        <div class=\"av {{ \$avatarClass }}\">{{ \$initials }}</div>\n"
@@ -905,8 +1026,13 @@ PHP;
                     . "                            </div>\n"
                     . "                        </div>\n"
                     . "                    </td>";
+            } elseif (in_array($col, $imageFields)) {
+                $thList[] = "                            <th class=\"is-sortable\" data-col=\"{$colPos}\" style=\"cursor:pointer;\">{$colTitle} {$sortIcon}</th>";
+                $tdList[] = "                                <td>{!! show_image(\$item->{$col}, 50, 50) !!}</td>";
+                $ajaxThList[] = "                            <th>{$colTitle}</th>";
+                $ajaxTdList[] = "                    <td>\${item.{$col}_html ?? '-'}</td>";
             } elseif ($col === 'is_published') {
-                $thList[] = "                            <th>{{ __('general.is_published') }}</th>";
+                $thList[] = "                            <th class=\"is-sortable\" data-col=\"{$colPos}\" style=\"cursor:pointer;\">{{ __('general.is_published') }} {$sortIcon}</th>";
                 $tdList[] = "                                <td>\n"
                     . "                                    @if(\$item->is_published)\n"
                     . "                                        <span class=\"badge success dot\">{{ __('general.published') ?? 'Published' }}</span>\n"
@@ -919,7 +1045,7 @@ PHP;
                     . "                            </th>";
                 $ajaxTdList[] = "                    <td>\${item.is_published_html ?? '-'}</td>";
             } else {
-                $thList[] = "                            <th>{$colTitle}</th>";
+                $thList[] = "                            <th class=\"is-sortable\" data-col=\"{$colPos}\"{$sortTypeAttr} style=\"cursor:pointer;\">{$colTitle} {$sortIcon}</th>";
                 $tdList[] = "                                <td>{{ \$item->{$col} ?? '-' }}</td>";
                 $ajaxThList[] = "                            <th class=\"is-sortable\" data-sort=\"{$col}\" style=\"cursor:pointer;\">\n"
                     . "                                {$colTitle} <span class=\"sort\"><svg viewBox=\"0 0 24 24\"><path d=\"m6 9 6 6 6-6\"/></svg></span>\n"
@@ -976,10 +1102,7 @@ PHP;
                 Switch to Ajax List
             </a>
             @if(!empty(\$access->can_create))
-            <a href="{{ route('admin.{$pluralKey}.add') }}" class="btn btn--primary">
-                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-                Add {$titleName}
-            </a>
+            {{ btn_add(route('admin.{$pluralKey}.add')) }}
             @endif
         </div>
     </section>
@@ -1106,6 +1229,50 @@ document.addEventListener('DOMContentLoaded', function () {
             if (row) row.classList.toggle('is-selected', cb.checked);
         });
     });
+
+    // Client-side column sorting (all data columns except Actions)
+    const tbody = document.querySelector('#dataTable tbody');
+    const sortableHeaders = document.querySelectorAll('#dataTable thead th.is-sortable');
+    let currentSortCol = null;
+    let currentSortDir = 'asc';
+
+    sortableHeaders.forEach(th => {
+        th.addEventListener('click', function () {
+            const colIndex = parseInt(this.getAttribute('data-col'), 10);
+            const sortType = this.getAttribute('data-type') || 'text';
+
+            if (currentSortCol === colIndex) {
+                currentSortDir = currentSortDir === 'asc' ? 'desc' : 'asc';
+            } else {
+                currentSortCol = colIndex;
+                currentSortDir = 'asc';
+            }
+
+            sortableHeaders.forEach(h => h.classList.remove('sorted-asc', 'sorted-desc'));
+            this.classList.add(currentSortDir === 'asc' ? 'sorted-asc' : 'sorted-desc');
+
+            const rows = Array.from(tbody.querySelectorAll('tr.data-row'));
+            rows.sort((a, b) => {
+                const cellA = a.children[colIndex];
+                const cellB = b.children[colIndex];
+                const valA = (cellA ? cellA.textContent : '').trim();
+                const valB = (cellB ? cellB.textContent : '').trim();
+
+                let cmp = 0;
+                if (sortType === 'number') {
+                    const numA = parseFloat(valA.replace(/[^0-9.-]+/g, '')) || 0;
+                    const numB = parseFloat(valB.replace(/[^0-9.-]+/g, '')) || 0;
+                    cmp = numA - numB;
+                } else {
+                    cmp = valA.localeCompare(valB, undefined, { numeric: true, sensitivity: 'base' });
+                }
+
+                return currentSortDir === 'asc' ? cmp : -cmp;
+            });
+
+            rows.forEach(row => tbody.appendChild(row));
+        });
+    });
 });
 </script>
 @endsection
@@ -1140,10 +1307,7 @@ BLADE;
                 Standard View
             </a>
             @if(!empty(\$access->can_create))
-            <a href="{{ route('admin.{$pluralKey}.add') }}" class="btn btn--primary">
-                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-                Add {$titleName}
-            </a>
+            {{ btn_add(route('admin.{$pluralKey}.add')) }}
             @endif
         </div>
     </section>
@@ -1440,8 +1604,16 @@ BLADE;
             if (in_array($col, ['published_by', 'published_by_name'])) {
                 continue;
             }
+            if (in_array($col, $hiddenFields)) {
+                $addFieldsHtml .= "\n                    <input type=\"hidden\" id=\"{$col}\" name=\"{$col}\" value=\"{{ old('{$col}') }}\">";
+                continue;
+            }
             $colLabel = Str::headline($col);
-            $spanClass = ($col === 'description' || count($formColumns) === 1) ? ' span-2' : '';
+            $spanClass = ($col === 'description' || in_array($col, $wysiwygFields) || count($formColumns) === 1) ? ' span-2' : '';
+            $isMandatory = !empty($mandatoryFields) ? in_array($col, $mandatoryFields) : !in_array($col, array_merge(['description', 'is_published', 'published_at'], $wysiwygFields, $imageFields, $fileFields));
+            $reqMark = $isMandatory ? ' <span class="req">*</span>' : '';
+            $reqAttr = $isMandatory ? ' required' : '';
+            $roAttr = in_array($col, $readOnlyFields) ? ' readonly' : '';
 
             if (in_array($col, $imageFields)) {
                 $addFieldsHtml .= <<<HTML
@@ -1542,12 +1714,38 @@ HTML;
                         @enderror
                     </div>
 HTML;
-            } elseif ($col === 'description') {
+            } elseif (in_array($col, $datePickerFields)) {
                 $addFieldsHtml .= <<<HTML
 
                     <div class="field{$spanClass}">
-                        <label class="field-label" for="{$col}">{$colLabel}</label>
-                        <textarea id="{$col}" name="{$col}" class="textarea @error('{$col}') is-invalid @enderror" placeholder="Optional details...">{{ old('{$col}') }}</textarea>
+                        <label class="field-label" for="{$col}">
+                            {$colLabel}{$reqMark}
+                        </label>
+                        <input id="{$col}" name="{$col}" class="input @error('{$col}') is-invalid @enderror" type="date" value="{{ old('{$col}', now()->format('Y-m-d')) }}"{$reqAttr}{$roAttr}>
+                        @error('{$col}')
+                            <div class="field-error">{{ \$message }}</div>
+                        @enderror
+                    </div>
+HTML;
+            } elseif (in_array($col, $dateTimePickerFields)) {
+                $addFieldsHtml .= <<<HTML
+
+                    <div class="field{$spanClass}">
+                        <label class="field-label" for="{$col}">
+                            {$colLabel}{$reqMark}
+                        </label>
+                        <input id="{$col}" name="{$col}" class="input @error('{$col}') is-invalid @enderror" type="datetime-local" value="{{ old('{$col}', now()->format('Y-m-d\\TH:i')) }}"{$reqAttr}{$roAttr}>
+                        @error('{$col}')
+                            <div class="field-error">{{ \$message }}</div>
+                        @enderror
+                    </div>
+HTML;
+            } elseif ($col === 'description' || in_array($col, $wysiwygFields)) {
+                $addFieldsHtml .= <<<HTML
+
+                    <div class="field{$spanClass}">
+                        <label class="field-label" for="{$col}">{$colLabel}{$reqMark}</label>
+                        <textarea id="{$col}" name="{$col}" class="textarea @error('{$col}') is-invalid @enderror" placeholder="Optional details..."{$reqAttr}{$roAttr}>{{ old('{$col}') }}</textarea>
                         @error('{$col}')
                             <div class="field-error">{{ \$message }}</div>
                         @enderror
@@ -1558,9 +1756,9 @@ HTML;
 
                     <div class="field{$spanClass}">
                         <label class="field-label" for="{$col}">
-                            {$colLabel} <span class="req">*</span>
+                            {$colLabel}{$reqMark}
                         </label>
-                        <input id="{$col}" name="{$col}" class="input @error('{$col}') is-invalid @enderror" type="text" placeholder="Enter {$colLabel}" value="{{ old('{$col}') }}" required>
+                        <input id="{$col}" name="{$col}" class="input @error('{$col}') is-invalid @enderror" type="text" placeholder="Enter {$colLabel}" value="{{ old('{$col}') }}"{$reqAttr}{$roAttr}>
                         @error('{$col}')
                             <div class="field-error">{{ \$message }}</div>
                         @enderror
@@ -1569,18 +1767,47 @@ HTML;
             }
         }
 
-        $publishToggleJs = '';
-        if ($isStandard) {
-            $publishToggleJs = <<<JS
+        $formExtraCss = '';
+        if (!empty($wysiwygFields)) {
+            $formExtraCss = "\n<link href=\"{{ asset('plugins/summernote/summernote-lite.min.css') }}\" rel=\"stylesheet\">";
+        }
 
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    if (window.AppHelper && typeof window.AppHelper.initPublishedToggle === 'function') {
-        window.AppHelper.initPublishedToggle('#is_published', '#published_at', '#field_published_at');
-    }
-});
-</script>
-JS;
+        $formExtraJs = '';
+        $domReadyJsLines = [];
+        if ($isStandard) {
+            $domReadyJsLines[] = "    if (window.AppHelper && typeof window.AppHelper.initPublishedToggle === 'function') {\n"
+                . "        window.AppHelper.initPublishedToggle('#is_published', '#published_at', '#field_published_at');\n"
+                . "    }";
+        }
+        if (!empty($wysiwygFields)) {
+            $formExtraJs .= "\n<script src=\"{{ asset('plugins/datatable/1.12.1/js/jquery.js') }}\"></script>";
+            $formExtraJs .= "\n<script src=\"{{ asset('plugins/summernote/summernote-lite.min.js') }}\"></script>";
+
+            $summernoteInits = [];
+            foreach ($wysiwygFields as $wf) {
+                $wfLabel = Str::headline($wf);
+                $summernoteInits[] = "        $('#{$wf}').summernote({\n"
+                    . "            placeholder: 'Enter {$wfLabel}...',\n"
+                    . "            tabsize: 2,\n"
+                    . "            height: 250,\n"
+                    . "            toolbar: [\n"
+                    . "                ['style', ['style']],\n"
+                    . "                ['font', ['bold', 'italic', 'underline', 'clear']],\n"
+                    . "                ['fontname', ['fontname']],\n"
+                    . "                ['color', ['color']],\n"
+                    . "                ['para', ['ul', 'ol', 'paragraph']],\n"
+                    . "                ['table', ['table']],\n"
+                    . "                ['insert', ['link', 'picture', 'video']],\n"
+                    . "                ['view', ['fullscreen', 'codeview', 'help']]\n"
+                    . "            ]\n"
+                    . "        });";
+            }
+            $summernoteBlock = implode("\n\n", $summernoteInits);
+            $domReadyJsLines[] = "    if (window.jQuery && typeof window.jQuery.fn.summernote === 'function') {\n{$summernoteBlock}\n    }";
+        }
+        if (!empty($domReadyJsLines)) {
+            $domReadyBody = implode("\n\n", $domReadyJsLines);
+            $formExtraJs .= "\n<script>\ndocument.addEventListener('DOMContentLoaded', function () {\n{$domReadyBody}\n});\n</script>";
         }
 
         // 3. Add View
@@ -1593,7 +1820,7 @@ JS;
     'breadcrumbsText' => 'Workspace | {$pluralTitle} | Add {$titleName}'
 ])
 
-@section('css')
+@section('css'){$formExtraCss}
 @endsection
 
 @section('content')
@@ -1605,12 +1832,8 @@ JS;
             <p class="hero-sub">Create a new record in {$pluralTitle}.</p>
         </div>
         <div class="hero-actions">
-            <button type="submit" form="addForm" class="btn btn--primary">
-                {{ __('form.submit') }}
-            </button>
-            <a href="{{ route('admin.{$pluralKey}.index') }}" class="btn btn--ghost">
-                {{ __('form.back') }}
-            </a>
+            {{ btn_save(null, 'addForm') }}
+            {{ btn_cancel(route('admin.{$pluralKey}.index')) }}
         </div>
     </section>
 
@@ -1642,9 +1865,9 @@ JS;
                 </div>
 
                 <div class="form-actions" style="margin-top: 24px;">
-                    <button type="submit" class="btn btn--primary">{{ __('form.submit') }}</button>
+                    {{ btn_save() }}
                     <span class="spacer"></span>
-                    <a href="{{ route('admin.{$pluralKey}.index') }}" class="btn btn--ghost">{{ __('form.back') }}</a>
+                    {{ btn_cancel(route('admin.{$pluralKey}.index')) }}
                 </div>
             </form>
         </section>
@@ -1652,7 +1875,7 @@ JS;
 </main>
 @endsection
 
-@section('js'){$publishToggleJs}
+@section('js'){$formExtraJs}
 @endsection
 BLADE;
             File::put($addFile, $addContent);
@@ -1665,8 +1888,16 @@ BLADE;
             if (in_array($col, ['published_by', 'published_by_name'])) {
                 continue;
             }
+            if (in_array($col, $hiddenFields)) {
+                $editFieldsHtml .= "\n                    <input type=\"hidden\" id=\"{$col}\" name=\"{$col}\" value=\"{{ old('{$col}', \$item->{$col}) }}\">";
+                continue;
+            }
             $colLabel = Str::headline($col);
-            $spanClass = ($col === 'description' || count($formColumns) === 1) ? ' span-2' : '';
+            $spanClass = ($col === 'description' || in_array($col, $wysiwygFields) || count($formColumns) === 1) ? ' span-2' : '';
+            $isMandatory = !empty($mandatoryFields) ? in_array($col, $mandatoryFields) : !in_array($col, array_merge(['description', 'is_published', 'published_at'], $wysiwygFields, $imageFields, $fileFields));
+            $reqMark = $isMandatory ? ' <span class="req">*</span>' : '';
+            $reqAttr = $isMandatory ? ' required' : '';
+            $roAttr = in_array($col, $readOnlyFields) ? ' readonly' : '';
 
             if (in_array($col, $imageFields)) {
                 $editFieldsHtml .= <<<HTML
@@ -1767,12 +1998,38 @@ HTML;
                         @enderror
                     </div>
 HTML;
-            } elseif ($col === 'description') {
+            } elseif (in_array($col, $datePickerFields)) {
                 $editFieldsHtml .= <<<HTML
 
                     <div class="field{$spanClass}">
-                        <label class="field-label" for="{$col}">{$colLabel}</label>
-                        <textarea id="{$col}" name="{$col}" class="textarea @error('{$col}') is-invalid @enderror">{{ old('{$col}', \$item->{$col}) }}</textarea>
+                        <label class="field-label" for="{$col}">
+                            {$colLabel}{$reqMark}
+                        </label>
+                        <input id="{$col}" name="{$col}" class="input @error('{$col}') is-invalid @enderror" type="date" value="{{ old('{$col}', \$item->{$col} ? \\Illuminate\\Support\\Carbon::parse(\$item->{$col})->format('Y-m-d') : '') }}"{$reqAttr}{$roAttr}>
+                        @error('{$col}')
+                            <div class="field-error">{{ \$message }}</div>
+                        @enderror
+                    </div>
+HTML;
+            } elseif (in_array($col, $dateTimePickerFields)) {
+                $editFieldsHtml .= <<<HTML
+
+                    <div class="field{$spanClass}">
+                        <label class="field-label" for="{$col}">
+                            {$colLabel}{$reqMark}
+                        </label>
+                        <input id="{$col}" name="{$col}" class="input @error('{$col}') is-invalid @enderror" type="datetime-local" value="{{ old('{$col}', \$item->{$col} ? \\Illuminate\\Support\\Carbon::parse(\$item->{$col})->format('Y-m-d\\TH:i') : '') }}"{$reqAttr}{$roAttr}>
+                        @error('{$col}')
+                            <div class="field-error">{{ \$message }}</div>
+                        @enderror
+                    </div>
+HTML;
+            } elseif ($col === 'description' || in_array($col, $wysiwygFields)) {
+                $editFieldsHtml .= <<<HTML
+
+                    <div class="field{$spanClass}">
+                        <label class="field-label" for="{$col}">{$colLabel}{$reqMark}</label>
+                        <textarea id="{$col}" name="{$col}" class="textarea @error('{$col}') is-invalid @enderror"{$reqAttr}{$roAttr}>{{ old('{$col}', \$item->{$col}) }}</textarea>
                         @error('{$col}')
                             <div class="field-error">{{ \$message }}</div>
                         @enderror
@@ -1783,9 +2040,9 @@ HTML;
 
                     <div class="field{$spanClass}">
                         <label class="field-label" for="{$col}">
-                            {$colLabel} <span class="req">*</span>
+                            {$colLabel}{$reqMark}
                         </label>
-                        <input id="{$col}" name="{$col}" class="input @error('{$col}') is-invalid @enderror" type="text" value="{{ old('{$col}', \$item->{$col}) }}" required>
+                        <input id="{$col}" name="{$col}" class="input @error('{$col}') is-invalid @enderror" type="text" value="{{ old('{$col}', \$item->{$col}) }}"{$reqAttr}{$roAttr}>
                         @error('{$col}')
                             <div class="field-error">{{ \$message }}</div>
                         @enderror
@@ -1804,7 +2061,7 @@ HTML;
     'breadcrumbsText' => 'Workspace | {$pluralTitle} | Edit {$titleName}'
 ])
 
-@section('css')
+@section('css'){$formExtraCss}
 @endsection
 
 @section('content')
@@ -1816,12 +2073,8 @@ HTML;
             <p class="hero-sub">Update record details for <strong>{{ \$item->name ?? 'Record' }}</strong>.</p>
         </div>
         <div class="hero-actions">
-            <button type="submit" form="editForm" class="btn btn--primary">
-                {{ __('form.submit') }}
-            </button>
-            <a href="{{ route('admin.{$pluralKey}.index') }}" class="btn btn--ghost">
-                {{ __('form.back') }}
-            </a>
+            {{ btn_update(null, 'editForm') }}
+            {{ btn_cancel(route('admin.{$pluralKey}.index')) }}
         </div>
     </section>
 
@@ -1857,9 +2110,9 @@ HTML;
                 </div>
 
                 <div class="form-actions" style="margin-top: 24px;">
-                    <button type="submit" class="btn btn--primary">{{ __('form.submit') }}</button>
+                    {{ btn_update() }}
                     <span class="spacer"></span>
-                    <a href="{{ route('admin.{$pluralKey}.index') }}" class="btn btn--ghost">{{ __('form.back') }}</a>
+                    {{ btn_cancel(route('admin.{$pluralKey}.index')) }}
                 </div>
             </form>
         </section>
@@ -1867,7 +2120,7 @@ HTML;
 </main>
 @endsection
 
-@section('js'){$publishToggleJs}
+@section('js'){$formExtraJs}
 @endsection
 BLADE;
             File::put($editFile, $editContent);
@@ -1878,7 +2131,7 @@ BLADE;
         $detailFieldsHtml = "";
         foreach ($formColumns as $col) {
             $colLabel = Str::headline($col);
-            $spanClass = ($col === 'description' || count($formColumns) === 1) ? ' span-2' : '';
+            $spanClass = ($col === 'description' || in_array($col, $wysiwygFields) || count($formColumns) === 1) ? ' span-2' : '';
             
             // Check if column is an image
             if (in_array($col, $imageFields) || Str::contains($col, ['image', 'photo', 'thumb', 'picture', '_src'])) {
@@ -1923,7 +2176,7 @@ HTML;
                     @endif
                 </div>
 HTML;
-            } elseif ($col === 'description' || Str::contains($col, ['content', 'body', 'notes'])) {
+            } elseif ($col === 'description' || in_array($col, $wysiwygFields) || Str::contains($col, ['content', 'body', 'notes'])) {
                 $detailFieldsHtml .= <<<HTML
 
                 <div class="field{$spanClass} detail-item">
@@ -2025,9 +2278,7 @@ HTML;
                 <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg>
                 Edit {$titleName}
             </a>
-            <a href="{{ route('admin.{$pluralKey}.index') }}" class="btn btn--ghost">
-                {{ __('form.back') }}
-            </a>
+            {{ btn_cancel(route('admin.{$pluralKey}.index')) }}
         </div>
     </section>
 
@@ -2035,7 +2286,7 @@ HTML;
         <section class="col-12 card">
             <div class="card-head">
                 <div class="card-title-wrap">
-                    <span class="eyebrow">Identity Card</span>
+                    <span class="eyebrow">Information detail</span>
                     <h2 class="card-title">{$titleName} overview</h2>
                 </div>
                 @if(\$item->is_active)
@@ -2085,15 +2336,9 @@ HTML;
 
             <div class="form-actions" style="margin-top: 24px;">
                 <a href="{{ route('admin.{$pluralKey}.edit', \$item->id) }}" class="btn btn--primary">Edit {$titleName}</a>
-                <form action="{{ route('admin.{$pluralKey}.destroy', \$item->id) }}" method="POST" class="form-delete-swal" data-record-name="{{ \$item->name ?? '{$titleName}' }}" style="display:inline;">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="btn btn--ghost" style="color:var(--danger, #ef4444); border-color: rgba(239, 68, 68, 0.2);">
-                        Delete {$titleName}
-                    </button>
-                </form>
+                {{ btn_delete_action(route('admin.{$pluralKey}.destroy', \$item->id), null, \$item->name ?? '{$titleName}') }}
                 <span class="spacer"></span>
-                <a href="{{ route('admin.{$pluralKey}.index') }}" class="btn btn--ghost">{{ __('form.back') }}</a>
+                {{ btn_cancel(route('admin.{$pluralKey}.index')) }}
             </div>
         </section>
     </div>

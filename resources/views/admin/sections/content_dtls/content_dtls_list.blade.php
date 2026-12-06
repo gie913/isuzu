@@ -1,7 +1,7 @@
 @extends('admin.layouts.theme', [
-    'title' => 'Content_dtls',
+    'title' => 'Content details',
     'activeMenu' => 'content_dtls',
-    'breadcrumbsText' => 'Workspace | Content_dtls'
+    'breadcrumbsText' => 'Workspace | Content details'
 ])
 
 @section('css')
@@ -12,17 +12,16 @@
     <section class="hero">
         <div class="hero-text">
             <span class="eyebrow">Workspace · Management</span>
-            <h1 class="hero-title">Content_dtls</h1>
-            <p class="hero-sub">Manage and browse Content_dtls records.</p>
+            <h1 class="hero-title">Content details</h1>
+            <p class="hero-sub">Manage and browse Content details records.</p>
         </div>
         <div class="hero-actions">
             <a href="{{ route('admin.content_dtls.list') }}" class="btn btn--ghost">
                 Switch to Ajax List
             </a>
-            <a href="{{ route('admin.content_dtls.add') }}" class="btn btn--primary">
-                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-                Add Content_dtl
-            </a>
+            @if(!empty($access->can_create))
+            {{ btn_add(route('admin.content_dtls.add')) }}
+            @endif
         </div>
     </section>
 
@@ -48,7 +47,7 @@
                         <span class="ico">
                             <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
                         </span>
-                        <input id="searchInput" class="input" type="search" placeholder="Search Content_dtls...">
+                        <input id="searchInput" class="input" type="search" placeholder="Search Content details...">
                     </div>
                     <span class="badge primary">{{ count($items) }} items</span>
                 </div>
@@ -64,16 +63,17 @@
                             <th style="width:32px">
                                 <label class="check"><input type="checkbox" id="selectAll"><span class="box"></span></label>
                             </th>
-                            <th>T Content Id</th>
-                            <th>Title</th>
-                            <th>Subtitle</th>
-                            <th>Description</th>
-                            <th>Sort Number</th>
-                            <th>Image</th>
-                            <th>Background</th>
-                            <th>Icon</th>
-                            <th>Redirect To</th>
-                            <th>File</th>
+                            <th class="is-sortable" data-col="1" style="cursor:pointer;">T Content Id <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></th>
+                            <th class="is-sortable" data-col="2" style="cursor:pointer;">Title <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></th>
+                            <th class="is-sortable" data-col="3" style="cursor:pointer;">Subtitle <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></th>
+                            <th class="is-sortable" data-col="4" style="cursor:pointer;">Description <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></th>
+                            <th class="is-sortable" data-col="5" data-type="number" style="cursor:pointer;">Sort Number <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></th>
+                            <th class="is-sortable" data-col="6" style="cursor:pointer;">Image <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></th>
+                            <th class="is-sortable" data-col="7" style="cursor:pointer;">Background <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></th>
+                            <th class="is-sortable" data-col="8" style="cursor:pointer;">Icon <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></th>
+                            <th class="is-sortable" data-col="9" style="cursor:pointer;">Redirect To <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></th>
+                            <th class="is-sortable" data-col="10" style="cursor:pointer;">File <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></th>
+                            <th class="is-sortable" data-col="11" style="cursor:pointer;">Activity Datetime <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></th>
                             <th style="text-align:right">{{ __('label.actions') }}</th>
                         </tr>
                     </thead>
@@ -103,22 +103,29 @@
                                 <td>{{ $item->subtitle ?? '-' }}</td>
                                 <td>{{ $item->description ?? '-' }}</td>
                                 <td>{{ $item->sort_number ?? '-' }}</td>
-                                <td>{{ $item->image ?? '-' }}</td>
-                                <td>{{ $item->background ?? '-' }}</td>
+                                <td>{!! show_image($item->image, 50, 50) !!}</td>
+                                <td>{!! show_image($item->background, 50, 50) !!}</td>
                                 <td>{{ $item->icon ?? '-' }}</td>
                                 <td>{{ $item->redirect_to ?? '-' }}</td>
                                 <td>{{ $item->file ?? '-' }}</td>
+                                <td>{{ $item->activity_datetime ?? '-' }}</td>
                                 <td>
                                     <div class="data-cell-actions" style="justify-content: flex-end;">
+                                        @if(!empty($access->can_read))
                                         {{ btn_detail(route('admin.content_dtls.show', $item->id), 'View details') }}
-                                        {{ btn_edit(route('admin.content_dtls.edit', $item->id), 'Edit Content_dtl') }}
-                                        {{ btn_delete(route('admin.content_dtls.destroy', $item->id), null, 'Delete Content_dtl', null, $item->t_content_id ?? 'Content_dtl') }}
+                                        @endif
+                                        @if(!empty($access->can_update))
+                                        {{ btn_edit(route('admin.content_dtls.edit', $item->id), 'Edit Content detail') }}
+                                        @endif
+                                        @if(!empty($access->can_delete))
+                                        {{ btn_delete(route('admin.content_dtls.destroy', $item->id), null, 'Delete Content detail', null, $item->t_content_id ?? 'Content detail') }}
+                                        @endif
                                     </div>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="12" style="text-align:center;padding:32px;color:var(--t-light);">
+                                <td colspan="13" style="text-align:center;padding:32px;color:var(--t-light);">
                                     {{ __('message.not_found') }}
                                 </td>
                             </tr>
@@ -169,6 +176,50 @@ document.addEventListener('DOMContentLoaded', function () {
         cb.addEventListener('change', function () {
             const row = cb.closest('tr');
             if (row) row.classList.toggle('is-selected', cb.checked);
+        });
+    });
+
+    // Client-side column sorting (all data columns except Actions)
+    const tbody = document.querySelector('#dataTable tbody');
+    const sortableHeaders = document.querySelectorAll('#dataTable thead th.is-sortable');
+    let currentSortCol = null;
+    let currentSortDir = 'asc';
+
+    sortableHeaders.forEach(th => {
+        th.addEventListener('click', function () {
+            const colIndex = parseInt(this.getAttribute('data-col'), 10);
+            const sortType = this.getAttribute('data-type') || 'text';
+
+            if (currentSortCol === colIndex) {
+                currentSortDir = currentSortDir === 'asc' ? 'desc' : 'asc';
+            } else {
+                currentSortCol = colIndex;
+                currentSortDir = 'asc';
+            }
+
+            sortableHeaders.forEach(h => h.classList.remove('sorted-asc', 'sorted-desc'));
+            this.classList.add(currentSortDir === 'asc' ? 'sorted-asc' : 'sorted-desc');
+
+            const rows = Array.from(tbody.querySelectorAll('tr.data-row'));
+            rows.sort((a, b) => {
+                const cellA = a.children[colIndex];
+                const cellB = b.children[colIndex];
+                const valA = (cellA ? cellA.textContent : '').trim();
+                const valB = (cellB ? cellB.textContent : '').trim();
+
+                let cmp = 0;
+                if (sortType === 'number') {
+                    const numA = parseFloat(valA.replace(/[^0-9.-]+/g, '')) || 0;
+                    const numB = parseFloat(valB.replace(/[^0-9.-]+/g, '')) || 0;
+                    cmp = numA - numB;
+                } else {
+                    cmp = valA.localeCompare(valB, undefined, { numeric: true, sensitivity: 'base' });
+                }
+
+                return currentSortDir === 'asc' ? cmp : -cmp;
+            });
+
+            rows.forEach(row => tbody.appendChild(row));
         });
     });
 });

@@ -19,10 +19,7 @@
             <a href="{{ route('admin.general_datas.list') }}" class="btn btn--ghost">
                 Switch to Ajax List
             </a>
-            <a href="{{ route('admin.general_datas.add') }}" class="btn btn--primary">
-                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-                Add General Data
-            </a>
+            {{ btn_add(route('admin.general_datas.add')) }}
         </div>
     </section>
 

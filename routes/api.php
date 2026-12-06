@@ -145,45 +145,6 @@ Route::prefix('v1')->group(function () {
             Route::delete('/delete/{id}', [\App\Http\Controllers\Api\BaseSetupController::class, 'destroy']);
             Route::delete('/{id}', [\App\Http\Controllers\Api\BaseSetupController::class, 'destroy']);
         });
-        // Banner Resource API
-        Route::prefix('banners')->group(function () {
-            Route::get('/', [\App\Http\Controllers\Api\BannerController::class, 'index']);
-            Route::get('/list', [\App\Http\Controllers\Api\BannerController::class, 'index']);
-            Route::get('/list/data', [\App\Http\Controllers\Api\BannerController::class, 'index']);
-            Route::post('/create', [\App\Http\Controllers\Api\BannerController::class, 'store']);
-            Route::post('/', [\App\Http\Controllers\Api\BannerController::class, 'store']);
-            Route::get('/{id}', [\App\Http\Controllers\Api\BannerController::class, 'show']);
-            Route::put('/update/{id}', [\App\Http\Controllers\Api\BannerController::class, 'update']);
-            Route::put('/{id}', [\App\Http\Controllers\Api\BannerController::class, 'update']);
-            Route::delete('/delete/{id}', [\App\Http\Controllers\Api\BannerController::class, 'destroy']);
-            Route::delete('/{id}', [\App\Http\Controllers\Api\BannerController::class, 'destroy']);
-        });
-        // Content Resource API
-        Route::prefix('contents')->group(function () {
-            Route::get('/', [\App\Http\Controllers\Api\ContentController::class, 'index']);
-            Route::get('/list', [\App\Http\Controllers\Api\ContentController::class, 'index']);
-            Route::get('/list/data', [\App\Http\Controllers\Api\ContentController::class, 'index']);
-            Route::post('/create', [\App\Http\Controllers\Api\ContentController::class, 'store']);
-            Route::post('/', [\App\Http\Controllers\Api\ContentController::class, 'store']);
-            Route::get('/{id}', [\App\Http\Controllers\Api\ContentController::class, 'show']);
-            Route::put('/update/{id}', [\App\Http\Controllers\Api\ContentController::class, 'update']);
-            Route::put('/{id}', [\App\Http\Controllers\Api\ContentController::class, 'update']);
-            Route::delete('/delete/{id}', [\App\Http\Controllers\Api\ContentController::class, 'destroy']);
-            Route::delete('/{id}', [\App\Http\Controllers\Api\ContentController::class, 'destroy']);
-        });
-        // ContentDtl Resource API
-        Route::prefix('content_dtls')->group(function () {
-            Route::get('/', [\App\Http\Controllers\Api\ContentDtlController::class, 'index']);
-            Route::get('/list', [\App\Http\Controllers\Api\ContentDtlController::class, 'index']);
-            Route::get('/list/data', [\App\Http\Controllers\Api\ContentDtlController::class, 'index']);
-            Route::post('/create', [\App\Http\Controllers\Api\ContentDtlController::class, 'store']);
-            Route::post('/', [\App\Http\Controllers\Api\ContentDtlController::class, 'store']);
-            Route::get('/{id}', [\App\Http\Controllers\Api\ContentDtlController::class, 'show']);
-            Route::put('/update/{id}', [\App\Http\Controllers\Api\ContentDtlController::class, 'update']);
-            Route::put('/{id}', [\App\Http\Controllers\Api\ContentDtlController::class, 'update']);
-            Route::delete('/delete/{id}', [\App\Http\Controllers\Api\ContentDtlController::class, 'destroy']);
-            Route::delete('/{id}', [\App\Http\Controllers\Api\ContentDtlController::class, 'destroy']);
-        });
         // Page Resource API
         Route::prefix('pages')->group(function () {
             Route::get('/', [\App\Http\Controllers\Api\PageController::class, 'index']);
@@ -275,6 +236,32 @@ Route::prefix('v1')->group(function () {
             Route::delete('/delete/{id}', [\App\Http\Controllers\Api\ProductApplicationController::class, 'destroy']);
             Route::delete('/{id}', [\App\Http\Controllers\Api\ProductApplicationController::class, 'destroy']);
         });
+                // Brochure Resource API
+        Route::prefix('brochures')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Api\BrochureController::class, 'index']);
+            Route::get('/list', [\App\Http\Controllers\Api\BrochureController::class, 'index']);
+            Route::get('/list/data', [\App\Http\Controllers\Api\BrochureController::class, 'index']);
+            Route::post('/create', [\App\Http\Controllers\Api\BrochureController::class, 'store']);
+            Route::post('/', [\App\Http\Controllers\Api\BrochureController::class, 'store']);
+            Route::get('/{id}', [\App\Http\Controllers\Api\BrochureController::class, 'show']);
+            Route::put('/update/{id}', [\App\Http\Controllers\Api\BrochureController::class, 'update']);
+            Route::put('/{id}', [\App\Http\Controllers\Api\BrochureController::class, 'update']);
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Api\BrochureController::class, 'destroy']);
+            Route::delete('/{id}', [\App\Http\Controllers\Api\BrochureController::class, 'destroy']);
+        });
+                // Banner Resource API
+        Route::prefix('banners')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Api\BannerController::class, 'index']);
+            Route::get('/list', [\App\Http\Controllers\Api\BannerController::class, 'index']);
+            Route::get('/list/data', [\App\Http\Controllers\Api\BannerController::class, 'index']);
+            Route::post('/create', [\App\Http\Controllers\Api\BannerController::class, 'store']);
+            Route::post('/', [\App\Http\Controllers\Api\BannerController::class, 'store']);
+            Route::get('/{id}', [\App\Http\Controllers\Api\BannerController::class, 'show']);
+            Route::put('/update/{id}', [\App\Http\Controllers\Api\BannerController::class, 'update']);
+            Route::put('/{id}', [\App\Http\Controllers\Api\BannerController::class, 'update']);
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Api\BannerController::class, 'destroy']);
+            Route::delete('/{id}', [\App\Http\Controllers\Api\BannerController::class, 'destroy']);
+        });
                 // News Resource API
         Route::prefix('news')->group(function () {
             Route::get('/', [\App\Http\Controllers\Api\NewsController::class, 'index']);
@@ -288,18 +275,31 @@ Route::prefix('v1')->group(function () {
             Route::delete('/delete/{id}', [\App\Http\Controllers\Api\NewsController::class, 'destroy']);
             Route::delete('/{id}', [\App\Http\Controllers\Api\NewsController::class, 'destroy']);
         });
-                // Brochure Resource API
-        Route::prefix('brochures')->group(function () {
-            Route::get('/', [\App\Http\Controllers\Api\BrochureController::class, 'index']);
-            Route::get('/list', [\App\Http\Controllers\Api\BrochureController::class, 'index']);
-            Route::get('/list/data', [\App\Http\Controllers\Api\BrochureController::class, 'index']);
-            Route::post('/create', [\App\Http\Controllers\Api\BrochureController::class, 'store']);
-            Route::post('/', [\App\Http\Controllers\Api\BrochureController::class, 'store']);
-            Route::get('/{id}', [\App\Http\Controllers\Api\BrochureController::class, 'show']);
-            Route::put('/update/{id}', [\App\Http\Controllers\Api\BrochureController::class, 'update']);
-            Route::put('/{id}', [\App\Http\Controllers\Api\BrochureController::class, 'update']);
-            Route::delete('/delete/{id}', [\App\Http\Controllers\Api\BrochureController::class, 'destroy']);
-            Route::delete('/{id}', [\App\Http\Controllers\Api\BrochureController::class, 'destroy']);
+                // Content Resource API
+        Route::prefix('contents')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Api\ContentController::class, 'index']);
+            Route::get('/list', [\App\Http\Controllers\Api\ContentController::class, 'index']);
+            Route::get('/list/data', [\App\Http\Controllers\Api\ContentController::class, 'index']);
+            Route::post('/create', [\App\Http\Controllers\Api\ContentController::class, 'store']);
+            Route::post('/', [\App\Http\Controllers\Api\ContentController::class, 'store']);
+            Route::get('/{id}', [\App\Http\Controllers\Api\ContentController::class, 'show']);
+            Route::put('/update/{id}', [\App\Http\Controllers\Api\ContentController::class, 'update']);
+            Route::put('/{id}', [\App\Http\Controllers\Api\ContentController::class, 'update']);
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Api\ContentController::class, 'destroy']);
+            Route::delete('/{id}', [\App\Http\Controllers\Api\ContentController::class, 'destroy']);
+        });
+                // ContentDtl Resource API
+        Route::prefix('content_dtls')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Api\ContentDtlController::class, 'index']);
+            Route::get('/list', [\App\Http\Controllers\Api\ContentDtlController::class, 'index']);
+            Route::get('/list/data', [\App\Http\Controllers\Api\ContentDtlController::class, 'index']);
+            Route::post('/create', [\App\Http\Controllers\Api\ContentDtlController::class, 'store']);
+            Route::post('/', [\App\Http\Controllers\Api\ContentDtlController::class, 'store']);
+            Route::get('/{id}', [\App\Http\Controllers\Api\ContentDtlController::class, 'show']);
+            Route::put('/update/{id}', [\App\Http\Controllers\Api\ContentDtlController::class, 'update']);
+            Route::put('/{id}', [\App\Http\Controllers\Api\ContentDtlController::class, 'update']);
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Api\ContentDtlController::class, 'destroy']);
+            Route::delete('/{id}', [\App\Http\Controllers\Api\ContentDtlController::class, 'destroy']);
         });
         /*==new route==*/
 

@@ -14,6 +14,41 @@ class ContentDtlService extends BaseService
         $this->ContentDtlRepository = $ContentDtlRepository;
     }
 
+    public function create(array $data): array
+    {
+        $uploadService = app(\App\Services\UploadService::class);
+        $uploadFields = [
+            'image',
+            'background',
+            'file',
+        ];
+
+        foreach ($uploadFields as $field) {
+            if (isset($data[$field])) {
+                $data[$field] = $uploadService->finalizeUpload($data[$field]);
+            }
+        }
+
+        return parent::create($data);
+    }
+
+    public function update(string|int $id, array $data): array
+    {
+        $uploadService = app(\App\Services\UploadService::class);
+        $uploadFields = [
+            'image',
+            'background',
+            'file',
+        ];
+
+        foreach ($uploadFields as $field) {
+            if (isset($data[$field])) {
+                $data[$field] = $uploadService->finalizeUpload($data[$field]);
+            }
+        }
+
+        return parent::update($id, $data);
+    }
     public function findModuleCode(): string
     {
         return 'content_dtl';
@@ -21,6 +56,6 @@ class ContentDtlService extends BaseService
 
     public function findModuleName(): string
     {
-        return 'Content_dtls';
+        return 'Content details';
     }
 }

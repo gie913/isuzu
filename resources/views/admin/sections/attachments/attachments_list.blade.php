@@ -19,10 +19,7 @@
             <a href="{{ route('admin.attachments.list') }}" class="btn btn--ghost">
                 Switch to Ajax List
             </a>
-            <a href="{{ route('admin.attachments.add') }}" class="btn btn--primary">
-                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-                Add Attachment
-            </a>
+            {{ btn_add(route('admin.attachments.add')) }}
         </div>
     </section>
 

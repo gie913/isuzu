@@ -57,9 +57,7 @@
                 {{ __('general.edit_product') }}
             </a>
             @endif
-            <a href="{{ route('admin.products.index') }}" class="btn btn--ghost">
-                {{ __('form.back') }}
-            </a>
+            {{ btn_cancel(route('admin.products.index')) }}
         </div>
     </section>
 
@@ -482,16 +480,10 @@
                 </a>
                 @endif
                 @if(!empty($access->can_delete))
-                <form action="{{ route('admin.products.destroy', $item->id) }}" method="POST" class="form-delete-swal" data-record-name="{{ $item->name ?? 'Product' }}" style="display:inline;">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="btn btn--ghost" style="color:var(--danger, #ef4444); border-color: rgba(239, 68, 68, 0.2);">
-                        Delete Product
-                    </button>
-                </form>
+                {{ btn_delete_action(route('admin.products.destroy', $item->id), null, $item->name ?? 'Product') }}
                 @endif
                 <span class="spacer"></span>
-                <a href="{{ route('admin.products.index') }}" class="btn btn--ghost">{{ __('form.back') }}</a>
+                {{ btn_cancel(route('admin.products.index')) }}
             </div>
         </section>
     </div>

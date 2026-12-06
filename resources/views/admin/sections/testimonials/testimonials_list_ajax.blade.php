@@ -5,6 +5,74 @@
 ])
 
 @section('css')
+<style>
+    /* Fixed Table Columns (Checkbox, Primary & Actions) */
+    .table-scroll-container {
+        overflow-x: auto;
+        margin: 0 -22px;
+        position: relative;
+    }
+
+    #ajaxTable {
+        margin: 0 22px;
+        min-width: 1500px;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    /* Fixed Checkbox column (1st column) */
+    #ajaxTable th:nth-child(1),
+    #ajaxTable td:nth-child(1) {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        background: var(--bg-card);
+        width: 44px;
+        min-width: 44px;
+    }
+
+    /* Fixed Primary column (2nd column) */
+    #ajaxTable th:nth-child(2),
+    #ajaxTable td:nth-child(2) {
+        position: sticky;
+        left: 44px;
+        z-index: 2;
+        background: var(--bg-card);
+        min-width: 220px;
+        box-shadow: 2px 0 6px -2px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Fixed Actions column (last column) */
+    #ajaxTable th:last-child,
+    #ajaxTable td:last-child {
+        position: sticky;
+        right: 0;
+        z-index: 2;
+        background: var(--bg-card);
+        min-width: 140px;
+        box-shadow: -2px 0 6px -2px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Keep top headers above scrolling cells */
+    #ajaxTable thead th:nth-child(1),
+    #ajaxTable thead th:nth-child(2),
+    #ajaxTable thead th:last-child {
+        z-index: 5;
+    }
+
+    /* Preserve hover & selected row backgrounds on sticky columns */
+    #ajaxTable tbody tr:hover td:nth-child(1),
+    #ajaxTable tbody tr:hover td:nth-child(2),
+    #ajaxTable tbody tr:hover td:last-child {
+        background: var(--bg-hover) !important;
+    }
+
+    #ajaxTable tbody tr.is-selected td:nth-child(1),
+    #ajaxTable tbody tr.is-selected td:nth-child(2),
+    #ajaxTable tbody tr.is-selected td:last-child {
+        background: var(--primary-soft) !important;
+    }
+</style>
 @endsection
 
 @section('content')
@@ -20,10 +88,7 @@
                 Standard View
             </a>
             @if(!empty($access->can_create))
-            <a href="{{ route('admin.testimonials.add') }}" class="btn btn--primary">
-                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-                Add Testimonial
-            </a>
+            {{ btn_add(route('admin.testimonials.add')) }}
             @endif
         </div>
     </section>
@@ -66,8 +131,8 @@
                 </div>
             </div>
 
-            <div style="overflow-x:auto;margin:0 -22px">
-                <table class="data-table" id="ajaxTable" style="margin:0 22px;min-width:900px">
+            <div class="table-scroll-container">
+                <table class="data-table" id="ajaxTable">
                     <thead>
                         <tr>
                             <th style="width:32px">
@@ -85,11 +150,9 @@
                             <th class="is-sortable" data-sort="description" style="cursor:pointer;">
                                 Description <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
                             </th>
-                            <th class="is-sortable" data-sort="image" style="cursor:pointer;">
-                                Image <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
-                            </th>
+                            <th>Image</th>
                             <th class="is-sortable" data-sort="is_published" style="cursor:pointer;">
-                                Is Published <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+                                {{ __('general.is_published') }} <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
                             </th>
                             <th class="is-sortable" data-sort="published_at" style="cursor:pointer;">
                                 Published At <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
@@ -219,8 +282,8 @@ document.addEventListener('DOMContentLoaded', function () {
                     <td>${item.occupation ?? '-'}</td>
                     <td>${item.sort_number ?? '-'}</td>
                     <td>${item.description ?? '-'}</td>
-                    <td>${item.image ?? '-'}</td>
-                    <td>${item.is_published ?? '-'}</td>
+                    <td>${item.image_html ?? '-'}</td>
+                    <td>${item.is_published_html ?? '-'}</td>
                     <td>${item.published_at ?? '-'}</td>
                     <td>${item.published_by_name ?? '-'}</td>
                     <td>${item.actions}</td>

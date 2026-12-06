@@ -1,7 +1,7 @@
 @extends('admin.layouts.theme', [
-    'title' => 'Content_dtls (Server-Side Ajax)',
+    'title' => 'Content details (Server-Side Ajax)',
     'activeMenu' => 'content_dtls',
-    'breadcrumbsText' => 'Workspace | Content_dtls | Server-Side Ajax'
+    'breadcrumbsText' => 'Workspace | Content details | Server-Side Ajax'
 ])
 
 @section('css')
@@ -12,17 +12,16 @@
     <section class="hero">
         <div class="hero-text">
             <span class="eyebrow">Workspace · Server-Side DataTable</span>
-            <h1 class="hero-title">Content_dtls <span class="badge solid primary" style="font-size:12px;vertical-align:middle;margin-left:8px;">AJAX</span></h1>
+            <h1 class="hero-title">Content details <span class="badge solid primary" style="font-size:12px;vertical-align:middle;margin-left:8px;">AJAX</span></h1>
             <p class="hero-sub">Dynamic server-side pagination, search, and sorting powered by asynchronous JSON API.</p>
         </div>
         <div class="hero-actions">
             <a href="{{ route('admin.content_dtls.index') }}" class="btn btn--ghost">
                 Standard View
             </a>
-            <a href="{{ route('admin.content_dtls.add') }}" class="btn btn--primary">
-                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-                Add Content_dtl
-            </a>
+            @if(!empty($access->can_create))
+            {{ btn_add(route('admin.content_dtls.add')) }}
+            @endif
         </div>
     </section>
 
@@ -48,7 +47,7 @@
                         <span class="ico">
                             <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
                         </span>
-                        <input id="ajaxSearchInput" class="input" type="search" placeholder="Search Content_dtls...">
+                        <input id="ajaxSearchInput" class="input" type="search" placeholder="Search Content details...">
                     </div>
                     <span class="badge primary" id="ajaxTotalBadge">Loading…</span>
                     <span id="ajaxLoadingSpinner" style="display:none;font-size:12px;color:var(--t-light);">
@@ -86,12 +85,8 @@
                             <th class="is-sortable" data-sort="sort_number" style="cursor:pointer;">
                                 Sort Number <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
                             </th>
-                            <th class="is-sortable" data-sort="image" style="cursor:pointer;">
-                                Image <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
-                            </th>
-                            <th class="is-sortable" data-sort="background" style="cursor:pointer;">
-                                Background <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
-                            </th>
+                            <th>Image</th>
+                            <th>Background</th>
                             <th class="is-sortable" data-sort="icon" style="cursor:pointer;">
                                 Icon <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
                             </th>
@@ -101,12 +96,15 @@
                             <th class="is-sortable" data-sort="file" style="cursor:pointer;">
                                 File <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
                             </th>
+                            <th class="is-sortable" data-sort="activity_datetime" style="cursor:pointer;">
+                                Activity Datetime <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+                            </th>
                             <th style="text-align:right">{{ __('label.actions') }}</th>
                         </tr>
                     </thead>
                     <tbody id="ajaxTableBody">
                         <tr>
-                            <td colspan="12" style="text-align:center;padding:32px;color:var(--t-light);">
+                            <td colspan="13" style="text-align:center;padding:32px;color:var(--t-light);">
                                 Loading data from server…
                             </td>
                         </tr>
@@ -184,7 +182,7 @@ document.addEventListener('DOMContentLoaded', function () {
         })
         .catch(err => {
             console.error('Ajax Table Error:', err);
-            tbody.innerHTML = `<tr><td colspan="12" style="text-align:center;padding:32px;color:var(--danger,#ef4444);">Failed to load data from server.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="13" style="text-align:center;padding:32px;color:var(--danger,#ef4444);">Failed to load data from server.</td></tr>`;
             if (spinner) spinner.style.display = 'none';
         });
     }
@@ -194,7 +192,7 @@ document.addEventListener('DOMContentLoaded', function () {
         totalBadge.textContent = `${response.total} items`;
 
         if (response.total === 0 || rows.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="12" style="text-align:center;padding:32px;color:var(--t-light);">No records found.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="13" style="text-align:center;padding:32px;color:var(--t-light);">No records found.</td></tr>`;
             pagingInfo.innerHTML = `Showing <strong style="color:var(--t-base)">0</strong> of <strong style="color:var(--t-base)">0</strong>`;
             return;
         }
@@ -224,11 +222,12 @@ document.addEventListener('DOMContentLoaded', function () {
                     <td>${item.subtitle ?? '-'}</td>
                     <td>${item.description ?? '-'}</td>
                     <td>${item.sort_number ?? '-'}</td>
-                    <td>${item.image ?? '-'}</td>
-                    <td>${item.background ?? '-'}</td>
+                    <td>${item.image_html ?? '-'}</td>
+                    <td>${item.background_html ?? '-'}</td>
                     <td>${item.icon ?? '-'}</td>
                     <td>${item.redirect_to ?? '-'}</td>
                     <td>${item.file ?? '-'}</td>
+                    <td>${item.activity_datetime ?? '-'}</td>
                     <td>${item.actions}</td>
                 </tr>
             `;

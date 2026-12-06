@@ -19,10 +19,7 @@
             <a href="{{ route('admin.general_datas.index') }}" class="btn btn--ghost">
                 Standard View
             </a>
-            <a href="{{ route('admin.general_datas.add') }}" class="btn btn--primary">
-                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-                Add General Data
-            </a>
+            {{ btn_add(route('admin.general_datas.add')) }}
         </div>
     </section>
 

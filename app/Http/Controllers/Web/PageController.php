@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Web;
 
 use App\Facades\ModuleAccess;
 use App\Http\Controllers\Controller;
+use App\Repositories\Sql\SqlGeneralDataRepository;
 use App\Services\PageService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -15,9 +16,14 @@ class PageController extends Controller
 {
     protected PageService $pageService;
 
-    public function __construct(PageService $pageService)
-    {
+    protected SqlGeneralDataRepository $generalDataRepository;
+
+    public function __construct(
+        PageService $pageService,
+        SqlGeneralDataRepository $generalDataRepository
+    ) {
         $this->pageService = $pageService;
+        $this->generalDataRepository = $generalDataRepository;
     }
 
     /**
@@ -184,7 +190,10 @@ class PageController extends Controller
             abort(403, 'Unauthorized module access.');
         }
 
+        $groups = $this->generalDataRepository->getByGroups(['layout']);
+
         return view('admin.sections.pages.pages_add', [
+            'layouts'     => $groups['layout'] ?? collect(),
             'moduleName'  => $this->pageService->findModuleName(),
             'breadcrumbs' => [
                 ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
@@ -227,8 +236,11 @@ class PageController extends Controller
             abort(404, 'Record not found.');
         }
 
+        $groups = $this->generalDataRepository->getByGroups(['layout']);
+
         return view('admin.sections.pages.pages_edit', [
             'item'        => $res['data'],
+            'layouts'     => $groups['layout'] ?? collect(),
             'moduleName'  => $this->pageService->findModuleName(),
             'breadcrumbs' => [
                 ['name' => 'Dashboard', 'url' => route('admin.dashboard')],

@@ -19,6 +19,15 @@ class Client extends Model
         'id',
         'name',
         'description',
+        'image_large',
+        'image_small',
+        'link',
+        'link_text',
+        'sort_number',
+        'is_published',
+        'published_at',
+        'published_by',
+        'published_by_name',
         'is_active',
         'created_by',
         'updated_by',
@@ -28,6 +37,8 @@ class Client extends Model
     {
         return [
             'is_active' => 'boolean',
+            'is_published' => 'boolean',
+            'published_at' => 'datetime',
         ];
     }
 

@@ -16,14 +16,9 @@
             <p class="hero-sub">Manage and browse Brosurs records.</p>
         </div>
         <div class="hero-actions">
-            <a href="{{ route('admin.brochures.list') }}" class="btn btn--ghost">
-                Switch to Ajax List
-            </a>
+            
             @if(!empty($access->can_create))
-            <a href="{{ route('admin.brochures.add') }}" class="btn btn--primary">
-                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-                Add Brosur
-            </a>
+            {{ btn_add(route('admin.brochures.add')) }}
             @endif
         </div>
     </section>

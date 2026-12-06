@@ -20,10 +20,7 @@
                 Standard View
             </a>
             @if(!empty($access->can_create))
-            <a href="{{ route('admin.products.add') }}" class="btn btn--primary">
-                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-                Add Products
-            </a>
+            {{ btn_add(route('admin.products.add')) }}
             @endif
         </div>
     </section>

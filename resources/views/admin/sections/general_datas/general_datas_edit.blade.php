@@ -16,12 +16,8 @@
             <p class="hero-sub">Update record details for <strong>{{ $item->name ?? 'Record' }}</strong>.</p>
         </div>
         <div class="hero-actions">
-            <button type="submit" form="editForm" class="btn btn--primary">
-                {{ __('form.submit') }}
-            </button>
-            <a href="{{ route('admin.general_datas.index') }}" class="btn btn--ghost">
-                {{ __('form.back') }}
-            </a>
+            {{ btn_update(null, 'editForm') }}
+            {{ btn_cancel(route('admin.general_datas.index')) }}
         </div>
     </section>
 
@@ -100,9 +96,9 @@
                 </div>
 
                 <div class="form-actions" style="margin-top: 24px;">
-                    <button type="submit" class="btn btn--primary">{{ __('form.submit') }}</button>
+                    {{ btn_update() }}
                     <span class="spacer"></span>
-                    <a href="{{ route('admin.general_datas.index') }}" class="btn btn--ghost">{{ __('form.back') }}</a>
+                    {{ btn_cancel(route('admin.general_datas.index')) }}
                 </div>
             </form>
         </section>

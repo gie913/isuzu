@@ -17,8 +17,17 @@ class Banner extends Model
 
     protected $fillable = [
         'id',
-        'name',
+        'title',
+        'subtitle',
         'description',
+        'image_large',
+        'image_small',
+        'link',
+        'link_text',
+        'is_published',
+        'published_at',
+        'published_by',
+        'published_by_name',
         'is_active',
         'created_by',
         'updated_by',
@@ -28,6 +37,8 @@ class Banner extends Model
     {
         return [
             'is_active' => 'boolean',
+            'is_published' => 'boolean',
+            'published_at' => 'datetime',
         ];
     }
 

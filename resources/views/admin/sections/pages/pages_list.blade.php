@@ -1,10 +1,78 @@
 @extends('admin.layouts.theme', [
-    'title' => 'Pages',
+    'title' => 'halaman',
     'activeMenu' => 'pages',
-    'breadcrumbsText' => 'Workspace | Pages'
+    'breadcrumbsText' => 'Workspace | halaman'
 ])
 
 @section('css')
+<style>
+    /* Fixed Table Columns (Checkbox, Primary & Actions) */
+    .table-scroll-container {
+        overflow-x: auto;
+        margin: 0 -22px;
+        position: relative;
+    }
+
+    #dataTable {
+        margin: 0 22px;
+        min-width: 1500px;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    /* Fixed Checkbox column (1st column) */
+    #dataTable th:nth-child(1),
+    #dataTable td:nth-child(1) {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        background: var(--bg-card);
+        width: 44px;
+        min-width: 44px;
+    }
+
+    /* Fixed Primary column (2nd column) */
+    #dataTable th:nth-child(2),
+    #dataTable td:nth-child(2) {
+        position: sticky;
+        left: 44px;
+        z-index: 2;
+        background: var(--bg-card);
+        min-width: 220px;
+        box-shadow: 2px 0 6px -2px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Fixed Actions column (last column) */
+    #dataTable th:last-child,
+    #dataTable td:last-child {
+        position: sticky;
+        right: 0;
+        z-index: 2;
+        background: var(--bg-card);
+        min-width: 140px;
+        box-shadow: -2px 0 6px -2px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Keep top headers above scrolling cells */
+    #dataTable thead th:nth-child(1),
+    #dataTable thead th:nth-child(2),
+    #dataTable thead th:last-child {
+        z-index: 5;
+    }
+
+    /* Preserve hover & selected row backgrounds on sticky columns */
+    #dataTable tbody tr:hover td:nth-child(1),
+    #dataTable tbody tr:hover td:nth-child(2),
+    #dataTable tbody tr:hover td:last-child {
+        background: var(--bg-hover) !important;
+    }
+
+    #dataTable tbody tr.is-selected td:nth-child(1),
+    #dataTable tbody tr.is-selected td:nth-child(2),
+    #dataTable tbody tr.is-selected td:last-child {
+        background: var(--primary-soft) !important;
+    }
+</style>
 @endsection
 
 @section('content')
@@ -12,18 +80,15 @@
     <section class="hero">
         <div class="hero-text">
             <span class="eyebrow">Workspace · Management</span>
-            <h1 class="hero-title">Pages</h1>
-            <p class="hero-sub">Manage and browse Pages records.</p>
+            <h1 class="hero-title">halaman</h1>
+            <p class="hero-sub">Manage and browse halaman records.</p>
         </div>
         <div class="hero-actions">
             <a href="{{ route('admin.pages.list') }}" class="btn btn--ghost">
                 Switch to Ajax List
             </a>
             @if(!empty($access->can_create))
-            <a href="{{ route('admin.pages.add') }}" class="btn btn--primary">
-                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-                Add Page
-            </a>
+            {{ btn_add(route('admin.pages.add')) }}
             @endif
         </div>
     </section>
@@ -50,7 +115,7 @@
                         <span class="ico">
                             <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
                         </span>
-                        <input id="searchInput" class="input" type="search" placeholder="Search Pages...">
+                        <input id="searchInput" class="input" type="search" placeholder="Search halamen...">
                     </div>
                     <span class="badge primary">{{ count($items) }} items</span>
                 </div>
@@ -59,24 +124,16 @@
                 </div>
             </div>
 
-            <div style="overflow-x:auto;margin:0 -22px">
-                <table class="data-table" id="dataTable" style="margin:0 22px;min-width:900px">
+            <div class="table-scroll-container">
+                <table class="data-table" id="dataTable">
                     <thead>
                         <tr>
                             <th style="width:32px">
                                 <label class="check"><input type="checkbox" id="selectAll"><span class="box"></span></label>
                             </th>
-                            <th>Slug</th>
-                            <th>Layout</th>
-                            <th>Meta Description</th>
                             <th>Title</th>
-                            <th>Subtitle</th>
-                            <th>Description</th>
-                            <th>Background</th>
-                            <th>Is Published</th>
-                            <th>Published At</th>
-                            <th>Published By</th>
-                            <th>Published By Name</th>
+                            <th>{{ __('general.is_published') }}</th>
+                          
                             <th style="text-align:right">{{ __('label.actions') }}</th>
                         </tr>
                     </thead>
@@ -90,45 +147,35 @@
                                 <td>
                                     <label class="check"><input type="checkbox" class="row-checkbox"><span class="box"></span></label>
                                 </td>
-                                <td>
-                                    <div class="data-cell-user">
-                                        <div class="av {{ $avatarClass }}">{{ $initials }}</div>
-                                        <div class="data-cell-user-meta">
-                                            <div class="data-cell-user-name">
-                                                <a href="{{ route('admin.pages.show', $item->id) }}" style="color:inherit;text-decoration:none;font-weight:600;">
-                                                    {{ $item->slug ?? '-' }}
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>{{ $item->layout ?? '-' }}</td>
-                                <td>{{ $item->meta_description ?? '-' }}</td>
+                               
+                               
                                 <td>{{ $item->title ?? '-' }}</td>
-                                <td>{{ $item->subtitle ?? '-' }}</td>
-                                <td>{{ $item->description ?? '-' }}</td>
-                                <td>{{ $item->background ?? '-' }}</td>
-                                <td>{{ $item->is_published ?? '-' }}</td>
-                                <td>{{ $item->published_at ?? '-' }}</td>
-                                <td>{{ $item->published_by ?? '-' }}</td>
-                                <td>{{ $item->published_by_name ?? '-' }}</td>
+                               
+                                <td>
+                                    @if($item->is_published)
+                                        <span class="badge success dot">{{ __('general.published') ?? 'Published' }}</span>
+                                    @else
+                                        <span class="badge dot" style="color:var(--t-light)">{{ __('general.draft') ?? 'Draft' }}</span>
+                                    @endif
+                                </td>
+                               
                                 <td>
                                     <div class="data-cell-actions" style="justify-content: flex-end;">
                                         @if(!empty($access->can_read))
                                         {{ btn_detail(route('admin.pages.show', $item->id), 'View details') }}
                                         @endif
                                         @if(!empty($access->can_update))
-                                        {{ btn_edit(route('admin.pages.edit', $item->id), 'Edit Page') }}
+                                        {{ btn_edit(route('admin.pages.edit', $item->id), 'Edit halaman') }}
                                         @endif
                                         @if(!empty($access->can_delete))
-                                        {{ btn_delete(route('admin.pages.destroy', $item->id), null, 'Delete Page', null, $item->title ?? 'Page') }}
+                                        {{ btn_delete(route('admin.pages.destroy', $item->id), null, 'Delete halaman', null, $item->slug ?? 'halaman') }}
                                         @endif
                                     </div>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="13" style="text-align:center;padding:32px;color:var(--t-light);">
+                                <td colspan="12" style="text-align:center;padding:32px;color:var(--t-light);">
                                     {{ __('message.not_found') }}
                                 </td>
                             </tr>

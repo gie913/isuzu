@@ -424,14 +424,17 @@
             e.preventDefault();
 
             const recordName = form.getAttribute('data-record-name') || '';
-            const confirmTitle = form.getAttribute('data-swal-title') || 'Delete Confirmation';
+            const confirmTitle = form.getAttribute('data-swal-title') || @json(__('message.delete_confirm_title'));
+            const noteText = @json(__('message.delete_confirm_note'));
+            const namedTpl = @json(__('message.delete_confirm_named'));
+            const defaultText = @json(__('message.delete_confirm_text'));
             let confirmMessage = form.getAttribute('data-swal-message');
 
             if (!confirmMessage) {
                 if (recordName) {
-                    confirmMessage = `Are you sure you want to delete <strong>${recordName}</strong>?<br><span style="font-size:0.875rem;color:var(--t-light,#64748b);">This action cannot be undone.</span>`;
+                    confirmMessage = `${namedTpl.replace(':name', `<strong>${recordName}</strong>`)}<br><span style="font-size:0.875rem;color:var(--t-light,#64748b);">${noteText}</span>`;
                 } else {
-                    confirmMessage = 'Are you sure you want to delete this record?<br><span style="font-size:0.875rem;color:var(--t-light,#64748b);">This action cannot be undone.</span>';
+                    confirmMessage = `${defaultText}<br><span style="font-size:0.875rem;color:var(--t-light,#64748b);">${noteText}</span>`;
                 }
             }
 
@@ -443,9 +446,9 @@
                     showCancelButton: true,
                     confirmButtonColor: '#ef4444',
                     cancelButtonColor: '#64748b',
-                    confirmButtonText: 'Yes, delete it!',
-                    cancelButtonText: 'Cancel',
-                    reverseButtons: true,
+                    confirmButtonText: @json(__('message.delete_confirm_yes')),
+                    cancelButtonText: @json(__('form.cancel')),
+                    reverseButtons: false,
                     focusCancel: true
                 }).then((result) => {
                     if (result.isConfirmed) {
@@ -454,9 +457,9 @@
                     }
                 });
             } else {
-                const plainText = recordName 
-                    ? `Are you sure you want to delete "${recordName}"?` 
-                    : 'Are you sure you want to delete this record?';
+                const plainText = recordName
+                    ? namedTpl.replace(':name', `"${recordName}"`)
+                    : defaultText;
                 if (confirm(plainText)) {
                     form.dataset.swalConfirmed = 'true';
                     form.submit();

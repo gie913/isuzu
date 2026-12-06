@@ -136,7 +136,9 @@ class BannerController extends Controller
                 $actionsParts[] = btn_delete(route('admin.banners.destroy', $item->id), null, 'Delete Banner', null, $item->title ?? 'Banner');
             }
 
-            $actionsHtml = '<div class="data-cell-actions" style="justify-content: flex-end;">' . implode(' ', $actionsParts) . '</div>';
+            $actionsHtml = '<div class="data-cell-actions" style="justify-content: flex-end;">'
+                . implode(' ', $actionsParts)
+                . '</div>';
 
             return [
                 'id'           => $item->id,
@@ -145,11 +147,15 @@ class BannerController extends Controller
                 'subtitle' => $item->subtitle ?? '-',
                 'description' => $item->description ?? '-',
                 'image_large' => $item->image_large ?? '-',
+                'image_large_html' => show_image($item->image_large, 50, 50),
                 'image_small' => $item->image_small ?? '-',
                 'link' => $item->link ?? '-',
                 'link_text' => $item->link_text ?? '-',
-                'is_published' => $item->is_published ?? '-',
-                'published_at' => $item->published_at ?? '-',
+                'is_published' => (bool) $item->is_published,
+                'is_published_html' => $item->is_published
+                    ? '<span class="badge success dot">' . (__('general.published') ?? 'Published') . '</span>'
+                    : '<span class="badge dot" style="color:var(--t-light)">' . (__('general.draft') ?? 'Draft') . '</span>',
+                'published_at' => $item->published_at ? \Illuminate\Support\Carbon::parse($item->published_at)->format('Y-m-d H:i') : '-',
                 'published_by' => $item->published_by ?? '-',
                 'published_by_name' => $item->published_by_name ?? '-',
                 'is_active'    => (bool) $item->is_active,

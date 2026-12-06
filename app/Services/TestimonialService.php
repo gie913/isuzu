@@ -14,6 +14,37 @@ class TestimonialService extends BaseService
         $this->TestimonialRepository = $TestimonialRepository;
     }
 
+    public function create(array $data): array
+    {
+        $uploadService = app(\App\Services\UploadService::class);
+        $uploadFields = [
+            'image',
+        ];
+
+        foreach ($uploadFields as $field) {
+            if (isset($data[$field])) {
+                $data[$field] = $uploadService->finalizeUpload($data[$field]);
+            }
+        }
+
+        return parent::create($data);
+    }
+
+    public function update(string|int $id, array $data): array
+    {
+        $uploadService = app(\App\Services\UploadService::class);
+        $uploadFields = [
+            'image',
+        ];
+
+        foreach ($uploadFields as $field) {
+            if (isset($data[$field])) {
+                $data[$field] = $uploadService->finalizeUpload($data[$field]);
+            }
+        }
+
+        return parent::update($id, $data);
+    }
     public function findModuleCode(): string
     {
         return 'testimonial';

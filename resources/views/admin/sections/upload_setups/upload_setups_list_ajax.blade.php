@@ -19,10 +19,7 @@
             <a href="{{ route('admin.upload_setups.index') }}" class="btn btn--ghost">
                 Standard View
             </a>
-            <a href="{{ route('admin.upload_setups.add') }}" class="btn btn--primary">
-                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-                Add Upload setup
-            </a>
+            {{ btn_add(route('admin.upload_setups.add')) }}
         </div>
     </section>
 

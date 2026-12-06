@@ -17,9 +17,7 @@
                 <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4z"/></svg>
                 Edit Module
             </a>
-            <a href="{{ route('admin.modules.index') }}" class="btn btn--ghost">
-                {{ __('form.back') }}
-            </a>
+            {{ btn_cancel(route('admin.modules.index')) }}
         </div>
     </section>
 
@@ -27,7 +25,7 @@
         <section class="col-12 card">
             <div class="card-head">
                 <div class="card-title-wrap">
-                    <span class="eyebrow">Identity Card</span>
+                    <span class="eyebrow">Information detail</span>
                     <h2 class="card-title">Module Information</h2>
                 </div>
                 <div style="display: flex; gap: 8px;">
@@ -108,15 +106,9 @@
 
             <div class="form-actions" style="margin-top: 24px;">
                 <a href="{{ route('admin.modules.edit', $item->id) }}" class="btn btn--primary">Edit Module</a>
-                <form action="{{ route('admin.modules.destroy', $item->id) }}" method="POST" class="form-delete-swal" data-record-name="{{ $item->label ?? $item->name ?? 'Module' }}" style="display:inline;">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="btn btn--ghost" style="color:var(--danger, #ef4444); border-color: rgba(239, 68, 68, 0.2);">
-                        Delete Module
-                    </button>
-                </form>
+                {{ btn_delete_action(route('admin.modules.destroy', $item->id), null, $item->label ?? $item->name ?? 'Module') }}
                 <span class="spacer"></span>
-                <a href="{{ route('admin.modules.index') }}" class="btn btn--ghost">{{ __('form.back') }}</a>
+                {{ btn_cancel(route('admin.modules.index')) }}
             </div>
         </section>
     </div>

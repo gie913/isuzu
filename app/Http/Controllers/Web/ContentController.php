@@ -84,26 +84,25 @@ class ContentController extends Controller
 
         $allowedSort = array (
   0 => 'slug',
-  1 => 't_page_id',
-  2 => 'meta_description',
-  3 => 'title',
-  4 => 'subtitle',
-  5 => 'description',
-  6 => 'image_description',
-  7 => 'image_large',
-  8 => 'image_small',
-  9 => 'file',
-  10 => 'activity_datetime',
-  11 => 'is_published',
-  12 => 'published_at',
-  13 => 'published_by',
-  14 => 'published_by_name',
-  15 => 'redirect_to',
-  16 => 'location',
-  17 => 'show_as_banner',
-  18 => 'total_views',
-  19 => 'created_at',
-  20 => 'is_active',
+  1 => 'meta_description',
+  2 => 'title',
+  3 => 'subtitle',
+  4 => 'description',
+  5 => 'image_description',
+  6 => 'image_large',
+  7 => 'image_small',
+  8 => 'file',
+  9 => 'activity_datetime',
+  10 => 'is_published',
+  11 => 'published_at',
+  12 => 'published_by',
+  13 => 'published_by_name',
+  14 => 'redirect_to',
+  15 => 'location',
+  16 => 'show_as_banner',
+  17 => 'total_views',
+  18 => 'created_at',
+  19 => 'is_active',
 );
         if (!in_array($orderBy, $allowedSort)) {
             $orderBy = 'created_at';
@@ -111,24 +110,23 @@ class ContentController extends Controller
 
         $searchColumns = array (
   0 => 'slug',
-  1 => 't_page_id',
-  2 => 'meta_description',
-  3 => 'title',
-  4 => 'subtitle',
-  5 => 'description',
-  6 => 'image_description',
-  7 => 'image_large',
-  8 => 'image_small',
-  9 => 'file',
-  10 => 'activity_datetime',
-  11 => 'is_published',
-  12 => 'published_at',
-  13 => 'published_by',
-  14 => 'published_by_name',
-  15 => 'redirect_to',
-  16 => 'location',
-  17 => 'show_as_banner',
-  18 => 'total_views',
+  1 => 'meta_description',
+  2 => 'title',
+  3 => 'subtitle',
+  4 => 'description',
+  5 => 'image_description',
+  6 => 'image_large',
+  7 => 'image_small',
+  8 => 'file',
+  9 => 'activity_datetime',
+  10 => 'is_published',
+  11 => 'published_at',
+  12 => 'published_by',
+  13 => 'published_by_name',
+  14 => 'redirect_to',
+  15 => 'location',
+  16 => 'show_as_banner',
+  17 => 'total_views',
 );
 
         $user = Auth::user();
@@ -149,27 +147,33 @@ class ContentController extends Controller
                 $actionsParts[] = btn_edit(route('admin.contents.edit', $item->id), 'Edit Content');
             }
             if (!empty($access->can_delete)) {
-                $actionsParts[] = btn_delete(route('admin.contents.destroy', $item->id), null, 'Delete Content', null, $item->title ?? 'Content');
+                $actionsParts[] = btn_delete(route('admin.contents.destroy', $item->id), null, 'Delete Content', null, $item->slug ?? 'Content');
             }
 
-            $actionsHtml = '<div class="data-cell-actions" style="justify-content: flex-end;">' . implode(' ', $actionsParts) . '</div>';
+            $actionsHtml = '<div class="data-cell-actions" style="justify-content: flex-end;">'
+                . implode(' ', $actionsParts)
+                . '</div>';
 
             return [
                 'id'           => $item->id,
                 'short_id'     => substr($item->id, 0, 8) . '…',
                 'slug' => $item->slug ?? '-',
-                't_page_id' => $item->t_page_id ?? '-',
                 'meta_description' => $item->meta_description ?? '-',
                 'title' => $item->title ?? '-',
                 'subtitle' => $item->subtitle ?? '-',
                 'description' => $item->description ?? '-',
                 'image_description' => $item->image_description ?? '-',
                 'image_large' => $item->image_large ?? '-',
+                'image_large_html' => show_image($item->image_large, 50, 50),
                 'image_small' => $item->image_small ?? '-',
+                'image_small_html' => show_image($item->image_small, 50, 50),
                 'file' => $item->file ?? '-',
                 'activity_datetime' => $item->activity_datetime ?? '-',
-                'is_published' => $item->is_published ?? '-',
-                'published_at' => $item->published_at ?? '-',
+                'is_published' => (bool) $item->is_published,
+                'is_published_html' => $item->is_published
+                    ? '<span class="badge success dot">' . (__('general.published') ?? 'Published') . '</span>'
+                    : '<span class="badge dot" style="color:var(--t-light)">' . (__('general.draft') ?? 'Draft') . '</span>',
+                'published_at' => $item->published_at ? \Illuminate\Support\Carbon::parse($item->published_at)->format('Y-m-d H:i') : '-',
                 'published_by' => $item->published_by ?? '-',
                 'published_by_name' => $item->published_by_name ?? '-',
                 'redirect_to' => $item->redirect_to ?? '-',

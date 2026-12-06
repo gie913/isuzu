@@ -1,7 +1,7 @@
 @extends('admin.layouts.theme', [
-    'title' => 'Edit Content_dtl',
+    'title' => 'Edit Content detail',
     'activeMenu' => 'content_dtls',
-    'breadcrumbsText' => 'Workspace | Content_dtls | Edit Content_dtl'
+    'breadcrumbsText' => 'Workspace | Content details | Edit Content detail'
 ])
 
 @section('css')
@@ -11,17 +11,13 @@
 <main class="content">
     <section class="hero">
         <div class="hero-text">
-            <span class="eyebrow">Workspace · Content_dtls</span>
-            <h1 class="hero-title">Edit Content_dtl</h1>
+            <span class="eyebrow">Workspace · Content details</span>
+            <h1 class="hero-title">Edit Content detail</h1>
             <p class="hero-sub">Update record details for <strong>{{ $item->name ?? 'Record' }}</strong>.</p>
         </div>
         <div class="hero-actions">
-            <button type="submit" form="editForm" class="btn btn--primary">
-                {{ __('form.submit') }}
-            </button>
-            <a href="{{ route('admin.content_dtls.index') }}" class="btn btn--ghost">
-                {{ __('form.back') }}
-            </a>
+            {{ btn_update(null, 'editForm') }}
+            {{ btn_cancel(route('admin.content_dtls.index')) }}
         </div>
     </section>
 
@@ -43,7 +39,7 @@
             <div class="card-head">
                 <div class="card-title-wrap">
                     <span class="eyebrow">Information</span>
-                    <h2 class="card-title">Edit Content_dtl</h2>
+                    <h2 class="card-title">Edit Content detail</h2>
                 </div>
                 <span class="badge {{ $item->is_active ? 'success dot' : 'dot' }}">
                     {{ $item->is_active ? __('label.active') : __('label.inactive') }}
@@ -56,9 +52,9 @@
                 <div class="form-grid">
                     <div class="field">
                         <label class="field-label" for="t_content_id">
-                            T Content Id <span class="req">*</span>
+                            T Content Id
                         </label>
-                        <input id="t_content_id" name="t_content_id" class="input @error('t_content_id') is-invalid @enderror" type="text" value="{{ old('t_content_id', $item->t_content_id) }}" required>
+                        <input id="t_content_id" name="t_content_id" class="input @error('t_content_id') is-invalid @enderror" type="text" value="{{ old('t_content_id', $item->t_content_id) }}">
                         @error('t_content_id')
                             <div class="field-error">{{ $message }}</div>
                         @enderror
@@ -74,9 +70,9 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="subtitle">
-                            Subtitle <span class="req">*</span>
+                            Subtitle
                         </label>
-                        <input id="subtitle" name="subtitle" class="input @error('subtitle') is-invalid @enderror" type="text" value="{{ old('subtitle', $item->subtitle) }}" required>
+                        <input id="subtitle" name="subtitle" class="input @error('subtitle') is-invalid @enderror" type="text" value="{{ old('subtitle', $item->subtitle) }}">
                         @error('subtitle')
                             <div class="field-error">{{ $message }}</div>
                         @enderror
@@ -98,56 +94,125 @@
                         @enderror
                     </div>
                     <div class="field">
-                        <label class="field-label" for="image">
-                            Image <span class="req">*</span>
+                        <label class="field-label" for="file_image">
+                            Image
                         </label>
-                        <input id="image" name="image" class="input @error('image') is-invalid @enderror" type="text" value="{{ old('image', $item->image) }}" required>
+                        <div id="preview_image" class="upload-preview-container">
+                            @if(old('image', $item->image))
+                                @php $currentImgRaw = old('image', $item->image); $currentImg = \Illuminate\Support\Str::startsWith($currentImgRaw, ['http://', 'https://', '//']) ? $currentImgRaw : asset($currentImgRaw); @endphp
+                                <div class="upload-preview-card" style="display:inline-flex; align-items:center; gap:12px; background:var(--bg-sub, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px; padding:8px 12px; margin-bottom:8px;">
+                                    <a href="{{ $currentImg }}" class="glightbox" data-gallery="content_dtls-edit-images" data-title="Image" style="display:inline-block; line-height:0; text-decoration:none;">
+                                        <img src="{{ $currentImg }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0); cursor:pointer;">
+                                    </a>
+                                    <div style="font-size:12px; line-height:1.4;">
+                                        <div style="font-weight:600; color:var(--success, #10b981);">Image Ready</div>
+                                        <a href="{{ $currentImg }}" class="glightbox" data-gallery="content_dtls-edit-images" data-title="Image" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                    </div>
+                                </div>
+                            @endif
+                        </div>
+                        <div class="input-icon">
+                            <span class="ico">
+                                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                            </span>
+                            <input type="file" id="file_image" class="input upload_file @error('image') is-invalid @enderror" accept="image/*" {!! upload_setup_attrs('content_dtl', 'image', ['preview' => '#preview_image', 'setvalue' => '#image']) !!}>
+                        </div>
+                        <input type="hidden" id="image" name="image" value="{{ old('image', $item->image) }}">
                         @error('image')
                             <div class="field-error">{{ $message }}</div>
                         @enderror
                     </div>
                     <div class="field">
-                        <label class="field-label" for="background">
-                            Background <span class="req">*</span>
+                        <label class="field-label" for="file_background">
+                            Background
                         </label>
-                        <input id="background" name="background" class="input @error('background') is-invalid @enderror" type="text" value="{{ old('background', $item->background) }}" required>
+                        <div id="preview_background" class="upload-preview-container">
+                            @if(old('background', $item->background))
+                                @php $currentImgRaw = old('background', $item->background); $currentImg = \Illuminate\Support\Str::startsWith($currentImgRaw, ['http://', 'https://', '//']) ? $currentImgRaw : asset($currentImgRaw); @endphp
+                                <div class="upload-preview-card" style="display:inline-flex; align-items:center; gap:12px; background:var(--bg-sub, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px; padding:8px 12px; margin-bottom:8px;">
+                                    <a href="{{ $currentImg }}" class="glightbox" data-gallery="content_dtls-edit-images" data-title="Background" style="display:inline-block; line-height:0; text-decoration:none;">
+                                        <img src="{{ $currentImg }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0); cursor:pointer;">
+                                    </a>
+                                    <div style="font-size:12px; line-height:1.4;">
+                                        <div style="font-weight:600; color:var(--success, #10b981);">Image Ready</div>
+                                        <a href="{{ $currentImg }}" class="glightbox" data-gallery="content_dtls-edit-images" data-title="Background" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                    </div>
+                                </div>
+                            @endif
+                        </div>
+                        <div class="input-icon">
+                            <span class="ico">
+                                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                            </span>
+                            <input type="file" id="file_background" class="input upload_file @error('background') is-invalid @enderror" accept="image/*" {!! upload_setup_attrs('content_dtl', 'background', ['preview' => '#preview_background', 'setvalue' => '#background']) !!}>
+                        </div>
+                        <input type="hidden" id="background" name="background" value="{{ old('background', $item->background) }}">
                         @error('background')
                             <div class="field-error">{{ $message }}</div>
                         @enderror
                     </div>
                     <div class="field">
                         <label class="field-label" for="icon">
-                            Icon <span class="req">*</span>
+                            Icon
                         </label>
-                        <input id="icon" name="icon" class="input @error('icon') is-invalid @enderror" type="text" value="{{ old('icon', $item->icon) }}" required>
+                        <input id="icon" name="icon" class="input @error('icon') is-invalid @enderror" type="text" value="{{ old('icon', $item->icon) }}">
                         @error('icon')
                             <div class="field-error">{{ $message }}</div>
                         @enderror
                     </div>
                     <div class="field">
                         <label class="field-label" for="redirect_to">
-                            Redirect To <span class="req">*</span>
+                            Redirect To
                         </label>
-                        <input id="redirect_to" name="redirect_to" class="input @error('redirect_to') is-invalid @enderror" type="text" value="{{ old('redirect_to', $item->redirect_to) }}" required>
+                        <input id="redirect_to" name="redirect_to" class="input @error('redirect_to') is-invalid @enderror" type="text" value="{{ old('redirect_to', $item->redirect_to) }}">
                         @error('redirect_to')
                             <div class="field-error">{{ $message }}</div>
                         @enderror
                     </div>
                     <div class="field">
-                        <label class="field-label" for="file">
-                            File <span class="req">*</span>
+                        <label class="field-label" for="file_file">
+                            File
                         </label>
-                        <input id="file" name="file" class="input @error('file') is-invalid @enderror" type="text" value="{{ old('file', $item->file) }}" required>
+                        <div id="preview_file" class="upload-preview-container">
+                            @if(old('file', $item->file))
+                                @php $currentFile = old('file', $item->file); @endphp
+                                <div class="upload-preview-card" style="display:inline-flex; align-items:center; gap:12px; background:var(--bg-sub, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px; padding:8px 12px; margin-bottom:8px;">
+                                    <div style="width:40px; height:40px; border-radius:6px; background:var(--bg-hover, #f1f5f9); display:flex; align-items:center; justify-content:center; color:var(--t-muted, #64748b);">
+                                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                                    </div>
+                                    <div style="font-size:12px; line-height:1.4;">
+                                        <div style="font-weight:600; color:var(--success, #10b981);">File Ready</div>
+                                        <a href="{{ \Illuminate\Support\Str::startsWith($currentFile, ['http://', 'https://', '//']) ? $currentFile : asset($currentFile) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">Download file</a>
+                                    </div>
+                                </div>
+                            @endif
+                        </div>
+                        <div class="input-icon">
+                            <span class="ico">
+                                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                            </span>
+                            <input type="file" id="file_file" class="input upload_file @error('file') is-invalid @enderror" accept=".pdf,.doc,.docx,.xls,.xlsx" {!! upload_setup_attrs('content_dtl', 'file', ['preview' => '#preview_file', 'setvalue' => '#file']) !!}>
+                        </div>
+                        <input type="hidden" id="file" name="file" value="{{ old('file', $item->file) }}">
                         @error('file')
+                            <div class="field-error">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    <div class="field">
+                        <label class="field-label" for="activity_datetime">
+                            Activity Datetime
+                        </label>
+                        <input id="activity_datetime" name="activity_datetime" class="input @error('activity_datetime') is-invalid @enderror" type="datetime-local" value="{{ old('activity_datetime', $item->activity_datetime ? \Illuminate\Support\Carbon::parse($item->activity_datetime)->format('Y-m-d\TH:i') : '') }}">
+                        @error('activity_datetime')
                             <div class="field-error">{{ $message }}</div>
                         @enderror
                     </div>
                 </div>
 
                 <div class="form-actions" style="margin-top: 24px;">
-                    <button type="submit" class="btn btn--primary">{{ __('form.submit') }}</button>
+                    {{ btn_update() }}
                     <span class="spacer"></span>
-                    <a href="{{ route('admin.content_dtls.index') }}" class="btn btn--ghost">{{ __('form.back') }}</a>
+                    {{ btn_cancel(route('admin.content_dtls.index')) }}
                 </div>
             </form>
         </section>

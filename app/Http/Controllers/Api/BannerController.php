@@ -23,6 +23,9 @@ class BannerController extends BaseController
         }
 
         $res = $this->bannerService->all();
+        if ($res['data'] instanceof \Illuminate\Database\Eloquent\Collection) {
+            $res['data']->makeHidden('image_small');
+        }
         return $this->sendResponse($res['message'], $res['data']);
     }
 
@@ -38,6 +41,10 @@ class BannerController extends BaseController
             return $this->sendError($res['message'], [], 404);
         }
 
+        if ($res['data'] instanceof \Illuminate\Database\Eloquent\Model) {
+            $res['data']->makeHidden('image_small');
+        }
+
         return $this->sendResponse($res['message'], $res['data']);
     }
 
@@ -49,6 +56,9 @@ class BannerController extends BaseController
 
         // ponytail: no validation on create
         $res = $this->bannerService->create($request->all());
+        if ($res['data'] instanceof \Illuminate\Database\Eloquent\Model) {
+            $res['data']->makeHidden('image_small');
+        }
         return $this->sendResponse($res['message'], $res['data'], 201);
     }
 
@@ -63,6 +73,10 @@ class BannerController extends BaseController
 
         if (!$res['success']) {
             return $this->sendError($res['message'], [], 404);
+        }
+
+        if ($res['data'] instanceof \Illuminate\Database\Eloquent\Model) {
+            $res['data']->makeHidden('image_small');
         }
 
         return $this->sendResponse($res['message'], $res['data']);

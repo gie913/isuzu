@@ -17,8 +17,18 @@ class Page extends Model
 
     protected $fillable = [
         'id',
-        'name',
+        'slug',
+        'layout',
+        'resource_class',
+        'meta_description',
+        'title',
+        'subtitle',
         'description',
+        'background',
+        'is_published',
+        'published_at',
+        'published_by',
+        'published_by_name',
         'is_active',
         'created_by',
         'updated_by',
@@ -28,6 +38,7 @@ class Page extends Model
     {
         return [
             'is_active' => 'boolean',
+            'is_published' => 'boolean',
         ];
     }
 

@@ -39,7 +39,7 @@ class NewsController extends Controller
             'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->newsService->findModuleCode()),
             'breadcrumbs' => [
                 ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
-                ['name' => 'beritas', 'url' => route('admin.news.index')],
+                ['name' => 'News', 'url' => route('admin.news.index')],
             ],
         ]);
     }
@@ -61,7 +61,7 @@ class NewsController extends Controller
             'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->newsService->findModuleCode()),
             'breadcrumbs' => [
                 ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
-                ['name' => 'beritas', 'url' => route('admin.news.index')],
+                ['name' => 'News', 'url' => route('admin.news.index')],
                 ['name' => 'Server-Side List', 'url' => route('admin.news.list')],
             ],
             'ajaxEndpoint' => route('admin.news.list.data'),
@@ -144,10 +144,10 @@ class NewsController extends Controller
                 $actionsParts[] = btn_detail(route('admin.news.show', $item->id), 'View details');
             }
             if (!empty($access->can_update)) {
-                $actionsParts[] = btn_edit(route('admin.news.edit', $item->id), 'Edit berita');
+                $actionsParts[] = btn_edit(route('admin.news.edit', $item->id), 'Edit News');
             }
             if (!empty($access->can_delete)) {
-                $actionsParts[] = btn_delete(route('admin.news.destroy', $item->id), null, 'Delete berita', null, $item->slug ?? 'berita');
+                $actionsParts[] = btn_delete(route('admin.news.destroy', $item->id), null, 'Delete News', null, $item->slug ?? 'News');
             }
 
             $actionsHtml = '<div class="data-cell-actions" style="justify-content: flex-end;">'
@@ -164,15 +164,20 @@ class NewsController extends Controller
                 'description' => $item->description ?? '-',
                 'image_description' => $item->image_description ?? '-',
                 'image_large' => $item->image_large ?? '-',
+                'image_large_html' => show_image($item->image_large, 50, 50),
                 'image_small' => $item->image_small ?? '-',
+                'image_small_html' => show_image($item->image_small, 50, 50),
                 'file' => $item->file ?? '-',
                 'news_datetime' => $item->news_datetime ?? '-',
                 'redirect_to' => $item->redirect_to ?? '-',
                 'location' => $item->location ?? '-',
                 'show_as_banner' => $item->show_as_banner ?? '-',
                 'total_views' => $item->total_views ?? '-',
-                'is_published' => $item->is_published ?? '-',
-                'published_at' => $item->published_at ?? '-',
+                'is_published' => (bool) $item->is_published,
+                'is_published_html' => $item->is_published
+                    ? '<span class="badge success dot">' . (__('general.published') ?? 'Published') . '</span>'
+                    : '<span class="badge dot" style="color:var(--t-light)">' . (__('general.draft') ?? 'Draft') . '</span>',
+                'published_at' => $item->published_at ? \Illuminate\Support\Carbon::parse($item->published_at)->format('Y-m-d H:i') : '-',
                 'published_by' => $item->published_by ?? '-',
                 'published_by_name' => $item->published_by_name ?? '-',
                 'is_active'    => (bool) $item->is_active,
@@ -211,8 +216,8 @@ class NewsController extends Controller
             'moduleName'  => $this->newsService->findModuleName(),
             'breadcrumbs' => [
                 ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
-                ['name' => 'beritas', 'url' => route('admin.news.index')],
-                ['name' => 'Add berita', 'url' => route('admin.news.add')],
+                ['name' => 'News', 'url' => route('admin.news.index')],
+                ['name' => 'Add News', 'url' => route('admin.news.add')],
             ],
         ]);
     }
@@ -233,8 +238,8 @@ class NewsController extends Controller
             'moduleName'  => $this->newsService->findModuleName(),
             'breadcrumbs' => [
                 ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
-                ['name' => 'beritas', 'url' => route('admin.news.index')],
-                ['name' => 'berita Details', 'url' => route('admin.news.show', $id)],
+                ['name' => 'News', 'url' => route('admin.news.index')],
+                ['name' => 'News Details', 'url' => route('admin.news.show', $id)],
             ],
         ]);
     }
@@ -255,8 +260,8 @@ class NewsController extends Controller
             'moduleName'  => $this->newsService->findModuleName(),
             'breadcrumbs' => [
                 ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
-                ['name' => 'beritas', 'url' => route('admin.news.index')],
-                ['name' => 'Edit berita', 'url' => route('admin.news.edit', $id)],
+                ['name' => 'News', 'url' => route('admin.news.index')],
+                ['name' => 'Edit News', 'url' => route('admin.news.edit', $id)],
             ],
         ]);
     }

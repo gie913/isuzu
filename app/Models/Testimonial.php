@@ -18,7 +18,13 @@ class Testimonial extends Model
     protected $fillable = [
         'id',
         'name',
+        'occupation',
+        'sort_number',
         'description',
+        'image',
+        'is_published',
+        'published_at',
+        'published_by_name',
         'is_active',
         'created_by',
         'updated_by',
@@ -28,6 +34,8 @@ class Testimonial extends Model
     {
         return [
             'is_active' => 'boolean',
+            'is_published' => 'boolean',
+            'published_at' => 'datetime',
         ];
     }
 
