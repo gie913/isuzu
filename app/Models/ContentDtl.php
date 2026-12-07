@@ -54,4 +54,12 @@ class ContentDtl extends Model
     {
         return $this->belongsTo(User::class, 'updated_by', 'id');
     }
+
+    /**
+     * Parent content record.
+     */
+    public function content()
+    {
+        return $this->belongsTo(Content::class, 't_content_id', 'id');
+    }
 }

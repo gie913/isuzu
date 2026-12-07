@@ -68,7 +68,11 @@ You are a senior software architect. Implement the following project architectur
   - **Default Locale**: Resolves dynamically from `m_base_setup.default_lang` via `BaseSetupService`, with graceful fallback to `config('app.locale', 'en')`.
   - **Locale Switching & Dynamic Keys**: Verifies active locales against available directories in `lang/{key}` (specifically validating presence of `general.php` / `label.php`). When requested via `?lang={key}` or session, sets `app()->setLocale($key)` and persists to session.
 - `AuthorizationMiddleware`: Verify role-based permissions against module codes and actions (`can_read`, `can_create`, `can_update`, `can_delete`).
-- `HttpLogMiddleware`: Audit log incoming requests, user agent, IP address, and response statuses.
+- `HttpLogMiddleware`:
+  - Registered globally on both `web` and `api` middleware stacks (`bootstrap/app.php`) to record user activity.
+  - Persists non-excluded requests to `t_http_log` via the `THttpLog` model on the dedicated `log` database connection (`config/database.php`, overridable via `DB_LOG_*` env vars).
+  - Records `id` (`time() . mt_rand(1000, 9999)`), `method`, `full_url`, `domain`, `path`, `path_index` (first 255 chars), `title` (resolved from HTML `<title>`, route name, or `METHOD /path`), `ip`, `header`, `file`, `body`, `user_id`, and `created_at`.
+  - Excludes static/health routes (`up`, `favicon.ico`, `assets/*`, `plugins/*`, `storage/*`) via `excludedRoutes()`, and wraps persistence in `try/catch` so logging failures never interrupt the HTTP response.
 
 #### F. Providers Layer (`app/Providers/`)
 - Dedicated Service Providers per module/domain (e.g. `AppServiceProvider`, `BaseSetupServiceProvider`, `CMSAccessProvider`).

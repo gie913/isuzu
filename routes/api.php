@@ -301,6 +301,19 @@ Route::prefix('v1')->group(function () {
             Route::delete('/delete/{id}', [\App\Http\Controllers\Api\ContentDtlController::class, 'destroy']);
             Route::delete('/{id}', [\App\Http\Controllers\Api\ContentDtlController::class, 'destroy']);
         });
+                // PageContent Resource API
+        Route::prefix('page_contents')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Api\PageContentController::class, 'index']);
+            Route::get('/list', [\App\Http\Controllers\Api\PageContentController::class, 'index']);
+            Route::get('/list/data', [\App\Http\Controllers\Api\PageContentController::class, 'index']);
+            Route::post('/create', [\App\Http\Controllers\Api\PageContentController::class, 'store']);
+            Route::post('/', [\App\Http\Controllers\Api\PageContentController::class, 'store']);
+            Route::get('/{id}', [\App\Http\Controllers\Api\PageContentController::class, 'show']);
+            Route::put('/update/{id}', [\App\Http\Controllers\Api\PageContentController::class, 'update']);
+            Route::put('/{id}', [\App\Http\Controllers\Api\PageContentController::class, 'update']);
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Api\PageContentController::class, 'destroy']);
+            Route::delete('/{id}', [\App\Http\Controllers\Api\PageContentController::class, 'destroy']);
+        });
         /*==new route==*/
 
     });

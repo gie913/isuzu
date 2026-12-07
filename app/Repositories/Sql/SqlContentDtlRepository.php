@@ -20,9 +20,25 @@ class SqlContentDtlRepository extends SqlBaseRepository
     public function find(string|int $id): ?\Illuminate\Database\Eloquent\Model
     {
         return $this->model->newQuery()
-            ->with(['creator', 'updater'])
+            ->with(['creator', 'updater', 'content'])
             ->where('id', $id)
             ->where('is_active', true)
             ->first();
+    }
+
+    /**
+     * Find all active details for a given content ID, ordered by sort_number.
+     *
+     * @param string $contentId
+     * @return \Illuminate\Database\Eloquent\Collection
+     */
+    public function findByContentId(string $contentId)
+    {
+        return $this->model->newQuery()
+            ->with(['creator', 'updater'])
+            ->where('t_content_id', $contentId)
+            ->where('is_active', true)
+            ->orderBy('sort_number', 'asc')
+            ->get();
     }
 }

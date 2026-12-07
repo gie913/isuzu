@@ -193,6 +193,102 @@
                     </div>
                 </div>
 
+                {{-- Page Contents Dual List Box --}}
+                <input type="hidden" name="page_contents_submitted" value="1">
+                <div class="card" style="margin-top: 24px; border: 1px solid var(--border, #e2e8f0); padding: 18px; border-radius: 8px; background: var(--bg-card);">
+                    <div class="card-head" style="margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border-soft, #e2e8f0);">
+                        <div class="card-title-wrap">
+                            <span class="eyebrow">Content Assignment</span>
+                            <h3 class="card-title" style="font-size: 15px; margin: 0;">Page Contents (Active &amp; Published)</h3>
+                        </div>
+                        <span class="badge" id="assignedCountBadge">{{ isset($assignedPageContents) ? $assignedPageContents->count() : 0 }} assigned</span>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: stretch;">
+                        {{-- Left Box: Available Active & Published Contents --}}
+                        <div style="display:flex; flex-direction:column; border:1px solid var(--border, #e2e8f0); border-radius:8px; overflow:hidden; background:var(--bg-sub, #f8fafc);">
+                            <div style="padding:10px 12px; border-bottom:1px solid var(--border, #e2e8f0); background:var(--bg-card, #fff);">
+                                <div style="font-size:12px; font-weight:600; margin-bottom:6px; color:var(--t-muted, #64748b); text-transform:uppercase; letter-spacing:0.04em;">
+                                    Available Contents
+                                </div>
+                                <input type="text" id="availableContentSearch" class="input" placeholder="Search available contents..." style="width:100%; font-size:13px; padding:6px 10px;">
+                            </div>
+                            <div id="availableContentList" style="flex:1; min-height:240px; max-height:340px; overflow-y:auto; padding:8px; display:flex; flex-direction:column; gap:6px;">
+                                @foreach(($availableContents ?? collect()) as $content)
+                                    <div class="pc-listbox-item" data-id="{{ $content->id }}" data-title="{{ $content->title }}" data-slug="{{ $content->slug }}" style="display:flex; align-items:center; gap:8px; padding:8px 10px; border:1px solid var(--border, #e2e8f0); border-radius:6px; background:var(--bg-card, #fff);">
+                                        <label style="display:flex; align-items:center; gap:10px; flex:1; min-width:0; cursor:pointer; margin:0;">
+                                            <input type="checkbox" class="pc-check-available" value="{{ $content->id }}">
+                                            <div style="flex:1; min-width:0;">
+                                                <div style="font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ $content->title }}</div>
+                                                @if($content->slug)
+                                                    <div style="font-size:11.5px; color:var(--t-muted, #64748b); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">/{{ $content->slug }}</div>
+                                                @endif
+                                            </div>
+                                        </label>
+                                        @if(!empty($contentAccess->can_create))
+                                            <div style="display:flex; align-items:center; gap:4px;">
+                                                <a href="{{ route('admin.contents.show', $content->id) }}" target="_blank" class="btn btn--ghost" style="padding:2px 7px; font-size:12px;" title="View Content">View</a>
+                                                <a href="{{ route('admin.contents.edit', $content->id) }}" target="_blank" class="btn btn--ghost" style="padding:2px 7px; font-size:12px;" title="Edit Content">Edit</a>
+                                            </div>
+                                        @endif
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+
+                        {{-- Center Controls --}}
+                        <div style="display:flex; flex-direction:column; justify-content:center; gap:8px;">
+                            <button type="button" id="btnMoveToAssigned" class="btn btn--primary" title="Move checked to page">
+                                {{ __('form.add') }} &rarr;
+                            </button>
+                            <button type="button" id="btnMoveToAvailable" class="btn btn--ghost" title="Remove checked from page">
+                                &larr; {{ __('form.remove') }}
+                            </button>
+                        </div>
+
+                        {{-- Right Box: Assigned Contents (Ordered by sort_number) --}}
+                        <div style="display:flex; flex-direction:column; border:1px solid var(--border, #e2e8f0); border-radius:8px; overflow:hidden; background:var(--bg-sub, #f8fafc);">
+                            <div style="padding:10px 12px; border-bottom:1px solid var(--border, #e2e8f0); background:var(--bg-card, #fff);">
+                                <div style="font-size:12px; font-weight:600; color:var(--t-muted, #64748b); text-transform:uppercase; letter-spacing:0.04em;">
+                                    Assigned to This Page (Sort Order)
+                                </div>
+                                <div style="font-size:11.5px; color:var(--t-light, #94a3b8); margin-top:2px;">
+                                    Use &uarr; / &darr; to change display order
+                                </div>
+                            </div>
+                            <div id="assignedContentList" style="flex:1; min-height:240px; max-height:340px; overflow-y:auto; padding:8px; display:flex; flex-direction:column; gap:6px;">
+                                @foreach(($assignedPageContents ?? collect()) as $idx => $pc)
+                                    @if($pc->content)
+                                        <div class="pc-assigned-item" data-id="{{ $pc->content->id }}" data-title="{{ $pc->content->title }}" data-slug="{{ $pc->content->slug }}" style="display:flex; align-items:center; gap:8px; padding:8px 10px; border:1px solid var(--border, #e2e8f0); border-radius:6px; background:var(--bg-card, #fff);">
+                                            <input type="checkbox" class="pc-check-assigned" value="{{ $pc->content->id }}">
+                                            <span class="badge pc-sort-badge" style="min-width:28px; text-align:center;">#{{ $idx + 1 }}</span>
+                                            <div style="flex:1; min-width:0;">
+                                                <div style="font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ $pc->content->title }}</div>
+                                                @if($pc->content->slug)
+                                                    <div style="font-size:11.5px; color:var(--t-muted, #64748b); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">/{{ $pc->content->slug }}</div>
+                                                @endif
+                                            </div>
+                                            <div style="display:flex; align-items:center; gap:4px;">
+                                                <button type="button" class="btn btn--ghost pc-move-up" style="padding:2px 7px; font-size:12px;" title="Move up">&uarr;</button>
+                                                @if(!empty($contentAccess->can_create))
+                                                    <a href="{{ route('admin.contents.show', $pc->content->id) }}" target="_blank" class="btn btn--ghost" style="padding:2px 7px; font-size:12px;" title="View Content">
+                                                        View
+                                                    </a>
+                                                    <a href="{{ route('admin.contents.edit', $pc->content->id) }}" target="_blank" class="btn btn--ghost" style="padding:2px 7px; font-size:12px;" title="Edit Content">
+                                                        Edit
+                                                    </a>
+                                                @endif
+                                                <button type="button" class="btn btn--ghost pc-move-down" style="padding:2px 7px; font-size:12px;" title="Move down">&darr;</button>
+                                            </div>
+                                            <input type="hidden" name="content_ids[]" value="{{ $pc->content->id }}">
+                                        </div>
+                                    @endif
+                                @endforeach
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="form-actions" style="margin-top: 24px;">
                     {{ btn_update() }}
                     <span class="spacer"></span>
@@ -252,6 +348,152 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (window.AppHelper && typeof window.AppHelper.initMetaDescriptionSync === 'function') {
         window.AppHelper.initMetaDescriptionSync('#description', '#meta_description', 150, false);
+    }
+
+    // Page Contents Dual List Box
+    const availableList = document.getElementById('availableContentList');
+    const assignedList = document.getElementById('assignedContentList');
+    const searchInput = document.getElementById('availableContentSearch');
+    const btnMoveToAssigned = document.getElementById('btnMoveToAssigned');
+    const btnMoveToAvailable = document.getElementById('btnMoveToAvailable');
+    const assignedCountBadge = document.getElementById('assignedCountBadge');
+    const canManageContent = @json(!empty($contentAccess->can_create));
+    const contentShowUrlTemplate = @json(route('admin.contents.show', '__ID__'));
+    const contentEditUrlTemplate = @json(route('admin.contents.edit', '__ID__'));
+
+    function escapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function refreshAssignedOrder() {
+        if (!assignedList) return;
+        const items = assignedList.querySelectorAll('.pc-assigned-item');
+        items.forEach((el, idx) => {
+            const badge = el.querySelector('.pc-sort-badge');
+            if (badge) badge.textContent = '#' + (idx + 1);
+        });
+        if (assignedCountBadge) {
+            assignedCountBadge.textContent = items.length + ' assigned';
+        }
+    }
+
+    function createAvailableElement(id, title, slug) {
+        const div = document.createElement('div');
+        div.className = 'pc-listbox-item';
+        div.dataset.id = id;
+        div.dataset.title = title;
+        div.dataset.slug = slug || '';
+        div.style.cssText = 'display:flex; align-items:center; gap:8px; padding:8px 10px; border:1px solid var(--border, #e2e8f0); border-radius:6px; background:var(--bg-card, #fff);';
+        const showUrl = contentShowUrlTemplate.replace('__ID__', encodeURIComponent(id));
+        const editUrl = contentEditUrlTemplate.replace('__ID__', encodeURIComponent(id));
+        const actionLinksHtml = canManageContent
+            ? `<div style="display:flex; align-items:center; gap:4px;">
+                   <a href="${showUrl}" target="_blank" class="btn btn--ghost" style="padding:2px 7px; font-size:12px;" title="View Content">View</a>
+                   <a href="${editUrl}" target="_blank" class="btn btn--ghost" style="padding:2px 7px; font-size:12px;" title="Edit Content">Edit</a>
+               </div>`
+            : '';
+        div.innerHTML = `
+            <label style="display:flex; align-items:center; gap:10px; flex:1; min-width:0; cursor:pointer; margin:0;">
+                <input type="checkbox" class="pc-check-available" value="${escapeHtml(id)}">
+                <div style="flex:1; min-width:0;">
+                    <div style="font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(title)}</div>
+                    ${slug ? `<div style="font-size:11.5px; color:var(--t-muted, #64748b); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">/${escapeHtml(slug)}</div>` : ''}
+                </div>
+            </label>
+            ${actionLinksHtml}`;
+        return div;
+    }
+
+    function createAssignedElement(id, title, slug) {
+        const div = document.createElement('div');
+        div.className = 'pc-assigned-item';
+        div.dataset.id = id;
+        div.dataset.title = title;
+        div.dataset.slug = slug || '';
+        div.style.cssText = 'display:flex; align-items:center; gap:8px; padding:8px 10px; border:1px solid var(--border, #e2e8f0); border-radius:6px; background:var(--bg-card, #fff);';
+        const showUrl = contentShowUrlTemplate.replace('__ID__', encodeURIComponent(id));
+        const editUrl = contentEditUrlTemplate.replace('__ID__', encodeURIComponent(id));
+        const actionLinksHtml = canManageContent
+            ? `<a href="${showUrl}" target="_blank" class="btn btn--ghost" style="padding:2px 7px; font-size:12px;" title="View Content">View</a>
+               <a href="${editUrl}" target="_blank" class="btn btn--ghost" style="padding:2px 7px; font-size:12px;" title="Edit Content">Edit</a>`
+            : '';
+        div.innerHTML = `
+            <input type="checkbox" class="pc-check-assigned" value="${escapeHtml(id)}">
+            <span class="badge pc-sort-badge" style="min-width:28px; text-align:center;">#1</span>
+            <div style="flex:1; min-width:0;">
+                <div style="font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(title)}</div>
+                ${slug ? `<div style="font-size:11.5px; color:var(--t-muted, #64748b); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">/${escapeHtml(slug)}</div>` : ''}
+            </div>
+            <div style="display:flex; align-items:center; gap:4px;">
+                <button type="button" class="btn btn--ghost pc-move-up" style="padding:2px 7px; font-size:12px;" title="Move up">&uarr;</button>
+                ${actionLinksHtml}
+                <button type="button" class="btn btn--ghost pc-move-down" style="padding:2px 7px; font-size:12px;" title="Move down">&darr;</button>
+            </div>
+            <input type="hidden" name="content_ids[]" value="${escapeHtml(id)}">`;
+        return div;
+    }
+
+    if (btnMoveToAssigned && availableList && assignedList) {
+        btnMoveToAssigned.addEventListener('click', function () {
+            const checked = availableList.querySelectorAll('.pc-check-available:checked');
+            checked.forEach(cb => {
+                const row = cb.closest('.pc-listbox-item');
+                if (!row) return;
+                const el = createAssignedElement(row.dataset.id, row.dataset.title, row.dataset.slug);
+                assignedList.appendChild(el);
+                row.remove();
+            });
+            refreshAssignedOrder();
+        });
+    }
+
+    if (btnMoveToAvailable && availableList && assignedList) {
+        btnMoveToAvailable.addEventListener('click', function () {
+            const checked = assignedList.querySelectorAll('.pc-check-assigned:checked');
+            checked.forEach(cb => {
+                const row = cb.closest('.pc-assigned-item');
+                if (!row) return;
+                const el = createAvailableElement(row.dataset.id, row.dataset.title, row.dataset.slug);
+                availableList.appendChild(el);
+                row.remove();
+            });
+            refreshAssignedOrder();
+        });
+    }
+
+    if (assignedList) {
+        assignedList.addEventListener('click', function (e) {
+            const upBtn = e.target.closest('.pc-move-up');
+            const downBtn = e.target.closest('.pc-move-down');
+            if (upBtn) {
+                const row = upBtn.closest('.pc-assigned-item');
+                if (row && row.previousElementSibling) {
+                    assignedList.insertBefore(row, row.previousElementSibling);
+                    refreshAssignedOrder();
+                }
+            } else if (downBtn) {
+                const row = downBtn.closest('.pc-assigned-item');
+                if (row && row.nextElementSibling) {
+                    assignedList.insertBefore(row.nextElementSibling, row);
+                    refreshAssignedOrder();
+                }
+            }
+        });
+    }
+
+    if (searchInput && availableList) {
+        searchInput.addEventListener('input', function () {
+            const q = this.value.trim().toLowerCase();
+            availableList.querySelectorAll('.pc-listbox-item').forEach(item => {
+                const title = (item.dataset.title || '').toLowerCase();
+                const slug = (item.dataset.slug || '').toLowerCase();
+                item.style.display = (!q || title.includes(q) || slug.includes(q)) ? 'flex' : 'none';
+            });
+        });
     }
 });
 </script>

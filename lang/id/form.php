@@ -10,9 +10,12 @@ return [
     'add'                   => 'Tambah',
     'edit'                  => 'Edit',
     'delete'                => 'Hapus',
+    'remove'                => 'Hapus',
     'detail'                => 'Detail',
     'save'                  => 'Simpan',
+    'save_detail'           => 'Simpan Detail',
     'update'                => 'Simpan Perubahan',
+    'update_detail'         => 'Simpan Perubahan Detail',
     'cancel'                => 'Batal',
     'back'                  => 'Kembali',
 ];

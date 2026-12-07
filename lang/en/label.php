@@ -35,4 +35,5 @@ return [
     'news' => 'News',
     'content' => 'Content',
     'content_dtl' => 'Content detail',
+    'page_content' => 'Page Content',
 ];

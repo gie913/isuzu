@@ -64,4 +64,32 @@ class Content extends Model
     {
         return $this->belongsTo(User::class, 'updated_by', 'id');
     }
+
+    /**
+     * Content details belonging to this content.
+     */
+    public function details()
+    {
+        return $this->hasMany(ContentDtl::class, 't_content_id', 'id')->orderBy('sort_number', 'asc');
+    }
+
+    /**
+     * Active page_content pivot records referencing this content.
+     */
+    public function pageContents()
+    {
+        return $this->hasMany(PageContent::class, 't_content_id', 'id')
+            ->where('is_active', true)
+            ->orderBy('sort_number', 'asc');
+    }
+
+    /**
+     * Pages that include this content via t_page_content.
+     */
+    public function pages()
+    {
+        return $this->belongsToMany(Page::class, 't_page_content', 't_content_id', 't_page_id')
+            ->wherePivot('is_active', true)
+            ->withPivot(['id', 'sort_number', 'is_active']);
+    }
 }

@@ -49,6 +49,17 @@ class ContentDtlService extends BaseService
 
         return parent::update($id, $data);
     }
+    public function findByContentId(string $contentId): array
+    {
+        $items = $this->ContentDtlRepository->findByContentId($contentId);
+
+        return [
+            'success' => true,
+            'data'    => $items,
+            'message' => 'Success',
+        ];
+    }
+
     public function findModuleCode(): string
     {
         return 'content_dtl';

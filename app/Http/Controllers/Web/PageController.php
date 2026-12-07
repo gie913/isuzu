@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Web;
 use App\Facades\ModuleAccess;
 use App\Http\Controllers\Controller;
 use App\Repositories\Sql\SqlGeneralDataRepository;
+use App\Services\ContentService;
+use App\Services\PageContentService;
 use App\Services\PageService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -18,12 +20,20 @@ class PageController extends Controller
 
     protected SqlGeneralDataRepository $generalDataRepository;
 
+    protected ContentService $contentService;
+
+    protected PageContentService $pageContentService;
+
     public function __construct(
         PageService $pageService,
-        SqlGeneralDataRepository $generalDataRepository
+        SqlGeneralDataRepository $generalDataRepository,
+        ContentService $contentService,
+        PageContentService $pageContentService
     ) {
         $this->pageService = $pageService;
         $this->generalDataRepository = $generalDataRepository;
+        $this->contentService = $contentService;
+        $this->pageContentService = $pageContentService;
     }
 
     /**
@@ -237,12 +247,26 @@ class PageController extends Controller
         }
 
         $groups = $this->generalDataRepository->getByGroups(['layout']);
+        $publishedContents = $this->contentService->findPublishedActive()['data'] ?? collect();
+        $assignedPageContents = ($res['data']->pageContents ?? collect())
+            ->filter(fn ($pc) => $pc->content !== null)
+            ->values();
+        $assignedContentIds = $assignedPageContents->pluck('t_content_id')->all();
+        $availableContents = $publishedContents
+            ->reject(fn ($content) => in_array($content->id, $assignedContentIds, true))
+            ->values();
+
+        $user = Auth::user();
+        $contentAccess = ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->contentService->findModuleCode());
 
         return view('admin.sections.pages.pages_edit', [
-            'item'        => $res['data'],
-            'layouts'     => $groups['layout'] ?? collect(),
-            'moduleName'  => $this->pageService->findModuleName(),
-            'breadcrumbs' => [
+            'item'                 => $res['data'],
+            'layouts'              => $groups['layout'] ?? collect(),
+            'availableContents'    => $availableContents,
+            'assignedPageContents' => $assignedPageContents,
+            'contentAccess'        => $contentAccess,
+            'moduleName'           => $this->pageService->findModuleName(),
+            'breadcrumbs'          => [
                 ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
                 ['name' => 'Pages', 'url' => route('admin.pages.index')],
                 ['name' => 'Edit Page', 'url' => route('admin.pages.edit', $id)],
@@ -269,7 +293,11 @@ class PageController extends Controller
         }
 
         // ponytail: no validation on update
-        $this->pageService->update($id, $request->all());
+        $this->pageService->update($id, $request->except(['page_contents_submitted', 'content_ids']));
+
+        if ($request->has('page_contents_submitted')) {
+            $this->pageContentService->syncForPage($id, $request->input('content_ids', []));
+        }
 
         return redirect()->route('admin.pages.index')->with('success', __('message.updated_success'));
     }

@@ -18,6 +18,9 @@
         </div>
         <div class="hero-actions">
             {{ btn_save(null, 'addForm') }}
+            <button type="submit" form="addForm" name="save_and_continue" value="1" class="btn btn--ghost">
+                Save &amp; Add Details
+            </button>
             {{ btn_cancel(route('admin.contents.index')) }}
         </div>
     </section>
@@ -271,6 +274,9 @@
 
                 <div class="form-actions" style="margin-top: 24px;">
                     {{ btn_save() }}
+                    <button type="submit" name="save_and_continue" value="1" class="btn btn--ghost">
+                        Save &amp; Add Details
+                    </button>
                     <span class="spacer"></span>
                     {{ btn_cancel(route('admin.contents.index')) }}
                 </div>

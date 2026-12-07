@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Web;
 
 use App\Facades\ModuleAccess;
 use App\Http\Controllers\Controller;
+use App\Services\ContentDtlService;
 use App\Services\ContentService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -14,10 +15,12 @@ use Illuminate\View\View;
 class ContentController extends Controller
 {
     protected ContentService $contentService;
+    protected ContentDtlService $contentDtlService;
 
-    public function __construct(ContentService $contentService)
+    public function __construct(ContentService $contentService, ContentDtlService $contentDtlService)
     {
         $this->contentService = $contentService;
+        $this->contentDtlService = $contentDtlService;
     }
 
     /**
@@ -255,10 +258,16 @@ class ContentController extends Controller
             abort(404, 'Record not found.');
         }
 
+        $user = Auth::user();
+        $contentAccess = ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->contentService->findModuleCode());
+        $detailAccess = ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->contentDtlService->findModuleCode()) ?? $contentAccess;
+
         return view('admin.sections.contents.contents_edit', [
-            'item'        => $res['data'],
-            'moduleName'  => $this->contentService->findModuleName(),
-            'breadcrumbs' => [
+            'item'         => $res['data'],
+            'details'      => $res['data']->details ?? collect(),
+            'detailAccess' => $detailAccess,
+            'moduleName'   => $this->contentService->findModuleName(),
+            'breadcrumbs'  => [
                 ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
                 ['name' => 'Contents', 'url' => route('admin.contents.index')],
                 ['name' => 'Edit Content', 'url' => route('admin.contents.edit', $id)],
@@ -273,7 +282,13 @@ class ContentController extends Controller
         }
 
         // ponytail: no validation on create
-        $this->contentService->create($request->all());
+        $res = $this->contentService->create($request->except('save_and_continue'));
+
+        if ($request->input('save_and_continue') == '1' && !empty($res['data']->id)) {
+            return redirect()
+                ->to(route('admin.contents.edit', $res['data']->id) . '#content-details')
+                ->with('success', __('message.created_success'));
+        }
 
         return redirect()->route('admin.contents.index')->with('success', __('message.created_success'));
     }
@@ -302,5 +317,73 @@ class ContentController extends Controller
         }
 
         return redirect()->route('admin.contents.index')->with('success', __('message.deleted_success'));
+    }
+
+    /**
+     * Store a new ContentDtl belonging to a Content record.
+     */
+    public function storeDetail(Request $request, string $contentId): RedirectResponse
+    {
+        if (
+            !ModuleAccess::can($this->contentService->findModuleCode(), 'can_update')
+            && !ModuleAccess::can($this->contentDtlService->findModuleCode(), 'can_create')
+        ) {
+            abort(403, 'Unauthorized module access.');
+        }
+
+        $data = $request->all();
+        $data['t_content_id'] = $contentId;
+
+        $this->contentDtlService->create($data);
+
+        return redirect()
+            ->to(route('admin.contents.edit', $contentId) . '#content-details')
+            ->with('success', __('message.created_success'));
+    }
+
+    /**
+     * Update an existing ContentDtl belonging to a Content record.
+     */
+    public function updateDetail(Request $request, string $contentId, string $detailId): RedirectResponse
+    {
+        if (
+            !ModuleAccess::can($this->contentService->findModuleCode(), 'can_update')
+            && !ModuleAccess::can($this->contentDtlService->findModuleCode(), 'can_update')
+        ) {
+            abort(403, 'Unauthorized module access.');
+        }
+
+        $data = $request->all();
+        $data['t_content_id'] = $contentId;
+
+        $this->contentDtlService->update($detailId, $data);
+
+        return redirect()
+            ->to(route('admin.contents.edit', $contentId) . '#content-details')
+            ->with('success', __('message.updated_success'));
+    }
+
+    /**
+     * Soft-delete a ContentDtl belonging to a Content record.
+     */
+    public function destroyDetail(string $contentId, string $detailId): RedirectResponse
+    {
+        if (
+            !ModuleAccess::can($this->contentService->findModuleCode(), 'can_update')
+            && !ModuleAccess::can($this->contentDtlService->findModuleCode(), 'can_delete')
+        ) {
+            abort(403, 'Unauthorized module access.');
+        }
+
+        $res = $this->contentDtlService->delete($detailId);
+        if (!$res['success']) {
+            return redirect()
+                ->to(route('admin.contents.edit', $contentId) . '#content-details')
+                ->with('error', $res['message']);
+        }
+
+        return redirect()
+            ->to(route('admin.contents.edit', $contentId) . '#content-details')
+            ->with('success', __('message.deleted_success'));
     }
 }

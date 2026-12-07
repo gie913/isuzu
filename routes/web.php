@@ -391,6 +391,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::delete('/delete/{id}', [\App\Http\Controllers\Web\ContentController::class, 'destroy'])->name('delete');
             Route::delete('/delete/{id}', [\App\Http\Controllers\Web\ContentController::class, 'destroy'])->name('destroy');
             Route::delete('/{id}', [\App\Http\Controllers\Web\ContentController::class, 'destroy']);
+
+            // Nested Content Details CRUD (managed from Edit Content page)
+            Route::post('/{contentId}/details', [\App\Http\Controllers\Web\ContentController::class, 'storeDetail'])->name('details.store');
+            Route::put('/{contentId}/details/{detailId}', [\App\Http\Controllers\Web\ContentController::class, 'updateDetail'])->name('details.update');
+            Route::delete('/{contentId}/details/{detailId}', [\App\Http\Controllers\Web\ContentController::class, 'destroyDetail'])->name('details.destroy');
         });
                 // ContentDtl Module
         Route::prefix('content_dtls')->name('content_dtls.')->group(function () {
@@ -407,6 +412,22 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::delete('/delete/{id}', [\App\Http\Controllers\Web\ContentDtlController::class, 'destroy'])->name('delete');
             Route::delete('/delete/{id}', [\App\Http\Controllers\Web\ContentDtlController::class, 'destroy'])->name('destroy');
             Route::delete('/{id}', [\App\Http\Controllers\Web\ContentDtlController::class, 'destroy']);
+        });
+                // PageContent Module
+        Route::prefix('page_contents')->name('page_contents.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Web\PageContentController::class, 'index'])->name('index');
+            Route::get('/list', [\App\Http\Controllers\Web\PageContentController::class, 'listAjaxView'])->name('list');
+            Route::get('/list/data', [\App\Http\Controllers\Web\PageContentController::class, 'listAjaxData'])->name('list.data');
+            Route::get('/add', [\App\Http\Controllers\Web\PageContentController::class, 'add'])->name('add');
+            Route::post('/create', [\App\Http\Controllers\Web\PageContentController::class, 'store'])->name('create');
+            Route::post('/', [\App\Http\Controllers\Web\PageContentController::class, 'store'])->name('store');
+            Route::get('/{id}', [\App\Http\Controllers\Web\PageContentController::class, 'show'])->name('show');
+            Route::get('/{id}/edit', [\App\Http\Controllers\Web\PageContentController::class, 'edit'])->name('edit');
+            Route::put('/update/{id}', [\App\Http\Controllers\Web\PageContentController::class, 'update'])->name('update');
+            Route::match(['put', 'post'], '/{id}', [\App\Http\Controllers\Web\PageContentController::class, 'update']);
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Web\PageContentController::class, 'destroy'])->name('delete');
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Web\PageContentController::class, 'destroy'])->name('destroy');
+            Route::delete('/{id}', [\App\Http\Controllers\Web\PageContentController::class, 'destroy']);
         });
         /*==new route==*/
     });

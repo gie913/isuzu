@@ -10,9 +10,12 @@ return [
     'add'                   => 'Add',
     'edit'                  => 'Edit',
     'delete'                => 'Delete',
+    'remove'                => 'Remove',
     'detail'                => 'Detail',
     'save'                  => 'Save',
+    'save_detail'           => 'Save Detail',
     'update'                => 'Update',
+    'update_detail'         => 'Update Detail',
     'cancel'                => 'Cancel',
     'back'                  => 'Back',
 ];

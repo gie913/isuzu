@@ -49,6 +49,15 @@ class ContentService extends BaseService
 
         return parent::update($id, $data);
     }
+    public function findPublishedActive(): array
+    {
+        return [
+            'success' => true,
+            'data'    => $this->ContentRepository->findPublishedActive(),
+            'message' => 'Success',
+        ];
+    }
+
     public function findModuleCode(): string
     {
         return 'content';

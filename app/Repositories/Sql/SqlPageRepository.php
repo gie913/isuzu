@@ -20,7 +20,7 @@ class SqlPageRepository extends SqlBaseRepository
     public function find(string|int $id): ?\Illuminate\Database\Eloquent\Model
     {
         return $this->model->newQuery()
-            ->with(['creator', 'updater'])
+            ->with(['creator', 'updater', 'pageContents.content.details'])
             ->where('id', $id)
             ->where('is_active', true)
             ->first();
