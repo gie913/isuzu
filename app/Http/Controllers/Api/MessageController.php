@@ -9,12 +9,7 @@ use Illuminate\Support\Facades\Validator;
 
 class MessageController extends BaseController
 {
-    protected MessageService $messageService;
-
-    public function __construct(MessageService $messageService)
-    {
-        $this->messageService = $messageService;
-    }
+    public function __construct(protected MessageService $messageService) {}
 
     public function index(): JsonResponse
     {

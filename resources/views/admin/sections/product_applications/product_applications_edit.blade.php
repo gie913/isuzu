@@ -13,7 +13,7 @@
         <div class="hero-text">
             <span class="eyebrow">Workspace · Aplikasi Produks</span>
             <h1 class="hero-title">Edit Aplikasi Produk</h1>
-            <p class="hero-sub">Update record details for <strong>{{ $item->name ?? 'Record' }}</strong>.</p>
+            <p class="hero-sub">{!! __('label.update_record_details_for', ['name' => e($item->name ?? __('label.record'))]) !!}</p>
         </div>
         <div class="hero-actions">
             {{ btn_update(null, 'editForm') }}
@@ -38,7 +38,7 @@
         <section class="col-12 card">
             <div class="card-head">
                 <div class="card-title-wrap">
-                    <span class="eyebrow">Information</span>
+                    <span class="eyebrow">{{ __('label.information') }}</span>
                     <h2 class="card-title">Edit Aplikasi Produk</h2>
                 </div>
                 <span class="badge {{ $item->is_active ? 'success dot' : 'dot' }}">
@@ -52,7 +52,7 @@
                 <div class="form-grid">
                     <div class="field">
                         <label class="field-label" for="m_product_id">
-                            M Product Id <span class="req">*</span>
+                            {{ __('label.m_product_id') }} <span class="req">*</span>
                         </label>
                         <input id="m_product_id" name="m_product_id" class="input @error('m_product_id') is-invalid @enderror" type="text" value="{{ old('m_product_id', $item->m_product_id) }}" required>
                         @error('m_product_id')
@@ -61,7 +61,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="product_application_name">
-                            Product Application Name <span class="req">*</span>
+                            {{ __('label.product_application_name') }} <span class="req">*</span>
                         </label>
                         <input id="product_application_name" name="product_application_name" class="input @error('product_application_name') is-invalid @enderror" type="text" value="{{ old('product_application_name', $item->product_application_name) }}" required>
                         @error('product_application_name')
@@ -70,7 +70,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="product_application_code">
-                            Product Application Code <span class="req">*</span>
+                            {{ __('label.product_application_code') }} <span class="req">*</span>
                         </label>
                         <input id="product_application_code" name="product_application_code" class="input @error('product_application_code') is-invalid @enderror" type="text" value="{{ old('product_application_code', $item->product_application_code) }}" required>
                         @error('product_application_code')

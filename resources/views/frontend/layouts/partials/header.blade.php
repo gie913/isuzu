@@ -50,18 +50,18 @@
                     <!-- main nav -->
                     <div class="header-nav navbar-collapse collapse justify-content-end" id="navbarNavDropdown">
                         <ul class="nav navbar-nav nav-style">
-                            <li class="{{ request()->is('/') || request()->is('mockup') ? 'active' : '' }}"><a href="{{ route('index') }}">Beranda</a></li>
-                            <li class="{{ request()->is('produk*') ? 'active' : '' }}"><a href="{{ route('produk') }}">Produk</a></li>
-                            <li class="{{ request()->is('layanan*') ? 'active' : '' }}"><a href="{{ route('layanan') }}">Layanan</a></li>
-                            <li class="{{ request()->is('sparepart*') ? 'active' : '' }}"><a href="{{ route('sparepart') }}">Sparepart</a></li>
-                            <li class="{{ request()->is('news*') || request()->is('brosur*') ? 'active' : '' }}">
-                                <a href="{{ route('news') }}">Informasi <i class="fas fa-chevron-down"></i></a>
+                            <li class="{{ request()->is('/') || request()->is('mockup') ? 'active' : '' }}"><a href="{{ url('/') }}">Beranda</a></li>
+                            <li class="{{ request()->is('produk*') ? 'active' : '' }}"><a href="{{ url('/produk') }}">Produk</a></li>
+                            <li class="{{ request()->is('layanan*') ? 'active' : '' }}"><a href="{{ url('/layanan') }}">Layanan</a></li>
+                            <li class="{{ request()->is('sparepart*') ? 'active' : '' }}"><a href="{{ url('/sparepart') }}">Sparepart</a></li>
+                            <li class="{{ request()->is('berita*') || request()->is('news*') || request()->is('brosur*') ? 'active' : '' }}">
+                                <a href="{{ url('/berita') }}">Informasi <i class="fas fa-chevron-down"></i></a>
                                 <ul class="sub-menu">
-                                    <li><a href="{{ route('news') }}">Berita</a></li>
-                                    <li><a href="{{ route('brosur') }}">Brosur</a></li>
+                                    <li><a href="{{ url('/berita') }}">Berita</a></li>
+                                    <li><a href="{{ url('/brosur') }}">Brosur</a></li>
                                 </ul>
                             </li>
-                            <li class="{{ request()->is('kontak*') ? 'active' : '' }}"><a href="{{ route('kontak') }}">Kontak</a></li>
+                            <li class="{{ request()->is('kontak*') ? 'active' : '' }}"><a href="{{ url('/kontak') }}">Kontak</a></li>
                         </ul>
                     </div>
                 </div>

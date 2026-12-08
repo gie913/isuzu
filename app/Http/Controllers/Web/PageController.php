@@ -16,25 +16,12 @@ use Illuminate\View\View;
 
 class PageController extends Controller
 {
-    protected PageService $pageService;
-
-    protected SqlGeneralDataRepository $generalDataRepository;
-
-    protected ContentService $contentService;
-
-    protected PageContentService $pageContentService;
-
     public function __construct(
-        PageService $pageService,
-        SqlGeneralDataRepository $generalDataRepository,
-        ContentService $contentService,
-        PageContentService $pageContentService
-    ) {
-        $this->pageService = $pageService;
-        $this->generalDataRepository = $generalDataRepository;
-        $this->contentService = $contentService;
-        $this->pageContentService = $pageContentService;
-    }
+        protected PageService $pageService,
+        protected SqlGeneralDataRepository $generalDataRepository,
+        protected ContentService $contentService,
+        protected PageContentService $pageContentService
+    ) {}
 
     /**
      * Display client-side datatable list view.
@@ -54,7 +41,7 @@ class PageController extends Controller
             'moduleCode'  => $this->pageService->findModuleCode(),
             'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->pageService->findModuleCode()),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Pages', 'url' => route('admin.pages.index')],
             ],
         ]);
@@ -76,9 +63,9 @@ class PageController extends Controller
             'moduleCode'  => $this->pageService->findModuleCode(),
             'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->pageService->findModuleCode()),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Pages', 'url' => route('admin.pages.index')],
-                ['name' => 'Server-Side List', 'url' => route('admin.pages.list')],
+                ['name' => __('label.server_side_list'), 'url' => route('admin.pages.list')],
             ],
             'ajaxEndpoint' => route('admin.pages.list.data'),
         ]);
@@ -143,7 +130,7 @@ class PageController extends Controller
 
             $actionsParts = [];
             if (!empty($access->can_read)) {
-                $actionsParts[] = btn_detail(route('admin.pages.show', $item->id), 'View details');
+                $actionsParts[] = btn_detail(route('admin.pages.show', $item->id), __('label.view_details'));
             }
             if (!empty($access->can_update)) {
                 $actionsParts[] = btn_edit(route('admin.pages.edit', $item->id), 'Edit Page');
@@ -206,7 +193,7 @@ class PageController extends Controller
             'layouts'     => $groups['layout'] ?? collect(),
             'moduleName'  => $this->pageService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Pages', 'url' => route('admin.pages.index')],
                 ['name' => 'Add Page', 'url' => route('admin.pages.add')],
             ],
@@ -228,7 +215,7 @@ class PageController extends Controller
             'item'        => $res['data'],
             'moduleName'  => $this->pageService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Pages', 'url' => route('admin.pages.index')],
                 ['name' => 'Page Details', 'url' => route('admin.pages.show', $id)],
             ],
@@ -267,7 +254,7 @@ class PageController extends Controller
             'contentAccess'        => $contentAccess,
             'moduleName'           => $this->pageService->findModuleName(),
             'breadcrumbs'          => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Pages', 'url' => route('admin.pages.index')],
                 ['name' => 'Edit Page', 'url' => route('admin.pages.edit', $id)],
             ],

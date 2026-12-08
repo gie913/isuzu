@@ -8,7 +8,7 @@
 <main class="content">
     <section class="hero">
         <div class="hero-text">
-            <span class="eyebrow">Workspace · Server-Side DataTable</span>
+            <span class="eyebrow">{{ __('label.workspace') }} · {{ __('label.server_side_datatable') }}</span>
             <h1 class="hero-title">{{ __('label.users') }} <span class="badge solid primary" style="font-size:12px;vertical-align:middle;margin-left:8px;">AJAX</span></h1>
             <p class="hero-sub">Dynamic server-side pagination, search, status filtering, and sorting powered by asynchronous JSON API.</p>
         </div>

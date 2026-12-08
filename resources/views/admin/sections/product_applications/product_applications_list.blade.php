@@ -79,9 +79,9 @@
 <main class="content">
     <section class="hero">
         <div class="hero-text">
-            <span class="eyebrow">Workspace · Management</span>
+            <span class="eyebrow">{{ __('label.workspace') }} · {{ __('label.management') }}</span>
             <h1 class="hero-title">Aplikasi Produks</h1>
-            <p class="hero-sub">Manage and browse Aplikasi Produks records.</p>
+            <p class="hero-sub">{{ __('label.manage_and_browse_records', ['module' => __('label.product_application')]) }}</p>
         </div>
         <div class="hero-actions">
             <a href="{{ route('admin.product_applications.list') }}" class="btn btn--ghost">
@@ -131,7 +131,7 @@
                             <th style="width:32px">
                                 <label class="check"><input type="checkbox" id="selectAll"><span class="box"></span></label>
                             </th>
-                            <th>Product Application</th>
+                            <th>{{ __('label.product_application') }}</th>
                             <th>Application Code</th>
                             <th>Product Name</th>
                             <th>{{ __('general.product_type') }}</th>

@@ -45,6 +45,15 @@ class BannerService extends BaseService
 
         return parent::update($id, $data);
     }
+    public function findPublishedActive(): array
+    {
+        return [
+            'success' => true,
+            'data'    => $this->BannerRepository->findPublishedActive(),
+            'message' => 'Success',
+        ];
+    }
+
     public function findModuleCode(): string
     {
         return 'banner';

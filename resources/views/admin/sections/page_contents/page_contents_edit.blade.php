@@ -13,7 +13,7 @@
         <div class="hero-text">
             <span class="eyebrow">Workspace · Page Contents</span>
             <h1 class="hero-title">Edit Page Content</h1>
-            <p class="hero-sub">Update record details for <strong>{{ $item->name ?? 'Record' }}</strong>.</p>
+            <p class="hero-sub">{!! __('label.update_record_details_for', ['name' => e($item->name ?? __('label.record'))]) !!}</p>
         </div>
         <div class="hero-actions">
             {{ btn_update(null, 'editForm') }}
@@ -38,7 +38,7 @@
         <section class="col-12 card">
             <div class="card-head">
                 <div class="card-title-wrap">
-                    <span class="eyebrow">Information</span>
+                    <span class="eyebrow">{{ __('label.information') }}</span>
                     <h2 class="card-title">Edit Page Content</h2>
                 </div>
                 <span class="badge {{ $item->is_active ? 'success dot' : 'dot' }}">
@@ -52,7 +52,7 @@
                 <div class="form-grid">
                     <div class="field">
                         <label class="field-label" for="t_content_id">
-                            T Content Id <span class="req">*</span>
+                            {{ __('label.t_content_id') }} <span class="req">*</span>
                         </label>
                         <input id="t_content_id" name="t_content_id" class="input @error('t_content_id') is-invalid @enderror" type="text" value="{{ old('t_content_id', $item->t_content_id) }}" required>
                         @error('t_content_id')
@@ -61,7 +61,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="t_page_id">
-                            T Page Id <span class="req">*</span>
+                            {{ __('label.t_page_id') }} <span class="req">*</span>
                         </label>
                         <input id="t_page_id" name="t_page_id" class="input @error('t_page_id') is-invalid @enderror" type="text" value="{{ old('t_page_id', $item->t_page_id) }}" required>
                         @error('t_page_id')
@@ -70,7 +70,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="sort_number">
-                            Sort Number <span class="req">*</span>
+                            {{ __('label.sort_number') }} <span class="req">*</span>
                         </label>
                         <input id="sort_number" name="sort_number" class="input @error('sort_number') is-invalid @enderror" type="text" value="{{ old('sort_number', $item->sort_number) }}" required>
                         @error('sort_number')

@@ -9,12 +9,7 @@ use Illuminate\Support\Facades\Validator;
 
 class BaseSetupController extends BaseController
 {
-    protected BaseSetupService $baseSetupService;
-
-    public function __construct(BaseSetupService $baseSetupService)
-    {
-        $this->baseSetupService = $baseSetupService;
-    }
+    public function __construct(protected BaseSetupService $baseSetupService) {}
 
     public function index(): JsonResponse
     {

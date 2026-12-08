@@ -11,7 +11,7 @@
                     <!-- Breadcrumb row -->
                     <div class="breadcrumb-row">
                         <ul class="list-inline">
-                            <li><a href="{{ route('index') }}">Beranda</a></li>
+                            <li><a href="{{ url('/') }}">Beranda</a></li>
                             <li>Sparepart</li>
                         </ul>
                     </div>

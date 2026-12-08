@@ -74,7 +74,7 @@
                     <!-- Breadcrumb row -->
                     <div class="breadcrumb-row">
                         <ul class="list-inline">
-                            <li><a href="{{ route('index') }}">Beranda</a></li>
+                            <li><a href="{{ url('/') }}">Beranda</a></li>
                             <li>Produk</li>
                         </ul>
                     </div>
@@ -97,7 +97,7 @@
                         <div class="col-lg-4 col-md-5 m-b30">
                             <div class="product-sidebar-filter">
                                 <h4 class="filter-title"><i class="fas fa-filter text-primary m-r10"></i> Filter Kendaraan</h4>
-                                <form action="{{ route('produk') }}" method="GET">
+                                <form action="{{ url('/produk') }}" method="GET">
                                     <!-- 1. Jenis Kendaraan -->
                                     <div class="form-group">
                                         <label>Jenis Kendaraan</label>
@@ -227,7 +227,7 @@
                                         <button type="submit" class="site-button w-100 m-b10" style="display: flex; align-items: center; justify-content: center; gap: 8px;">
                                             <i class="fa fa-search"></i> Terapkan Filter
                                         </button>
-                                        <a href="{{ route('produk') }}" class="site-button-secondry outline w-100 text-center">Reset Filter</a>
+                                        <a href="{{ url('/produk') }}" class="site-button-secondry outline w-100 text-center">Reset Filter</a>
                                     </div>
                                 </form>
                             </div>

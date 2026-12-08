@@ -116,7 +116,7 @@
                     <!-- Profile Image (image_src) -->
                     <div class="field span-2">
                         <label class="field-label" for="file_image_src">
-                            Profile Picture 
+                            {{ __('label.profile_picture') }} 
                         </label>
                         <div class="input-icon">
                             <span class="ico">
@@ -131,8 +131,8 @@
                                 <div class="upload-preview-card" style="display:inline-flex; align-items:center; gap:12px; background:var(--bg-sub, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px; padding:8px 12px; margin-top:8px;">
                                     <img src="{{ Str::startsWith(old('image_src'), 'http') ? old('image_src') : asset(old('image_src')) }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0);">
                                     <div style="font-size:12px; line-height:1.4;">
-                                        <div style="font-weight:600; color:var(--success, #10b981);">Image Ready</div>
-                                        <a href="{{ Str::startsWith(old('image_src'), 'http') ? old('image_src') : asset(old('image_src')) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                        <div style="font-weight:600; color:var(--success, #10b981);">{{ __('label.image_ready') }}</div>
+                                        <a href="{{ Str::startsWith(old('image_src'), 'http') ? old('image_src') : asset(old('image_src')) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">{{ __('label.view_full_image') }}</a>
                                     </div>
                                 </div>
                             @endif

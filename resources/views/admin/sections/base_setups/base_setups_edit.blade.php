@@ -89,7 +89,7 @@
         <div class="hero-text">
             <span class="eyebrow">Workspace · Base Setups</span>
             <h1 class="hero-title">Edit Base Setup</h1>
-            <p class="hero-sub">Update record details for <strong>{{ $item->name ?? 'Record' }}</strong>.</p>
+            <p class="hero-sub">{!! __('label.update_record_details_for', ['name' => e($item->name ?? __('label.record'))]) !!}</p>
         </div>
         <div class="hero-actions">
             {{ btn_update(null, 'editForm') }}
@@ -114,7 +114,7 @@
         <section class="col-12 card">
             <div class="card-head">
                 <div class="card-title-wrap">
-                    <span class="eyebrow">Information</span>
+                    <span class="eyebrow">{{ __('label.information') }}</span>
                     <h2 class="card-title">Edit Base Setup</h2>
                 </div>
                 <span class="badge {{ $item->is_active ? 'success dot' : 'dot' }}">
@@ -137,7 +137,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="meta_description">
-                            Meta Description
+                            {{ __('label.meta_description') }}
                         </label>
                         <input id="meta_description" name="meta_description" class="input @error('meta_description') is-invalid @enderror" type="text" value="{{ old('meta_description', $item->meta_description) }}">
                         @error('meta_description')
@@ -146,7 +146,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="meta_keyword">
-                            Meta Keyword
+                            {{ __('label.meta_keyword') }}
                         </label>
                         <input id="meta_keyword" name="meta_keyword" class="input @error('meta_keyword') is-invalid @enderror" type="text" value="{{ old('meta_keyword', $item->meta_keyword) }}">
                         @error('meta_keyword')
@@ -155,7 +155,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="long_description">
-                            Long Description
+                            {{ __('label.long_description') }}
                         </label>
                         <input id="long_description" name="long_description" class="input @error('long_description') is-invalid @enderror" type="text" value="{{ old('long_description', $item->long_description) }}">
                         @error('long_description')
@@ -164,7 +164,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="using_dual_lang">
-                            Using Dual Lang
+                            {{ __('label.using_dual_lang') }}
                         </label>
                         <div>
                             <input type="hidden" name="using_dual_lang" value="0">
@@ -180,7 +180,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="default_lang">
-                            Default Lang
+                            {{ __('label.default_lang') }}
                         </label>
                         <select id="default_lang" name="default_lang" class="select @error('default_lang') is-invalid @enderror">
                             <option value="en" {{ old('default_lang', $item->default_lang ?? 'en') == 'en' ? 'selected' : '' }}>English (en)</option>
@@ -199,7 +199,7 @@
                             <!-- Primary Image -->
                             <div class="field">
                                 <label class="field-label" for="file_primary_image_src">
-                                    Primary Image Src
+                                    {{ __('label.primary_image_src') }}
                                 </label>
                                 <div class="input-icon">
                                     <span class="ico">
@@ -215,7 +215,7 @@
                                             <img src="{{ Str::startsWith($currentPrimary, 'http') ? $currentPrimary : asset($currentPrimary) }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0); cursor:pointer;" onclick="window.open('{{ Str::startsWith($currentPrimary, 'http') ? $currentPrimary : asset($currentPrimary) }}', '_blank')">
                                             <div style="font-size:12px; line-height:1.4;">
                                                 <div style="font-weight:600; color:var(--success, #10b981);">Current Image</div>
-                                                <a href="{{ Str::startsWith($currentPrimary, 'http') ? $currentPrimary : asset($currentPrimary) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                                <a href="{{ Str::startsWith($currentPrimary, 'http') ? $currentPrimary : asset($currentPrimary) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">{{ __('label.view_full_image') }}</a>
                                             </div>
                                             <button type="button" class="btn-remove-upload" onclick="document.getElementById('primary_image_src').value=''; this.closest('.upload-preview-card').remove();" style="background:transparent; border:none; color:var(--t-muted, #64748b); font-size:16px; cursor:pointer; padding:2px 6px; margin-left:auto; border-radius:4px;" title="Remove image">&times;</button>
                                         </div>
@@ -229,7 +229,7 @@
                             <!-- Secondary Image -->
                             <div class="field">
                                 <label class="field-label" for="file_secondary_image_src">
-                                    Secondary Image Src
+                                    {{ __('label.secondary_image_src') }}
                                 </label>
                                 <div class="input-icon">
                                     <span class="ico">
@@ -245,7 +245,7 @@
                                             <img src="{{ Str::startsWith($currentSecondary, 'http') ? $currentSecondary : asset($currentSecondary) }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0); cursor:pointer;" onclick="window.open('{{ Str::startsWith($currentSecondary, 'http') ? $currentSecondary : asset($currentSecondary) }}', '_blank')">
                                             <div style="font-size:12px; line-height:1.4;">
                                                 <div style="font-weight:600; color:var(--success, #10b981);">Current Image</div>
-                                                <a href="{{ Str::startsWith($currentSecondary, 'http') ? $currentSecondary : asset($currentSecondary) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                                <a href="{{ Str::startsWith($currentSecondary, 'http') ? $currentSecondary : asset($currentSecondary) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">{{ __('label.view_full_image') }}</a>
                                             </div>
                                             <button type="button" class="btn-remove-upload" onclick="document.getElementById('secondary_image_src').value=''; this.closest('.upload-preview-card').remove();" style="background:transparent; border:none; color:var(--t-muted, #64748b); font-size:16px; cursor:pointer; padding:2px 6px; margin-left:auto; border-radius:4px;" title="Remove image">&times;</button>
                                         </div>
@@ -259,7 +259,7 @@
                             <!-- Alternative Image -->
                             <div class="field">
                                 <label class="field-label" for="file_alternative_image_src">
-                                    Alternative Image Src
+                                    {{ __('label.alternative_image_src') }}
                                 </label>
                                 <div class="input-icon">
                                     <span class="ico">
@@ -275,7 +275,7 @@
                                             <img src="{{ Str::startsWith($currentAlternative, 'http') ? $currentAlternative : asset($currentAlternative) }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0); cursor:pointer;" onclick="window.open('{{ Str::startsWith($currentAlternative, 'http') ? $currentAlternative : asset($currentAlternative) }}', '_blank')">
                                             <div style="font-size:12px; line-height:1.4;">
                                                 <div style="font-weight:600; color:var(--success, #10b981);">Current Image</div>
-                                                <a href="{{ Str::startsWith($currentAlternative, 'http') ? $currentAlternative : asset($currentAlternative) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                                <a href="{{ Str::startsWith($currentAlternative, 'http') ? $currentAlternative : asset($currentAlternative) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">{{ __('label.view_full_image') }}</a>
                                             </div>
                                             <button type="button" class="btn-remove-upload" onclick="document.getElementById('alternative_image_src').value=''; this.closest('.upload-preview-card').remove();" style="background:transparent; border:none; color:var(--t-muted, #64748b); font-size:16px; cursor:pointer; padding:2px 6px; margin-left:auto; border-radius:4px;" title="Remove image">&times;</button>
                                         </div>
@@ -289,7 +289,7 @@
                             <!-- Alternative1 Image -->
                             <div class="field">
                                 <label class="field-label" for="file_alternative1_image_src">
-                                    Alternative1 Image Src
+                                    {{ __('label.alternative1_image_src') }}
                                 </label>
                                 <div class="input-icon">
                                     <span class="ico">
@@ -305,7 +305,7 @@
                                             <img src="{{ Str::startsWith($currentAlternative1, 'http') ? $currentAlternative1 : asset($currentAlternative1) }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0); cursor:pointer;" onclick="window.open('{{ Str::startsWith($currentAlternative1, 'http') ? $currentAlternative1 : asset($currentAlternative1) }}', '_blank')">
                                             <div style="font-size:12px; line-height:1.4;">
                                                 <div style="font-weight:600; color:var(--success, #10b981);">Current Image</div>
-                                                <a href="{{ Str::startsWith($currentAlternative1, 'http') ? $currentAlternative1 : asset($currentAlternative1) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                                <a href="{{ Str::startsWith($currentAlternative1, 'http') ? $currentAlternative1 : asset($currentAlternative1) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">{{ __('label.view_full_image') }}</a>
                                             </div>
                                             <button type="button" class="btn-remove-upload" onclick="document.getElementById('alternative1_image_src').value=''; this.closest('.upload-preview-card').remove();" style="background:transparent; border:none; color:var(--t-muted, #64748b); font-size:16px; cursor:pointer; padding:2px 6px; margin-left:auto; border-radius:4px;" title="Remove image">&times;</button>
                                         </div>
@@ -319,7 +319,7 @@
                             <!-- Alternative2 Image -->
                             <div class="field">
                                 <label class="field-label" for="file_alternative2_image_src">
-                                    Alternative2 Image Src
+                                    {{ __('label.alternative2_image_src') }}
                                 </label>
                                 <div class="input-icon">
                                     <span class="ico">
@@ -335,7 +335,7 @@
                                             <img src="{{ Str::startsWith($currentAlternative2, 'http') ? $currentAlternative2 : asset($currentAlternative2) }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0); cursor:pointer;" onclick="window.open('{{ Str::startsWith($currentAlternative2, 'http') ? $currentAlternative2 : asset($currentAlternative2) }}', '_blank')">
                                             <div style="font-size:12px; line-height:1.4;">
                                                 <div style="font-weight:600; color:var(--success, #10b981);">Current Image</div>
-                                                <a href="{{ Str::startsWith($currentAlternative2, 'http') ? $currentAlternative2 : asset($currentAlternative2) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                                <a href="{{ Str::startsWith($currentAlternative2, 'http') ? $currentAlternative2 : asset($currentAlternative2) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">{{ __('label.view_full_image') }}</a>
                                             </div>
                                             <button type="button" class="btn-remove-upload" onclick="document.getElementById('alternative2_image_src').value=''; this.closest('.upload-preview-card').remove();" style="background:transparent; border:none; color:var(--t-muted, #64748b); font-size:16px; cursor:pointer; padding:2px 6px; margin-left:auto; border-radius:4px;" title="Remove image">&times;</button>
                                         </div>
@@ -349,7 +349,7 @@
                             <!-- X Icon -->
                             <div class="field">
                                 <label class="field-label" for="file_x_icon_src">
-                                    X Icon Src
+                                    {{ __('label.x_icon_src') }}
                                 </label>
                                 <div class="input-icon">
                                     <span class="ico">
@@ -365,7 +365,7 @@
                                             <img src="{{ Str::startsWith($currentXIcon, 'http') ? $currentXIcon : asset($currentXIcon) }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0); cursor:pointer;" onclick="window.open('{{ Str::startsWith($currentXIcon, 'http') ? $currentXIcon : asset($currentXIcon) }}', '_blank')">
                                             <div style="font-size:12px; line-height:1.4;">
                                                 <div style="font-weight:600; color:var(--success, #10b981);">Current Image</div>
-                                                <a href="{{ Str::startsWith($currentXIcon, 'http') ? $currentXIcon : asset($currentXIcon) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                                <a href="{{ Str::startsWith($currentXIcon, 'http') ? $currentXIcon : asset($currentXIcon) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">{{ __('label.view_full_image') }}</a>
                                             </div>
                                             <button type="button" class="btn-remove-upload" onclick="document.getElementById('x_icon_src').value=''; this.closest('.upload-preview-card').remove();" style="background:transparent; border:none; color:var(--t-muted, #64748b); font-size:16px; cursor:pointer; padding:2px 6px; margin-left:auto; border-radius:4px;" title="Remove image">&times;</button>
                                         </div>
@@ -379,7 +379,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="author">
-                            Author
+                            {{ __('label.author') }}
                         </label>
                         <input id="author" name="author" class="input @error('author') is-invalid @enderror" type="text" value="{{ old('author', $item->author) }}">
                         @error('author')
@@ -393,21 +393,21 @@
                         </div>
                         <div class="form-grid">
                             <div class="field span-2">
-                                <label class="field-label" for="address_text">Street Address</label>
+                                <label class="field-label" for="address_text">{{ __('label.street_address') }}</label>
                                 <input id="address_text" name="address[address]" class="input @error('address.address') is-invalid @enderror" type="text" placeholder="Enter Full Address" value="{{ old('address.address', is_array($item->address) ? ($item->address['address'] ?? '') : '') }}">
                                 @error('address.address')
                                     <div class="field-error">{{ $message }}</div>
                                 @enderror
                             </div>
                             <div class="field">
-                                <label class="field-label" for="address_gps_lng">GPS Longitude</label>
+                                <label class="field-label" for="address_gps_lng">{{ __('label.gps_longitude') }}</label>
                                 <input id="address_gps_lng" name="address[gps_lng]" class="input @error('address.gps_lng') is-invalid @enderror" type="text" placeholder="e.g. 106.8456" value="{{ old('address.gps_lng', is_array($item->address) ? ($item->address['gps_lng'] ?? '') : '') }}">
                                 @error('address.gps_lng')
                                     <div class="field-error">{{ $message }}</div>
                                 @enderror
                             </div>
                             <div class="field">
-                                <label class="field-label" for="address_gps_lat">GPS Latitude</label>
+                                <label class="field-label" for="address_gps_lat">{{ __('label.gps_latitude') }}</label>
                                 <input id="address_gps_lat" name="address[gps_lat]" class="input @error('address.gps_lat') is-invalid @enderror" type="text" placeholder="e.g. -6.2088" value="{{ old('address.gps_lat', is_array($item->address) ? ($item->address['gps_lat'] ?? '') : '') }}">
                                 @error('address.gps_lat')
                                     <div class="field-error">{{ $message }}</div>
@@ -423,28 +423,28 @@
                         </div>
                         <div class="form-grid">
                             <div class="field">
-                                <label class="field-label" for="contact_phone">Phone</label>
+                                <label class="field-label" for="contact_phone">{{ __('label.phone') }}</label>
                                 <input id="contact_phone" name="contact[phone]" class="input @error('contact.phone') is-invalid @enderror" type="text" placeholder="Enter Phone Number" value="{{ old('contact.phone', is_array($item->contact) ? ($item->contact['phone'] ?? '') : '') }}">
                                 @error('contact.phone')
                                     <div class="field-error">{{ $message }}</div>
                                 @enderror
                             </div>
                             <div class="field">
-                                <label class="field-label" for="contact_whatsapp">WhatsApp</label>
+                                <label class="field-label" for="contact_whatsapp">{{ __('label.whatsapp') }}</label>
                                 <input id="contact_whatsapp" name="contact[whatsapp]" class="input @error('contact.whatsapp') is-invalid @enderror" type="text" placeholder="Enter WhatsApp Number" value="{{ old('contact.whatsapp', is_array($item->contact) ? ($item->contact['whatsapp'] ?? '') : '') }}">
                                 @error('contact.whatsapp')
                                     <div class="field-error">{{ $message }}</div>
                                 @enderror
                             </div>
                             <div class="field">
-                                <label class="field-label" for="contact_email">Email</label>
+                                <label class="field-label" for="contact_email">{{ __('label.email') }}</label>
                                 <input id="contact_email" name="contact[email]" class="input @error('contact.email') is-invalid @enderror" type="email" placeholder="Enter Contact Email" value="{{ old('contact.email', is_array($item->contact) ? ($item->contact['email'] ?? '') : '') }}">
                                 @error('contact.email')
                                     <div class="field-error">{{ $message }}</div>
                                 @enderror
                             </div>
                             <div class="field">
-                                <label class="field-label" for="contact_pic">Person in Charge (PIC)</label>
+                                <label class="field-label" for="contact_pic">{{ __('label.person_in_charge') }}</label>
                                 <input id="contact_pic" name="contact[pic]" class="input @error('contact.pic') is-invalid @enderror" type="text" placeholder="Enter PIC Name" value="{{ old('contact.pic', is_array($item->contact) ? ($item->contact['pic'] ?? '') : '') }}">
                                 @error('contact.pic')
                                     <div class="field-error">{{ $message }}</div>
@@ -454,7 +454,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="dashboard_theme_config">
-                            Dashboard Theme Config
+                            {{ __('label.dashboard_theme_config') }}
                         </label>
                         <input id="dashboard_theme_config" name="dashboard_theme_config" class="input @error('dashboard_theme_config') is-invalid @enderror" type="text" value="{{ old('dashboard_theme_config', $item->dashboard_theme_config) }}">
                         @error('dashboard_theme_config')
@@ -463,7 +463,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="asset_version">
-                            Asset Version
+                            {{ __('label.asset_version') }}
                         </label>
                         <input id="asset_version" name="asset_version" class="input @error('asset_version') is-invalid @enderror" type="text" value="{{ old('asset_version', $item->asset_version) }}">
                         @error('asset_version')
@@ -472,7 +472,7 @@
                     </div>
                     <div class="field code-editor-box">
                         <label class="field-label" for="additional_scripts">
-                            Additional Scripts
+                            {{ __('label.additional_scripts') }}
                         </label>
                         <div id="ace_editor"></div>
                         <textarea id="additional_scripts" name="additional_scripts" style="display:none;">{{ old('additional_scripts', $item->additional_scripts) }}</textarea>

@@ -14,7 +14,7 @@
         <div class="hero-text">
             <span class="eyebrow">Workspace · {{ __('general.product') }}</span>
             <h1 class="hero-title">{{ __('general.edit_product') }}</h1>
-            <p class="hero-sub">Update record details for <strong>{{ $item->name ?? 'Record' }}</strong>.</p>
+            <p class="hero-sub">{!! __('label.update_record_details_for', ['name' => e($item->name ?? __('label.record'))]) !!}</p>
         </div>
         <div class="hero-actions">
             {{ btn_update(null, 'editForm') }}
@@ -247,8 +247,8 @@
                                                     <img src="{{ $img1 }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0); cursor:pointer;">
                                                 </a>
                                                 <div style="font-size:12px; line-height:1.4;">
-                                                    <div style="font-weight:600; color:var(--success, #10b981);">Image Ready</div>
-                                                    <a href="{{ $img1 }}" class="glightbox" data-gallery="product-edit-images" data-title="{{ __('general.image1_src') }}" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                                    <div style="font-weight:600; color:var(--success, #10b981);">{{ __('label.image_ready') }}</div>
+                                                    <a href="{{ $img1 }}" class="glightbox" data-gallery="product-edit-images" data-title="{{ __('general.image1_src') }}" style="color:var(--t-body, #1e293b); text-decoration:underline;">{{ __('label.view_full_image') }}</a>
                                                 </div>
                                             </div>
                                         @endif
@@ -278,8 +278,8 @@
                                                     <img src="{{ $img2 }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0); cursor:pointer;">
                                                 </a>
                                                 <div style="font-size:12px; line-height:1.4;">
-                                                    <div style="font-weight:600; color:var(--success, #10b981);">Image Ready</div>
-                                                    <a href="{{ $img2 }}" class="glightbox" data-gallery="product-edit-images" data-title="{{ __('general.image2_src') }}" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                                    <div style="font-weight:600; color:var(--success, #10b981);">{{ __('label.image_ready') }}</div>
+                                                    <a href="{{ $img2 }}" class="glightbox" data-gallery="product-edit-images" data-title="{{ __('general.image2_src') }}" style="color:var(--t-body, #1e293b); text-decoration:underline;">{{ __('label.view_full_image') }}</a>
                                                 </div>
                                             </div>
                                         @endif
@@ -309,8 +309,8 @@
                                                     <img src="{{ $img3 }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0); cursor:pointer;">
                                                 </a>
                                                 <div style="font-size:12px; line-height:1.4;">
-                                                    <div style="font-weight:600; color:var(--success, #10b981);">Image Ready</div>
-                                                    <a href="{{ $img3 }}" class="glightbox" data-gallery="product-edit-images" data-title="{{ __('general.image3_src') }}" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                                    <div style="font-weight:600; color:var(--success, #10b981);">{{ __('label.image_ready') }}</div>
+                                                    <a href="{{ $img3 }}" class="glightbox" data-gallery="product-edit-images" data-title="{{ __('general.image3_src') }}" style="color:var(--t-body, #1e293b); text-decoration:underline;">{{ __('label.view_full_image') }}</a>
                                                 </div>
                                             </div>
                                         @endif
@@ -340,8 +340,8 @@
                                                     <img src="{{ $img4 }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0); cursor:pointer;">
                                                 </a>
                                                 <div style="font-size:12px; line-height:1.4;">
-                                                    <div style="font-weight:600; color:var(--success, #10b981);">Image Ready</div>
-                                                    <a href="{{ $img4 }}" class="glightbox" data-gallery="product-edit-images" data-title="{{ __('general.image4_src') }}" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                                    <div style="font-weight:600; color:var(--success, #10b981);">{{ __('label.image_ready') }}</div>
+                                                    <a href="{{ $img4 }}" class="glightbox" data-gallery="product-edit-images" data-title="{{ __('general.image4_src') }}" style="color:var(--t-body, #1e293b); text-decoration:underline;">{{ __('label.view_full_image') }}</a>
                                                 </div>
                                             </div>
                                         @endif
@@ -371,8 +371,8 @@
                                                     <img src="{{ $img5 }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0); cursor:pointer;">
                                                 </a>
                                                 <div style="font-size:12px; line-height:1.4;">
-                                                    <div style="font-weight:600; color:var(--success, #10b981);">Image Ready</div>
-                                                    <a href="{{ $img5 }}" class="glightbox" data-gallery="product-edit-images" data-title="{{ __('general.image5_src') }}" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                                    <div style="font-weight:600; color:var(--success, #10b981);">{{ __('label.image_ready') }}</div>
+                                                    <a href="{{ $img5 }}" class="glightbox" data-gallery="product-edit-images" data-title="{{ __('general.image5_src') }}" style="color:var(--t-body, #1e293b); text-decoration:underline;">{{ __('label.view_full_image') }}</a>
                                                 </div>
                                             </div>
                                         @endif
@@ -402,8 +402,8 @@
                                                     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
                                                 </div>
                                                 <div style="font-size:12px; line-height:1.4;">
-                                                    <div style="font-weight:600; color:var(--success, #10b981);">File Ready</div>
-                                                    <a href="{{ Str::startsWith($currentFile, 'http') ? $currentFile : asset($currentFile) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">Download file</a>
+                                                    <div style="font-weight:600; color:var(--success, #10b981);">{{ __('label.file_ready') }}</div>
+                                                    <a href="{{ Str::startsWith($currentFile, 'http') ? $currentFile : asset($currentFile) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">{{ __('label.download_file') }}</a>
                                                 </div>
                                             </div>
                                         @endif

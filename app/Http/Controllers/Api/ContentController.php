@@ -9,12 +9,7 @@ use Illuminate\Support\Facades\Validator;
 
 class ContentController extends BaseController
 {
-    protected ContentService $contentService;
-
-    public function __construct(ContentService $contentService)
-    {
-        $this->contentService = $contentService;
-    }
+    public function __construct(protected ContentService $contentService) {}
 
     public function index(): JsonResponse
     {

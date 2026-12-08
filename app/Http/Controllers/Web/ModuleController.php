@@ -12,12 +12,7 @@ use Illuminate\View\View;
 
 class ModuleController extends Controller
 {
-    protected ModuleService $moduleService;
-
-    public function __construct(ModuleService $moduleService)
-    {
-        $this->moduleService = $moduleService;
-    }
+    public function __construct(protected ModuleService $moduleService) {}
 
     /**
      * Display client-side datatable list view.
@@ -37,7 +32,7 @@ class ModuleController extends Controller
             'moduleName'  => $this->moduleService->findModuleName(),
             'moduleCode'  => $this->moduleService->findModuleCode(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Modules', 'url' => route('admin.modules.index')],
             ],
         ]);
@@ -56,9 +51,9 @@ class ModuleController extends Controller
             'moduleName'  => $this->moduleService->findModuleName(),
             'moduleCode'  => $this->moduleService->findModuleCode(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Modules', 'url' => route('admin.modules.index')],
-                ['name' => 'Server-Side List', 'url' => route('admin.modules.list')],
+                ['name' => __('label.server_side_list'), 'url' => route('admin.modules.list')],
             ],
             'ajaxEndpoint' => route('admin.modules.list.data'),
         ]);
@@ -93,7 +88,7 @@ class ModuleController extends Controller
             $avatarClass = 'ma-' . (($idx % 6) + 1);
 
             $actionsHtml = '<div class="data-cell-actions" style="justify-content: flex-end;">'
-                . btn_detail(route('admin.modules.show', $item->id), 'View details') . ' '
+                . btn_detail(route('admin.modules.show', $item->id), __('label.view_details')) . ' '
                 . btn_edit(route('admin.modules.edit', $item->id), 'Edit Module') . ' '
                 . btn_delete(route('admin.modules.destroy', $item->id), null, 'Delete Module', null, $item->name ?? 'Module')
                 . '</div>';
@@ -141,7 +136,7 @@ class ModuleController extends Controller
             'modules'     => $allModules['data'] ?? [],
             'moduleName'  => $this->moduleService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Modules', 'url' => route('admin.modules.index')],
                 ['name' => 'Add Module', 'url' => route('admin.modules.add')],
             ],
@@ -163,7 +158,7 @@ class ModuleController extends Controller
             'item'        => $res['data'],
             'moduleName'  => $this->moduleService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Modules', 'url' => route('admin.modules.index')],
                 ['name' => 'Module Details', 'url' => route('admin.modules.show', $id)],
             ],
@@ -188,7 +183,7 @@ class ModuleController extends Controller
             'modules'     => $allModules['data'] ?? [],
             'moduleName'  => $this->moduleService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Modules', 'url' => route('admin.modules.index')],
                 ['name' => 'Edit Module', 'url' => route('admin.modules.edit', $id)],
             ],

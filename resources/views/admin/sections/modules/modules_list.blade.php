@@ -391,7 +391,7 @@
                             </th>
                             <th>{{ __('label.name') }}</th>
                             <th>Label / Path</th>
-                            <th>Parent Module</th>
+                            <th>{{ __('label.parent_module') }}</th>
                             <th>Menubar</th>
                             <th style="text-align:right">{{ __('label.actions') }}</th>
                         </tr>

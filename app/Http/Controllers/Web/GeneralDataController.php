@@ -12,12 +12,7 @@ use Illuminate\View\View;
 
 class GeneralDataController extends Controller
 {
-    protected GeneralDataService $generalDataService;
-
-    public function __construct(GeneralDataService $generalDataService)
-    {
-        $this->generalDataService = $generalDataService;
-    }
+    public function __construct(protected GeneralDataService $generalDataService) {}
 
     /**
      * Display client-side datatable list view.
@@ -35,7 +30,7 @@ class GeneralDataController extends Controller
             'moduleName'  => $this->generalDataService->findModuleName(),
             'moduleCode'  => $this->generalDataService->findModuleCode(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'General Datas', 'url' => route('admin.general_datas.index')],
             ],
         ]);
@@ -54,9 +49,9 @@ class GeneralDataController extends Controller
             'moduleName'  => $this->generalDataService->findModuleName(),
             'moduleCode'  => $this->generalDataService->findModuleCode(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'General Datas', 'url' => route('admin.general_datas.index')],
-                ['name' => 'Server-Side List', 'url' => route('admin.general_datas.list')],
+                ['name' => __('label.server_side_list'), 'url' => route('admin.general_datas.list')],
             ],
             'ajaxEndpoint' => route('admin.general_datas.list.data'),
         ]);
@@ -91,7 +86,7 @@ class GeneralDataController extends Controller
             $avatarClass = 'ma-' . (($idx % 6) + 1);
 
             $actionsHtml = '<div class="data-cell-actions" style="justify-content: flex-end;">'
-                . btn_detail(route('admin.general_datas.show', $item->id), 'View details') . ' '
+                . btn_detail(route('admin.general_datas.show', $item->id), __('label.view_details')) . ' '
                 . btn_edit(route('admin.general_datas.edit', $item->id), 'Edit General Data') . ' '
                 . btn_delete(route('admin.general_datas.destroy', $item->id), null, 'Delete General Data', null, $item->code ?? 'General Data')
                 . '</div>';
@@ -139,7 +134,7 @@ class GeneralDataController extends Controller
         return view('admin.sections.general_datas.general_datas_add', [
             'moduleName'  => $this->generalDataService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'General Datas', 'url' => route('admin.general_datas.index')],
                 ['name' => 'Add General Data', 'url' => route('admin.general_datas.add')],
             ],
@@ -161,7 +156,7 @@ class GeneralDataController extends Controller
             'item'        => $res['data'],
             'moduleName'  => $this->generalDataService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'General Datas', 'url' => route('admin.general_datas.index')],
                 ['name' => 'General Data Details', 'url' => route('admin.general_datas.show', $id)],
             ],
@@ -183,7 +178,7 @@ class GeneralDataController extends Controller
             'item'        => $res['data'],
             'moduleName'  => $this->generalDataService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'General Datas', 'url' => route('admin.general_datas.index')],
                 ['name' => 'Edit General Data', 'url' => route('admin.general_datas.edit', $id)],
             ],

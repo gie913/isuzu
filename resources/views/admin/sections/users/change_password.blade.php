@@ -62,7 +62,7 @@
                     <!-- Old Password -->
                     <div class="field">
                         <label class="field-label" for="current_password">
-                            Old Password <span class="req">*</span>
+                            {{ __('label.old_password') }} <span class="req">*</span>
                         </label>
                         <div class="input-icon" style="position:relative;">
                             <span class="ico">
@@ -89,7 +89,7 @@
                     <div class="field">
                         <div class="field-row" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
                             <label class="field-label" for="password" style="margin-bottom:0;">
-                                New Password <span class="req">*</span>
+                                {{ __('label.new_password') }} <span class="req">*</span>
                             </label>
                             <button type="button" id="generatePasswordBtn" class="btn btn--ghost" style="padding:3px 10px;font-size:11.5px;height:auto;gap:5px;display:inline-flex;align-items:center;">
                                 <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -124,7 +124,7 @@
                     <!-- New Password Confirmation -->
                     <div class="field">
                         <label class="field-label" for="password_confirmation">
-                            New Password Confirmation <span class="req">*</span>
+                            {{ __('label.new_password_confirmation') }} <span class="req">*</span>
                         </label>
                         <div class="input-icon" style="position:relative;">
                             <span class="ico">

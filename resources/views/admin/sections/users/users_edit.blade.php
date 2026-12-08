@@ -120,7 +120,7 @@
                     <!-- Profile Image (image_src) -->
                     <div class="field span-2">
                         <label class="field-label" for="file_image_src">
-                            Profile Picture 
+                            {{ __('label.profile_picture') }} 
                         </label>
                         <div class="input-icon">
                             <span class="ico">
@@ -139,7 +139,7 @@
                                     <img src="{{ Str::startsWith($currentImage, 'http') ? $currentImage : asset($currentImage) }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0); cursor:pointer;" onclick="window.open('{{ Str::startsWith($currentImage, 'http') ? $currentImage : asset($currentImage) }}', '_blank')">
                                     <div style="font-size:12px; line-height:1.4;">
                                         <div style="font-weight:600; color:var(--success, #10b981);">Current Image</div>
-                                        <a href="{{ Str::startsWith($currentImage, 'http') ? $currentImage : asset($currentImage) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                        <a href="{{ Str::startsWith($currentImage, 'http') ? $currentImage : asset($currentImage) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">{{ __('label.view_full_image') }}</a>
                                     </div>
                                     <button type="button" class="btn-remove-upload" onclick="document.getElementById('image_src').value=''; this.closest('.upload-preview-card').remove();" style="background:transparent; border:none; color:var(--t-muted, #64748b); font-size:16px; cursor:pointer; padding:2px 6px; margin-left:auto; border-radius:4px;" title="Remove image">&times;</button>
                                 </div>

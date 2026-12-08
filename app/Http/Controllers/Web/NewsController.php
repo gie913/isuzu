@@ -13,12 +13,7 @@ use Illuminate\View\View;
 
 class NewsController extends Controller
 {
-    protected NewsService $newsService;
-
-    public function __construct(NewsService $newsService)
-    {
-        $this->newsService = $newsService;
-    }
+    public function __construct(protected NewsService $newsService) {}
 
     /**
      * Display client-side datatable list view.
@@ -38,7 +33,7 @@ class NewsController extends Controller
             'moduleCode'  => $this->newsService->findModuleCode(),
             'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->newsService->findModuleCode()),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'News', 'url' => route('admin.news.index')],
             ],
         ]);
@@ -60,9 +55,9 @@ class NewsController extends Controller
             'moduleCode'  => $this->newsService->findModuleCode(),
             'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->newsService->findModuleCode()),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'News', 'url' => route('admin.news.index')],
-                ['name' => 'Server-Side List', 'url' => route('admin.news.list')],
+                ['name' => __('label.server_side_list'), 'url' => route('admin.news.list')],
             ],
             'ajaxEndpoint' => route('admin.news.list.data'),
         ]);
@@ -141,7 +136,7 @@ class NewsController extends Controller
 
             $actionsParts = [];
             if (!empty($access->can_read)) {
-                $actionsParts[] = btn_detail(route('admin.news.show', $item->id), 'View details');
+                $actionsParts[] = btn_detail(route('admin.news.show', $item->id), __('label.view_details'));
             }
             if (!empty($access->can_update)) {
                 $actionsParts[] = btn_edit(route('admin.news.edit', $item->id), 'Edit News');
@@ -215,7 +210,7 @@ class NewsController extends Controller
         return view('admin.sections.news.news_add', [
             'moduleName'  => $this->newsService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'News', 'url' => route('admin.news.index')],
                 ['name' => 'Add News', 'url' => route('admin.news.add')],
             ],
@@ -237,7 +232,7 @@ class NewsController extends Controller
             'item'        => $res['data'],
             'moduleName'  => $this->newsService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'News', 'url' => route('admin.news.index')],
                 ['name' => 'News Details', 'url' => route('admin.news.show', $id)],
             ],
@@ -259,7 +254,7 @@ class NewsController extends Controller
             'item'        => $res['data'],
             'moduleName'  => $this->newsService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'News', 'url' => route('admin.news.index')],
                 ['name' => 'Edit News', 'url' => route('admin.news.edit', $id)],
             ],

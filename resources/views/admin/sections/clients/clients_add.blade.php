@@ -13,7 +13,7 @@
         <div class="hero-text">
             <span class="eyebrow">Workspace · Kliens</span>
             <h1 class="hero-title">Add Klien</h1>
-            <p class="hero-sub">Create a new record in Kliens.</p>
+            <p class="hero-sub">{{ __('label.create_new_record_in', ['module' => __('label.client')]) }}</p>
         </div>
         <div class="hero-actions">
             {{ btn_save(null, 'addForm') }}
@@ -38,7 +38,7 @@
         <section class="col-12 card">
             <div class="card-head">
                 <div class="card-title-wrap">
-                    <span class="eyebrow">Information</span>
+                    <span class="eyebrow">{{ __('label.information') }}</span>
                     <h2 class="card-title">Klien details</h2>
                 </div>
             </div>
@@ -48,7 +48,7 @@
                 <div class="form-grid">
                     <div class="field">
                         <label class="field-label" for="name">
-                            Name <span class="req">*</span>
+                            {{ __('label.name') }} <span class="req">*</span>
                         </label>
                         <input id="name" name="name" class="input @error('name') is-invalid @enderror" type="text" placeholder="Enter Name" value="{{ old('name') }}" required>
                         @error('name')
@@ -56,7 +56,7 @@
                         @enderror
                     </div>
                     <div class="field span-2">
-                        <label class="field-label" for="description">Description</label>
+                        <label class="field-label" for="description">{{ __('label.description') }}</label>
                         <textarea id="description" name="description" class="textarea @error('description') is-invalid @enderror" placeholder="Optional details...">{{ old('description') }}</textarea>
                         @error('description')
                             <div class="field-error">{{ $message }}</div>
@@ -64,7 +64,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="file_image_large">
-                            Image Large
+                            {{ __('label.image_large') }}
                         </label>
                         <div id="preview_image_large" class="upload-preview-container">
                             @if(old('image_large'))
@@ -74,8 +74,8 @@
                                         <img src="{{ $currentImg }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0); cursor:pointer;">
                                     </a>
                                     <div style="font-size:12px; line-height:1.4;">
-                                        <div style="font-weight:600; color:var(--success, #10b981);">Image Ready</div>
-                                        <a href="{{ $currentImg }}" class="glightbox" data-gallery="clients-add-images" data-title="Image Large" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                        <div style="font-weight:600; color:var(--success, #10b981);">{{ __('label.image_ready') }}</div>
+                                        <a href="{{ $currentImg }}" class="glightbox" data-gallery="clients-add-images" data-title="Image Large" style="color:var(--t-body, #1e293b); text-decoration:underline;">{{ __('label.view_full_image') }}</a>
                                     </div>
                                 </div>
                             @endif
@@ -93,7 +93,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="file_image_small">
-                            Image Small
+                            {{ __('label.image_small') }}
                         </label>
                         <div id="preview_image_small" class="upload-preview-container">
                             @if(old('image_small'))
@@ -103,8 +103,8 @@
                                         <img src="{{ $currentImg }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0); cursor:pointer;">
                                     </a>
                                     <div style="font-size:12px; line-height:1.4;">
-                                        <div style="font-weight:600; color:var(--success, #10b981);">Image Ready</div>
-                                        <a href="{{ $currentImg }}" class="glightbox" data-gallery="clients-add-images" data-title="Image Small" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                        <div style="font-weight:600; color:var(--success, #10b981);">{{ __('label.image_ready') }}</div>
+                                        <a href="{{ $currentImg }}" class="glightbox" data-gallery="clients-add-images" data-title="Image Small" style="color:var(--t-body, #1e293b); text-decoration:underline;">{{ __('label.view_full_image') }}</a>
                                     </div>
                                 </div>
                             @endif
@@ -122,7 +122,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="link">
-                            Link <span class="req">*</span>
+                            {{ __('label.link') }} <span class="req">*</span>
                         </label>
                         <input id="link" name="link" class="input @error('link') is-invalid @enderror" type="text" placeholder="Enter Link" value="{{ old('link') }}" required>
                         @error('link')
@@ -131,7 +131,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="link_text">
-                            Link Text <span class="req">*</span>
+                            {{ __('label.link_text') }} <span class="req">*</span>
                         </label>
                         <input id="link_text" name="link_text" class="input @error('link_text') is-invalid @enderror" type="text" placeholder="Enter Link Text" value="{{ old('link_text') }}" required>
                         @error('link_text')
@@ -140,7 +140,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="sort_number">
-                            Sort Number <span class="req">*</span>
+                            {{ __('label.sort_number') }} <span class="req">*</span>
                         </label>
                         <input id="sort_number" name="sort_number" class="input @error('sort_number') is-invalid @enderror" type="number" placeholder="Enter Sort Number" value="{{ old('sort_number') }}" required>
                         @error('sort_number')

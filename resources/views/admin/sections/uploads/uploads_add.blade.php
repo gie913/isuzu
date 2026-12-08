@@ -13,7 +13,7 @@
         <div class="hero-text">
             <span class="eyebrow">Workspace · Uploads</span>
             <h1 class="hero-title">Add Uploads</h1>
-            <p class="hero-sub">Create a new record in Uploads.</p>
+            <p class="hero-sub">{{ __('label.create_new_record_in', ['module' => __('label.upload')]) }}</p>
         </div>
         <div class="hero-actions">
             {{ btn_save(null, 'addForm') }}
@@ -38,7 +38,7 @@
         <section class="col-12 card">
             <div class="card-head">
                 <div class="card-title-wrap">
-                    <span class="eyebrow">Information</span>
+                    <span class="eyebrow">{{ __('label.information') }}</span>
                     <h2 class="card-title">Uploads details</h2>
                 </div>
             </div>
@@ -48,7 +48,7 @@
                 <div class="form-grid">
                     <div class="field">
                         <label class="field-label" for="m_upload_setup_id">
-                            M Upload Setup Id <span class="req">*</span>
+                            {{ __('label.m_upload_setup_id') }} <span class="req">*</span>
                         </label>
                         <input id="m_upload_setup_id" name="m_upload_setup_id" class="input @error('m_upload_setup_id') is-invalid @enderror" type="text" placeholder="Enter M Upload Setup Id" value="{{ old('m_upload_setup_id') }}" required>
                         @error('m_upload_setup_id')
@@ -57,7 +57,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="m_module_id">
-                            M Module Id <span class="req">*</span>
+                            {{ __('label.m_module_id') }} <span class="req">*</span>
                         </label>
                         <input id="m_module_id" name="m_module_id" class="input @error('m_module_id') is-invalid @enderror" type="text" placeholder="Enter M Module Id" value="{{ old('m_module_id') }}" required>
                         @error('m_module_id')
@@ -66,7 +66,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="name">
-                            Name <span class="req">*</span>
+                            {{ __('label.name') }} <span class="req">*</span>
                         </label>
                         <input id="name" name="name" class="input @error('name') is-invalid @enderror" type="text" placeholder="Enter Name" value="{{ old('name') }}" required>
                         @error('name')
@@ -75,7 +75,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="path">
-                            Path <span class="req">*</span>
+                            {{ __('label.path') }} <span class="req">*</span>
                         </label>
                         <input id="path" name="path" class="input @error('path') is-invalid @enderror" type="text" placeholder="Enter Path" value="{{ old('path') }}" required>
                         @error('path')
@@ -84,7 +84,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="type">
-                            Type <span class="req">*</span>
+                            {{ __('label.type') }} <span class="req">*</span>
                         </label>
                         <input id="type" name="type" class="input @error('type') is-invalid @enderror" type="text" placeholder="Enter Type" value="{{ old('type') }}" required>
                         @error('type')
@@ -93,7 +93,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="file_source">
-                            File Source <span class="req">*</span>
+                            {{ __('label.file_source') }} <span class="req">*</span>
                         </label>
                         <input id="file_source" name="file_source" class="input @error('file_source') is-invalid @enderror" type="text" placeholder="Enter File Source" value="{{ old('file_source') }}" required>
                         @error('file_source')
@@ -102,7 +102,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="is_external_storage">
-                            Is External Storage <span class="req">*</span>
+                            {{ __('label.is_external_storage') }} <span class="req">*</span>
                         </label>
                         <input id="is_external_storage" name="is_external_storage" class="input @error('is_external_storage') is-invalid @enderror" type="text" placeholder="Enter Is External Storage" value="{{ old('is_external_storage') }}" required>
                         @error('is_external_storage')
@@ -111,7 +111,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="is_temporary">
-                            Is Temporary <span class="req">*</span>
+                            {{ __('label.is_temporary') }} <span class="req">*</span>
                         </label>
                         <input id="is_temporary" name="is_temporary" class="input @error('is_temporary') is-invalid @enderror" type="text" placeholder="Enter Is Temporary" value="{{ old('is_temporary') }}" required>
                         @error('is_temporary')

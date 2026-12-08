@@ -9,12 +9,7 @@ use Illuminate\Support\Facades\Validator;
 
 class ModuleController extends BaseController
 {
-    protected ModuleService $moduleService;
-
-    public function __construct(ModuleService $moduleService)
-    {
-        $this->moduleService = $moduleService;
-    }
+    public function __construct(protected ModuleService $moduleService) {}
 
     public function index(): JsonResponse
     {

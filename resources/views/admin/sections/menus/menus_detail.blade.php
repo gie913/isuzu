@@ -5,6 +5,41 @@
 ])
 
 @section('css')
+<style>
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.detail-label {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--t-muted, #64748b);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+.detail-value {
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--t-base, #1e293b);
+    line-height: 1.5;
+    word-break: break-word;
+}
+.detail-value--empty {
+    color: var(--t-light, #94a3b8);
+    font-style: italic;
+    font-weight: 400;
+}
+.detail-value--text {
+    line-height: 1.6;
+    white-space: pre-wrap;
+    background: var(--bg-hover, #f8fafc);
+    border: 1px solid var(--border-soft, #eef1f5);
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-weight: 400;
+}
+</style>
 @endsection
 
 @section('content')
@@ -39,77 +74,95 @@
             </div>
 
             <div class="form-grid">
-                <div class="field">
-                    <label class="field-label">Code</label>
-                    <input class="input" type="text" value="{{ $item->code }}" readonly disabled>
+                <div class="field detail-item">
+                    <div class="detail-label">Code</div>
+                    <div class="detail-value {{ empty($item->code) ? 'detail-value--empty' : '' }}">
+                        {{ $item->code ?: '-' }}
+                    </div>
                 </div>
-                <div class="field">
-                    <label class="field-label">Name</label>
-                    <input class="input" type="text" value="{{ $item->name }}" readonly disabled>
+                <div class="field detail-item">
+                    <div class="detail-label">Name</div>
+                    <div class="detail-value {{ empty($item->name) ? 'detail-value--empty' : '' }}">
+                        {{ $item->name ?: '-' }}
+                    </div>
                 </div>
-                <div class="field">
-                    <label class="field-label">Redirect To</label>
-                    <input class="input" type="text" value="{{ $item->redirect_to }}" readonly disabled>
+                <div class="field detail-item">
+                    <div class="detail-label">Redirect To</div>
+                    <div class="detail-value {{ empty($item->redirect_to) ? 'detail-value--empty' : '' }}">
+                        {{ $item->redirect_to ?: '-' }}
+                    </div>
                 </div>
-                <div class="field">
-                    <label class="field-label">Type</label>
-                    <input class="input" type="text" value="{{ $item->type }}" readonly disabled>
+                <div class="field detail-item">
+                    <div class="detail-label">Type</div>
+                    <div class="detail-value {{ empty($item->type) ? 'detail-value--empty' : '' }}">
+                        {{ $item->type ?: '-' }}
+                    </div>
                 </div>
-                <div class="field">
-                    <label class="field-label">Category</label>
-                    <input class="input" type="text" value="{{ $item->category }}" readonly disabled>
+                <div class="field detail-item">
+                    <div class="detail-label">Category</div>
+                    <div class="detail-value {{ empty($item->category) ? 'detail-value--empty' : '' }}">
+                        {{ $item->category ?: '-' }}
+                    </div>
                 </div>
-                <div class="field">
-                    <label class="field-label">T Page Id</label>
-                    <input class="input" type="text" value="{{ $item->t_page_id }}" readonly disabled>
+                <div class="field detail-item">
+                    <div class="detail-label">Sort Number</div>
+                    <div class="detail-value {{ empty($item->sort_number) ? 'detail-value--empty' : '' }}">
+                        {{ $item->sort_number ?: '-' }}
+                    </div>
                 </div>
-                <div class="field">
-                    <label class="field-label">Sort Number</label>
-                    <input class="input" type="text" value="{{ $item->sort_number }}" readonly disabled>
+                <div class="field detail-item">
+                    <div class="detail-label">Is Submenu</div>
+                    <div class="detail-value">
+                        @if($item->is_submenu)
+                            <span class="badge success dot">Yes / Active</span>
+                        @else
+                            <span class="badge dot" style="color:var(--t-muted, #94a3b8);">No / Inactive</span>
+                        @endif
+                    </div>
                 </div>
-                <div class="field">
-                    <label class="field-label">Is Devider</label>
-                    <input class="input" type="text" value="{{ $item->is_devider }}" readonly disabled>
+                <div class="field detail-item">
+                    <div class="detail-label">Submenu From Id</div>
+                    <div class="detail-value {{ empty($item->submenu_from_id) ? 'detail-value--empty' : '' }}">
+                        {{ $item->submenu_from_id ?: '-' }}
+                    </div>
                 </div>
-                <div class="field">
-                    <label class="field-label">Is Submenu</label>
-                    <input class="input" type="text" value="{{ $item->is_submenu }}" readonly disabled>
+                <div class="field detail-item">
+                    <div class="detail-label">Icon</div>
+                    <div class="detail-value {{ empty($item->icon) ? 'detail-value--empty' : '' }}">
+                        {{ $item->icon ?: '-' }}
+                    </div>
                 </div>
-                <div class="field">
-                    <label class="field-label">Submenu From Id</label>
-                    <input class="input" type="text" value="{{ $item->submenu_from_id }}" readonly disabled>
+                <div class="field detail-item">
+                    <div class="detail-label">Submenu Level</div>
+                    <div class="detail-value {{ empty($item->submenu_level) ? 'detail-value--empty' : '' }}">
+                        {{ $item->submenu_level ?: '-' }}
+                    </div>
                 </div>
-                <div class="field">
-                    <label class="field-label">Icon</label>
-                    <input class="input" type="text" value="{{ $item->icon }}" readonly disabled>
+                <div class="field detail-item">
+                    <div class="detail-label">Text</div>
+                    <div class="detail-value {{ empty($item->text) ? 'detail-value--empty' : '' }}">
+                        {{ $item->text ?: '-' }}
+                    </div>
                 </div>
-                <div class="field">
-                    <label class="field-label">Submenu Level</label>
-                    <input class="input" type="text" value="{{ $item->submenu_level }}" readonly disabled>
+                <div class="field detail-item">
+                    <div class="detail-label">Is Published</div>
+                    <div class="detail-value">
+                        @if($item->is_published)
+                            <span class="badge success dot">Yes / Active</span>
+                        @else
+                            <span class="badge dot" style="color:var(--t-muted, #94a3b8);">No / Inactive</span>
+                        @endif
+                    </div>
                 </div>
-                <div class="field">
-                    <label class="field-label">Text</label>
-                    <input class="input" type="text" value="{{ $item->text }}" readonly disabled>
-                </div>
-                <div class="field">
-                    <label class="field-label">Text Lang Eng</label>
-                    <input class="input" type="text" value="{{ $item->text_lang_eng }}" readonly disabled>
-                </div>
-                <div class="field">
-                    <label class="field-label">Text Lang Ina</label>
-                    <input class="input" type="text" value="{{ $item->text_lang_ina }}" readonly disabled>
-                </div>
-                <div class="field">
-                    <label class="field-label">Slug</label>
-                    <input class="input" type="text" value="{{ $item->slug }}" readonly disabled>
-                </div>
-                <div class="field">
-                    <label class="field-label">Is Published</label>
-                    <input class="input" type="text" value="{{ $item->is_published }}" readonly disabled>
-                </div>
-                <div class="field">
-                    <label class="field-label">Is Footer</label>
-                    <input class="input" type="text" value="{{ $item->is_footer }}" readonly disabled>
+                <div class="field detail-item">
+                    <div class="detail-label">Is Footer</div>
+                    <div class="detail-value">
+                        @if($item->is_footer)
+                            <span class="badge success dot">Yes / Active</span>
+                        @else
+                            <span class="badge dot" style="color:var(--t-muted, #94a3b8);">No / Inactive</span>
+                        @endif
+                    </div>
                 </div>
 
                 <!-- Audit & System Meta Separator -->
@@ -119,24 +172,32 @@
                     </div>
                 </div>
 
-                <div class="field">
-                    <label class="field-label">{{ __('label.created_at') }}</label>
-                    <input class="input" type="text" value="{{ $item->created_at ? $item->created_at->format('Y-m-d H:i:s') : '-' }}" readonly disabled>
+                <div class="field detail-item">
+                    <div class="detail-label">{{ __('label.created_at') }}</div>
+                    <div class="detail-value">
+                        {{ $item->created_at ? $item->created_at->format('Y-m-d H:i:s') : '-' }}
+                    </div>
                 </div>
 
-                <div class="field">
-                    <label class="field-label">Created By</label>
-                    <input class="input" type="text" value="{{ $item->creator ? ($item->creator->name . ($item->creator->username ? ' (@' . $item->creator->username . ')' : '')) : ($item->created_by ?? '-') }}" readonly disabled>
+                <div class="field detail-item">
+                    <div class="detail-label">Created By</div>
+                    <div class="detail-value">
+                        {{ $item->creator ? ($item->creator->name . ($item->creator->username ? ' (@' . $item->creator->username . ')' : '')) : ($item->created_by ?? '-') }}
+                    </div>
                 </div>
 
-                <div class="field">
-                    <label class="field-label">Updated At</label>
-                    <input class="input" type="text" value="{{ $item->updated_at ? $item->updated_at->format('Y-m-d H:i:s') : '-' }}" readonly disabled>
+                <div class="field detail-item">
+                    <div class="detail-label">Updated At</div>
+                    <div class="detail-value">
+                        {{ $item->updated_at ? $item->updated_at->format('Y-m-d H:i:s') : '-' }}
+                    </div>
                 </div>
 
-                <div class="field">
-                    <label class="field-label">Updated By</label>
-                    <input class="input" type="text" value="{{ $item->updater ? ($item->updater->name . ($item->updater->username ? ' (@' . $item->updater->username . ')' : '')) : ($item->updated_by ?? '-') }}" readonly disabled>
+                <div class="field detail-item">
+                    <div class="detail-label">Updated By</div>
+                    <div class="detail-value">
+                        {{ $item->updater ? ($item->updater->name . ($item->updater->username ? ' (@' . $item->updater->username . ')' : '')) : ($item->updated_by ?? '-') }}
+                    </div>
                 </div>
             </div>
 

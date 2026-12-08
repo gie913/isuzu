@@ -79,9 +79,9 @@
 <main class="content">
     <section class="hero">
         <div class="hero-text">
-            <span class="eyebrow">Workspace · Management</span>
+            <span class="eyebrow">{{ __('label.workspace') }} · {{ __('label.management') }}</span>
             <h1 class="hero-title">Banners</h1>
-            <p class="hero-sub">Manage and browse Banners records.</p>
+            <p class="hero-sub">{{ __('label.manage_and_browse_records', ['module' => __('label.banner')]) }}</p>
         </div>
         <div class="hero-actions">
             <a href="{{ route('admin.banners.list') }}" class="btn btn--ghost">

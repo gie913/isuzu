@@ -9,12 +9,7 @@ use Illuminate\Support\Facades\Validator;
 
 class TestimonialController extends BaseController
 {
-    protected TestimonialService $testimonialService;
-
-    public function __construct(TestimonialService $testimonialService)
-    {
-        $this->testimonialService = $testimonialService;
-    }
+    public function __construct(protected TestimonialService $testimonialService) {}
 
     public function index(): JsonResponse
     {

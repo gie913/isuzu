@@ -13,7 +13,7 @@
         <div class="hero-text">
             <span class="eyebrow">Workspace · General Datas</span>
             <h1 class="hero-title">Edit General Data</h1>
-            <p class="hero-sub">Update record details for <strong>{{ $item->name ?? 'Record' }}</strong>.</p>
+            <p class="hero-sub">{!! __('label.update_record_details_for', ['name' => e($item->name ?? __('label.record'))]) !!}</p>
         </div>
         <div class="hero-actions">
             {{ btn_update(null, 'editForm') }}
@@ -38,7 +38,7 @@
         <section class="col-12 card">
             <div class="card-head">
                 <div class="card-title-wrap">
-                    <span class="eyebrow">Information</span>
+                    <span class="eyebrow">{{ __('label.information') }}</span>
                     <h2 class="card-title">Edit General Data</h2>
                 </div>
                 <span class="badge {{ $item->is_active ? 'success dot' : 'dot' }}">
@@ -52,7 +52,7 @@
                 <div class="form-grid">
                     <div class="field">
                         <label class="field-label" for="group_">
-                            Group <span class="req">*</span>
+                            {{ __('label.group') }} <span class="req">*</span>
                         </label>
                         <input id="group_" name="group_" class="input @error('group_') is-invalid @enderror" type="text" value="{{ old('group_', $item->group_) }}" required>
                         @error('group_')
@@ -61,7 +61,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="code">
-                            Code <span class="req">*</span>
+                            {{ __('label.code') }} <span class="req">*</span>
                         </label>
                         <input id="code" name="code" class="input @error('code') is-invalid @enderror" type="text" value="{{ old('code', $item->code) }}" required>
                         @error('code')
@@ -70,7 +70,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="sort_number">
-                            Sort Number <span class="req">*</span>
+                            {{ __('label.sort_number') }} <span class="req">*</span>
                         </label>
                         <input id="sort_number" name="sort_number" class="input @error('sort_number') is-invalid @enderror" type="text" value="{{ old('sort_number', $item->sort_number) }}" required>
                         @error('sort_number')
@@ -79,7 +79,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="list_data">
-                            List Data <span class="req">*</span>
+                            {{ __('label.list_data') }} <span class="req">*</span>
                         </label>
                         <input id="list_data" name="list_data" class="input @error('list_data') is-invalid @enderror" type="text" value="{{ old('list_data', $item->list_data) }}" required>
                         @error('list_data')
@@ -87,7 +87,7 @@
                         @enderror
                     </div>
                     <div class="field span-2">
-                        <label class="field-label" for="description">Description</label>
+                        <label class="field-label" for="description">{{ __('label.description') }}</label>
                         <textarea id="description" name="description" class="textarea @error('description') is-invalid @enderror">{{ old('description', $item->description) }}</textarea>
                         @error('description')
                             <div class="field-error">{{ $message }}</div>

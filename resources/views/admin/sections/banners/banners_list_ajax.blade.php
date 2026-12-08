@@ -79,9 +79,9 @@
 <main class="content">
     <section class="hero">
         <div class="hero-text">
-            <span class="eyebrow">Workspace · Server-Side DataTable</span>
+            <span class="eyebrow">{{ __('label.workspace') }} · {{ __('label.server_side_datatable') }}</span>
             <h1 class="hero-title">Banners <span class="badge solid primary" style="font-size:12px;vertical-align:middle;margin-left:8px;">AJAX</span></h1>
-            <p class="hero-sub">Dynamic server-side pagination, search, and sorting powered by asynchronous JSON API.</p>
+            <p class="hero-sub">{{ __('label.server_side_datatable_desc') }}</p>
         </div>
         <div class="hero-actions">
             <a href="{{ route('admin.banners.index') }}" class="btn btn--ghost">
@@ -147,7 +147,7 @@
                             <th class="is-sortable" data-sort="description" style="cursor:pointer;">
                                 Description <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
                             </th>
-                            <th>Image Large</th>
+                            <th>{{ __('label.image_large') }}</th>
                             <th class="is-sortable" data-sort="image_small" style="cursor:pointer;">
                                 Image Small <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
                             </th>

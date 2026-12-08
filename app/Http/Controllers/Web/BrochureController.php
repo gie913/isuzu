@@ -13,12 +13,7 @@ use Illuminate\View\View;
 
 class BrochureController extends Controller
 {
-    protected BrochureService $brochureService;
-
-    public function __construct(BrochureService $brochureService)
-    {
-        $this->brochureService = $brochureService;
-    }
+    public function __construct(protected BrochureService $brochureService) {}
 
     /**
      * Display client-side datatable list view.
@@ -38,7 +33,7 @@ class BrochureController extends Controller
             'moduleCode'  => $this->brochureService->findModuleCode(),
             'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->brochureService->findModuleCode()),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Brosurs', 'url' => route('admin.brochures.index')],
             ],
         ]);
@@ -60,9 +55,9 @@ class BrochureController extends Controller
             'moduleCode'  => $this->brochureService->findModuleCode(),
             'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->brochureService->findModuleCode()),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Brosurs', 'url' => route('admin.brochures.index')],
-                ['name' => 'Server-Side List', 'url' => route('admin.brochures.list')],
+                ['name' => __('label.server_side_list'), 'url' => route('admin.brochures.list')],
             ],
             'ajaxEndpoint' => route('admin.brochures.list.data'),
         ]);
@@ -123,7 +118,7 @@ class BrochureController extends Controller
 
             $actionsParts = [];
             if (!empty($access->can_read)) {
-                $actionsParts[] = btn_detail(route('admin.brochures.show', $item->id), 'View details');
+                $actionsParts[] = btn_detail(route('admin.brochures.show', $item->id), __('label.view_details'));
             }
             if (!empty($access->can_update)) {
                 $actionsParts[] = btn_edit(route('admin.brochures.edit', $item->id), 'Edit Brosur');
@@ -185,7 +180,7 @@ class BrochureController extends Controller
         return view('admin.sections.brochures.brochures_add', [
             'moduleName'  => $this->brochureService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Brosurs', 'url' => route('admin.brochures.index')],
                 ['name' => 'Add Brosur', 'url' => route('admin.brochures.add')],
             ],
@@ -207,7 +202,7 @@ class BrochureController extends Controller
             'item'        => $res['data'],
             'moduleName'  => $this->brochureService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Brosurs', 'url' => route('admin.brochures.index')],
                 ['name' => 'Brosur Details', 'url' => route('admin.brochures.show', $id)],
             ],
@@ -229,7 +224,7 @@ class BrochureController extends Controller
             'item'        => $res['data'],
             'moduleName'  => $this->brochureService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Brosurs', 'url' => route('admin.brochures.index')],
                 ['name' => 'Edit Brosur', 'url' => route('admin.brochures.edit', $id)],
             ],

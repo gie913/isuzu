@@ -89,7 +89,7 @@
         <div class="hero-text">
             <span class="eyebrow">Workspace · Base Setups</span>
             <h1 class="hero-title">Add Base Setup</h1>
-            <p class="hero-sub">Create a new record in Base Setups.</p>
+            <p class="hero-sub">{{ __('label.create_new_record_in', ['module' => __('label.base_setup')]) }}</p>
         </div>
         <div class="hero-actions">
             {{ btn_save(null, 'addForm') }}
@@ -114,7 +114,7 @@
         <section class="col-12 card">
             <div class="card-head">
                 <div class="card-title-wrap">
-                    <span class="eyebrow">Information</span>
+                    <span class="eyebrow">{{ __('label.information') }}</span>
                     <h2 class="card-title">Base Setup details</h2>
                 </div>
             </div>
@@ -124,7 +124,7 @@
                 <div class="form-grid">
                     <div class="field">
                         <label class="field-label" for="title">
-                            Title
+                            {{ __('label.title') }}
                         </label>
                         <input id="title" name="title" class="input @error('title') is-invalid @enderror" type="text" placeholder="Enter Title" value="{{ old('title') }}">
                         @error('title')
@@ -133,7 +133,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="meta_description">
-                            Meta Description
+                            {{ __('label.meta_description') }}
                         </label>
                         <input id="meta_description" name="meta_description" class="input @error('meta_description') is-invalid @enderror" type="text" placeholder="Enter Meta Description" value="{{ old('meta_description') }}">
                         @error('meta_description')
@@ -142,7 +142,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="meta_keyword">
-                            Meta Keyword
+                            {{ __('label.meta_keyword') }}
                         </label>
                         <input id="meta_keyword" name="meta_keyword" class="input @error('meta_keyword') is-invalid @enderror" type="text" placeholder="Enter Meta Keyword" value="{{ old('meta_keyword') }}">
                         @error('meta_keyword')
@@ -151,7 +151,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="long_description">
-                            Long Description
+                            {{ __('label.long_description') }}
                         </label>
                         <input id="long_description" name="long_description" class="input @error('long_description') is-invalid @enderror" type="text" placeholder="Enter Long Description" value="{{ old('long_description') }}">
                         @error('long_description')
@@ -160,7 +160,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="using_dual_lang">
-                            Using Dual Lang
+                            {{ __('label.using_dual_lang') }}
                         </label>
                         <div>
                             <input type="hidden" name="using_dual_lang" value="0">
@@ -176,7 +176,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="default_lang">
-                            Default Lang
+                            {{ __('label.default_lang') }}
                         </label>
                         <select id="default_lang" name="default_lang" class="select @error('default_lang') is-invalid @enderror">
                             <option value="en" {{ old('default_lang', 'en') == 'en' ? 'selected' : '' }}>English (en)</option>
@@ -195,7 +195,7 @@
                             <!-- Primary Image -->
                             <div class="field">
                                 <label class="field-label" for="file_primary_image_src">
-                                    Primary Image Src
+                                    {{ __('label.primary_image_src') }}
                                 </label>
                                 <div class="input-icon">
                                     <span class="ico">
@@ -209,8 +209,8 @@
                                         <div class="upload-preview-card" style="display:inline-flex; align-items:center; gap:12px; background:var(--bg-sub, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px; padding:8px 12px; margin-top:8px;">
                                             <img src="{{ Str::startsWith(old('primary_image_src'), 'http') ? old('primary_image_src') : asset(old('primary_image_src')) }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0);">
                                             <div style="font-size:12px; line-height:1.4;">
-                                                <div style="font-weight:600; color:var(--success, #10b981);">Image Ready</div>
-                                                <a href="{{ Str::startsWith(old('primary_image_src'), 'http') ? old('primary_image_src') : asset(old('primary_image_src')) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                                <div style="font-weight:600; color:var(--success, #10b981);">{{ __('label.image_ready') }}</div>
+                                                <a href="{{ Str::startsWith(old('primary_image_src'), 'http') ? old('primary_image_src') : asset(old('primary_image_src')) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">{{ __('label.view_full_image') }}</a>
                                             </div>
                                         </div>
                                     @endif
@@ -223,7 +223,7 @@
                             <!-- Secondary Image -->
                             <div class="field">
                                 <label class="field-label" for="file_secondary_image_src">
-                                    Secondary Image Src
+                                    {{ __('label.secondary_image_src') }}
                                 </label>
                                 <div class="input-icon">
                                     <span class="ico">
@@ -237,8 +237,8 @@
                                         <div class="upload-preview-card" style="display:inline-flex; align-items:center; gap:12px; background:var(--bg-sub, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px; padding:8px 12px; margin-top:8px;">
                                             <img src="{{ Str::startsWith(old('secondary_image_src'), 'http') ? old('secondary_image_src') : asset(old('secondary_image_src')) }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0);">
                                             <div style="font-size:12px; line-height:1.4;">
-                                                <div style="font-weight:600; color:var(--success, #10b981);">Image Ready</div>
-                                                <a href="{{ Str::startsWith(old('secondary_image_src'), 'http') ? old('secondary_image_src') : asset(old('secondary_image_src')) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                                <div style="font-weight:600; color:var(--success, #10b981);">{{ __('label.image_ready') }}</div>
+                                                <a href="{{ Str::startsWith(old('secondary_image_src'), 'http') ? old('secondary_image_src') : asset(old('secondary_image_src')) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">{{ __('label.view_full_image') }}</a>
                                             </div>
                                         </div>
                                     @endif
@@ -251,7 +251,7 @@
                             <!-- Alternative Image -->
                             <div class="field">
                                 <label class="field-label" for="file_alternative_image_src">
-                                    Alternative Image Src
+                                    {{ __('label.alternative_image_src') }}
                                 </label>
                                 <div class="input-icon">
                                     <span class="ico">
@@ -265,8 +265,8 @@
                                         <div class="upload-preview-card" style="display:inline-flex; align-items:center; gap:12px; background:var(--bg-sub, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px; padding:8px 12px; margin-top:8px;">
                                             <img src="{{ Str::startsWith(old('alternative_image_src'), 'http') ? old('alternative_image_src') : asset(old('alternative_image_src')) }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0);">
                                             <div style="font-size:12px; line-height:1.4;">
-                                                <div style="font-weight:600; color:var(--success, #10b981);">Image Ready</div>
-                                                <a href="{{ Str::startsWith(old('alternative_image_src'), 'http') ? old('alternative_image_src') : asset(old('alternative_image_src')) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                                <div style="font-weight:600; color:var(--success, #10b981);">{{ __('label.image_ready') }}</div>
+                                                <a href="{{ Str::startsWith(old('alternative_image_src'), 'http') ? old('alternative_image_src') : asset(old('alternative_image_src')) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">{{ __('label.view_full_image') }}</a>
                                             </div>
                                         </div>
                                     @endif
@@ -279,7 +279,7 @@
                             <!-- Alternative1 Image -->
                             <div class="field">
                                 <label class="field-label" for="file_alternative1_image_src">
-                                    Alternative1 Image Src
+                                    {{ __('label.alternative1_image_src') }}
                                 </label>
                                 <div class="input-icon">
                                     <span class="ico">
@@ -293,8 +293,8 @@
                                         <div class="upload-preview-card" style="display:inline-flex; align-items:center; gap:12px; background:var(--bg-sub, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px; padding:8px 12px; margin-top:8px;">
                                             <img src="{{ Str::startsWith(old('alternative1_image_src'), 'http') ? old('alternative1_image_src') : asset(old('alternative1_image_src')) }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0);">
                                             <div style="font-size:12px; line-height:1.4;">
-                                                <div style="font-weight:600; color:var(--success, #10b981);">Image Ready</div>
-                                                <a href="{{ Str::startsWith(old('alternative1_image_src'), 'http') ? old('alternative1_image_src') : asset(old('alternative1_image_src')) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                                <div style="font-weight:600; color:var(--success, #10b981);">{{ __('label.image_ready') }}</div>
+                                                <a href="{{ Str::startsWith(old('alternative1_image_src'), 'http') ? old('alternative1_image_src') : asset(old('alternative1_image_src')) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">{{ __('label.view_full_image') }}</a>
                                             </div>
                                         </div>
                                     @endif
@@ -307,7 +307,7 @@
                             <!-- Alternative2 Image -->
                             <div class="field">
                                 <label class="field-label" for="file_alternative2_image_src">
-                                    Alternative2 Image Src
+                                    {{ __('label.alternative2_image_src') }}
                                 </label>
                                 <div class="input-icon">
                                     <span class="ico">
@@ -321,8 +321,8 @@
                                         <div class="upload-preview-card" style="display:inline-flex; align-items:center; gap:12px; background:var(--bg-sub, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px; padding:8px 12px; margin-top:8px;">
                                             <img src="{{ Str::startsWith(old('alternative2_image_src'), 'http') ? old('alternative2_image_src') : asset(old('alternative2_image_src')) }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0);">
                                             <div style="font-size:12px; line-height:1.4;">
-                                                <div style="font-weight:600; color:var(--success, #10b981);">Image Ready</div>
-                                                <a href="{{ Str::startsWith(old('alternative2_image_src'), 'http') ? old('alternative2_image_src') : asset(old('alternative2_image_src')) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                                <div style="font-weight:600; color:var(--success, #10b981);">{{ __('label.image_ready') }}</div>
+                                                <a href="{{ Str::startsWith(old('alternative2_image_src'), 'http') ? old('alternative2_image_src') : asset(old('alternative2_image_src')) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">{{ __('label.view_full_image') }}</a>
                                             </div>
                                         </div>
                                     @endif
@@ -335,7 +335,7 @@
                             <!-- X Icon -->
                             <div class="field">
                                 <label class="field-label" for="file_x_icon_src">
-                                    X Icon Src
+                                    {{ __('label.x_icon_src') }}
                                 </label>
                                 <div class="input-icon">
                                     <span class="ico">
@@ -349,8 +349,8 @@
                                         <div class="upload-preview-card" style="display:inline-flex; align-items:center; gap:12px; background:var(--bg-sub, #f8fafc); border:1px solid var(--border, #e2e8f0); border-radius:8px; padding:8px 12px; margin-top:8px;">
                                             <img src="{{ Str::startsWith(old('x_icon_src'), 'http') ? old('x_icon_src') : asset(old('x_icon_src')) }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0);">
                                             <div style="font-size:12px; line-height:1.4;">
-                                                <div style="font-weight:600; color:var(--success, #10b981);">Image Ready</div>
-                                                <a href="{{ Str::startsWith(old('x_icon_src'), 'http') ? old('x_icon_src') : asset(old('x_icon_src')) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                                <div style="font-weight:600; color:var(--success, #10b981);">{{ __('label.image_ready') }}</div>
+                                                <a href="{{ Str::startsWith(old('x_icon_src'), 'http') ? old('x_icon_src') : asset(old('x_icon_src')) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">{{ __('label.view_full_image') }}</a>
                                             </div>
                                         </div>
                                     @endif
@@ -363,7 +363,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="author">
-                            Author
+                            {{ __('label.author') }}
                         </label>
                         <input id="author" name="author" class="input @error('author') is-invalid @enderror" type="text" placeholder="Enter Author" value="{{ old('author') }}">
                         @error('author')
@@ -377,21 +377,21 @@
                         </div>
                         <div class="form-grid">
                             <div class="field span-2">
-                                <label class="field-label" for="address_text">Street Address</label>
+                                <label class="field-label" for="address_text">{{ __('label.street_address') }}</label>
                                 <input id="address_text" name="address[address]" class="input @error('address.address') is-invalid @enderror" type="text" placeholder="Enter Full Address" value="{{ old('address.address') }}">
                                 @error('address.address')
                                     <div class="field-error">{{ $message }}</div>
                                 @enderror
                             </div>
                             <div class="field">
-                                <label class="field-label" for="address_gps_lng">GPS Longitude</label>
+                                <label class="field-label" for="address_gps_lng">{{ __('label.gps_longitude') }}</label>
                                 <input id="address_gps_lng" name="address[gps_lng]" class="input @error('address.gps_lng') is-invalid @enderror" type="text" placeholder="e.g. 106.8456" value="{{ old('address.gps_lng') }}">
                                 @error('address.gps_lng')
                                     <div class="field-error">{{ $message }}</div>
                                 @enderror
                             </div>
                             <div class="field">
-                                <label class="field-label" for="address_gps_lat">GPS Latitude</label>
+                                <label class="field-label" for="address_gps_lat">{{ __('label.gps_latitude') }}</label>
                                 <input id="address_gps_lat" name="address[gps_lat]" class="input @error('address.gps_lat') is-invalid @enderror" type="text" placeholder="e.g. -6.2088" value="{{ old('address.gps_lat') }}">
                                 @error('address.gps_lat')
                                     <div class="field-error">{{ $message }}</div>
@@ -407,28 +407,28 @@
                         </div>
                         <div class="form-grid">
                             <div class="field">
-                                <label class="field-label" for="contact_phone">Phone</label>
+                                <label class="field-label" for="contact_phone">{{ __('label.phone') }}</label>
                                 <input id="contact_phone" name="contact[phone]" class="input @error('contact.phone') is-invalid @enderror" type="text" placeholder="Enter Phone Number" value="{{ old('contact.phone') }}">
                                 @error('contact.phone')
                                     <div class="field-error">{{ $message }}</div>
                                 @enderror
                             </div>
                             <div class="field">
-                                <label class="field-label" for="contact_whatsapp">WhatsApp</label>
+                                <label class="field-label" for="contact_whatsapp">{{ __('label.whatsapp') }}</label>
                                 <input id="contact_whatsapp" name="contact[whatsapp]" class="input @error('contact.whatsapp') is-invalid @enderror" type="text" placeholder="Enter WhatsApp Number" value="{{ old('contact.whatsapp') }}">
                                 @error('contact.whatsapp')
                                     <div class="field-error">{{ $message }}</div>
                                 @enderror
                             </div>
                             <div class="field">
-                                <label class="field-label" for="contact_email">Email</label>
+                                <label class="field-label" for="contact_email">{{ __('label.email') }}</label>
                                 <input id="contact_email" name="contact[email]" class="input @error('contact.email') is-invalid @enderror" type="email" placeholder="Enter Contact Email" value="{{ old('contact.email') }}">
                                 @error('contact.email')
                                     <div class="field-error">{{ $message }}</div>
                                 @enderror
                             </div>
                             <div class="field">
-                                <label class="field-label" for="contact_pic">Person in Charge (PIC)</label>
+                                <label class="field-label" for="contact_pic">{{ __('label.person_in_charge') }}</label>
                                 <input id="contact_pic" name="contact[pic]" class="input @error('contact.pic') is-invalid @enderror" type="text" placeholder="Enter PIC Name" value="{{ old('contact.pic') }}">
                                 @error('contact.pic')
                                     <div class="field-error">{{ $message }}</div>
@@ -438,7 +438,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="dashboard_theme_config">
-                            Dashboard Theme Config
+                            {{ __('label.dashboard_theme_config') }}
                         </label>
                         <input id="dashboard_theme_config" name="dashboard_theme_config" class="input @error('dashboard_theme_config') is-invalid @enderror" type="text" placeholder="Enter Dashboard Theme Config" value="{{ old('dashboard_theme_config') }}">
                         @error('dashboard_theme_config')
@@ -447,7 +447,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="asset_version">
-                            Asset Version
+                            {{ __('label.asset_version') }}
                         </label>
                         <input id="asset_version" name="asset_version" class="input @error('asset_version') is-invalid @enderror" type="text" placeholder="Enter Asset Version" value="{{ old('asset_version') }}">
                         @error('asset_version')
@@ -456,7 +456,7 @@
                     </div>
                     <div class="field code-editor-box">
                         <label class="field-label" for="additional_scripts">
-                            Additional Scripts
+                            {{ __('label.additional_scripts') }}
                         </label>
                         <div id="ace_editor"></div>
                         <textarea id="additional_scripts" name="additional_scripts" style="display:none;">{{ old('additional_scripts') }}</textarea>

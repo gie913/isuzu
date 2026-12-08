@@ -13,12 +13,7 @@ use Illuminate\View\View;
 
 class ClientController extends Controller
 {
-    protected ClientService $clientService;
-
-    public function __construct(ClientService $clientService)
-    {
-        $this->clientService = $clientService;
-    }
+    public function __construct(protected ClientService $clientService) {}
 
     /**
      * Display client-side datatable list view.
@@ -38,7 +33,7 @@ class ClientController extends Controller
             'moduleCode'  => $this->clientService->findModuleCode(),
             'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->clientService->findModuleCode()),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Clients', 'url' => route('admin.clients.index')],
             ],
         ]);
@@ -60,9 +55,9 @@ class ClientController extends Controller
             'moduleCode'  => $this->clientService->findModuleCode(),
             'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->clientService->findModuleCode()),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Clients', 'url' => route('admin.clients.index')],
-                ['name' => 'Server-Side List', 'url' => route('admin.clients.list')],
+                ['name' => __('label.server_side_list'), 'url' => route('admin.clients.list')],
             ],
             'ajaxEndpoint' => route('admin.clients.list.data'),
         ]);
@@ -127,7 +122,7 @@ class ClientController extends Controller
 
             $actionsParts = [];
             if (!empty($access->can_read)) {
-                $actionsParts[] = btn_detail(route('admin.clients.show', $item->id), 'View details');
+                $actionsParts[] = btn_detail(route('admin.clients.show', $item->id), __('label.view_details'));
             }
             if (!empty($access->can_update)) {
                 $actionsParts[] = btn_edit(route('admin.clients.edit', $item->id), 'Edit Client');
@@ -187,7 +182,7 @@ class ClientController extends Controller
         return view('admin.sections.clients.clients_add', [
             'moduleName'  => $this->clientService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Clients', 'url' => route('admin.clients.index')],
                 ['name' => 'Add Client', 'url' => route('admin.clients.add')],
             ],
@@ -209,7 +204,7 @@ class ClientController extends Controller
             'item'        => $res['data'],
             'moduleName'  => $this->clientService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Clients', 'url' => route('admin.clients.index')],
                 ['name' => 'Client Details', 'url' => route('admin.clients.show', $id)],
             ],
@@ -231,7 +226,7 @@ class ClientController extends Controller
             'item'        => $res['data'],
             'moduleName'  => $this->clientService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Clients', 'url' => route('admin.clients.index')],
                 ['name' => 'Edit Client', 'url' => route('admin.clients.edit', $id)],
             ],

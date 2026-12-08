@@ -13,12 +13,7 @@ use Illuminate\View\View;
 
 class BannerController extends Controller
 {
-    protected BannerService $bannerService;
-
-    public function __construct(BannerService $bannerService)
-    {
-        $this->bannerService = $bannerService;
-    }
+    public function __construct(protected BannerService $bannerService) {}
 
     /**
      * Display client-side datatable list view.
@@ -38,7 +33,7 @@ class BannerController extends Controller
             'moduleCode'  => $this->bannerService->findModuleCode(),
             'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->bannerService->findModuleCode()),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Banners', 'url' => route('admin.banners.index')],
             ],
         ]);
@@ -60,9 +55,9 @@ class BannerController extends Controller
             'moduleCode'  => $this->bannerService->findModuleCode(),
             'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->bannerService->findModuleCode()),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Banners', 'url' => route('admin.banners.index')],
-                ['name' => 'Server-Side List', 'url' => route('admin.banners.list')],
+                ['name' => __('label.server_side_list'), 'url' => route('admin.banners.list')],
             ],
             'ajaxEndpoint' => route('admin.banners.list.data'),
         ]);
@@ -127,7 +122,7 @@ class BannerController extends Controller
 
             $actionsParts = [];
             if (!empty($access->can_read)) {
-                $actionsParts[] = btn_detail(route('admin.banners.show', $item->id), 'View details');
+                $actionsParts[] = btn_detail(route('admin.banners.show', $item->id), __('label.view_details'));
             }
             if (!empty($access->can_update)) {
                 $actionsParts[] = btn_edit(route('admin.banners.edit', $item->id), 'Edit Banner');
@@ -193,7 +188,7 @@ class BannerController extends Controller
         return view('admin.sections.banners.banners_add', [
             'moduleName'  => $this->bannerService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Banners', 'url' => route('admin.banners.index')],
                 ['name' => 'Add Banner', 'url' => route('admin.banners.add')],
             ],
@@ -215,7 +210,7 @@ class BannerController extends Controller
             'item'        => $res['data'],
             'moduleName'  => $this->bannerService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Banners', 'url' => route('admin.banners.index')],
                 ['name' => 'Banner Details', 'url' => route('admin.banners.show', $id)],
             ],
@@ -237,7 +232,7 @@ class BannerController extends Controller
             'item'        => $res['data'],
             'moduleName'  => $this->bannerService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Banners', 'url' => route('admin.banners.index')],
                 ['name' => 'Edit Banner', 'url' => route('admin.banners.edit', $id)],
             ],

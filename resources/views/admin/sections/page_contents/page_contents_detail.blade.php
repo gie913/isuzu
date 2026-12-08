@@ -48,7 +48,7 @@
         <div class="hero-text">
             <span class="eyebrow">Workspace · Page Contents</span>
             <h1 class="hero-title">{{ $item->name ?? 'Record' }}</h1>
-            <p class="hero-sub">Complete details and metadata overview.</p>
+            <p class="hero-sub">{{ __('label.complete_details_overview') }}</p>
         </div>
         <div class="hero-actions">
             <a href="{{ route('admin.page_contents.edit', $item->id) }}" class="btn btn--primary">
@@ -63,7 +63,7 @@
         <section class="col-12 card">
             <div class="card-head">
                 <div class="card-title-wrap">
-                    <span class="eyebrow">Information detail</span>
+                    <span class="eyebrow">{{ __('label.information_detail') }}</span>
                     <h2 class="card-title">Page Content overview</h2>
                 </div>
                 @if($item->is_active)
@@ -100,7 +100,7 @@
                 <!-- Audit & System Meta Separator -->
                 <div class="field span-2" style="margin-top: 10px; padding-top: 16px; border-top: 1px dashed var(--border, #e2e8f0);">
                     <div style="display: flex; align-items: center; gap: 8px;">
-                        <span class="eyebrow" style="color: var(--t-light, #64748b);">Audit & System Information</span>
+                        <span class="eyebrow" style="color: var(--t-light, #64748b);">{{ __('label.audit_system_information') }}</span>
                     </div>
                 </div>
 

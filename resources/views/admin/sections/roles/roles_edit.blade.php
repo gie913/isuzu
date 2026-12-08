@@ -353,7 +353,7 @@
         <section class="col-12 card">
             <div class="card-head">
                 <div class="card-title-wrap">
-                    <span class="eyebrow">Information</span>
+                    <span class="eyebrow">{{ __('label.information') }}</span>
                     <h2 class="card-title">Edit role</h2>
                 </div>
                 <span class="badge {{ $item->is_active ? 'success dot' : 'dot' }}">
@@ -367,7 +367,7 @@
                 <div class="form-grid">
                     <div class="field">
                         <label class="field-label" for="code">
-                            Code <span class="req">*</span>
+                            {{ __('label.code') }} <span class="req">*</span>
                         </label>
                         <input id="code" name="code" class="input @error('code') is-invalid @enderror" type="text" value="{{ old('code', $item->code) }}" required>
                         @error('code')
@@ -376,7 +376,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="name">
-                            Name <span class="req">*</span>
+                            {{ __('label.name') }} <span class="req">*</span>
                         </label>
                         <input id="name" name="name" class="input @error('name') is-invalid @enderror" type="text" value="{{ old('name', $item->name) }}" required>
                         @error('name')
@@ -385,7 +385,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="order_number">
-                            Order Number <span class="req">*</span>
+                            {{ __('label.order_number') }} <span class="req">*</span>
                         </label>
                         <input id="order_number" name="order_number" class="input @error('order_number') is-invalid @enderror" type="number" value="{{ old('order_number', $item->order_number) }}" required>
                         @error('order_number')

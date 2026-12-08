@@ -11,9 +11,9 @@
 <main class="content">
     <section class="hero">
         <div class="hero-text">
-            <span class="eyebrow">Workspace · Management</span>
+            <span class="eyebrow">{{ __('label.workspace') }} · {{ __('label.management') }}</span>
             <h1 class="hero-title">Messages</h1>
-            <p class="hero-sub">Manage and browse Messages records.</p>
+            <p class="hero-sub">{{ __('label.manage_and_browse_records', ['module' => __('label.message')]) }}</p>
         </div>
         <div class="hero-actions">
             <a href="{{ route('admin.messages.list') }}" class="btn btn--ghost">
@@ -63,18 +63,18 @@
                             <th style="width:32px">
                                 <label class="check"><input type="checkbox" id="selectAll"><span class="box"></span></label>
                             </th>
-                            <th>From User Id</th>
-                            <th>To User Id</th>
-                            <th>Name</th>
-                            <th>Phone</th>
-                            <th>Email</th>
-                            <th>Address</th>
-                            <th>Category</th>
-                            <th>Message</th>
-                            <th>Status</th>
-                            <th>Is Replied</th>
-                            <th>Replied At</th>
-                            <th>Read At</th>
+                            <th>{{ __('label.from_user_id') }}</th>
+                            <th>{{ __('label.to_user_id') }}</th>
+                            <th>{{ __('label.name') }}</th>
+                            <th>{{ __('label.phone') }}</th>
+                            <th>{{ __('label.email') }}</th>
+                            <th>{{ __('label.address') }}</th>
+                            <th>{{ __('label.category') }}</th>
+                            <th>{{ __('label.message') }}</th>
+                            <th>{{ __('label.status') }}</th>
+                            <th>{{ __('label.is_replied') }}</th>
+                            <th>{{ __('label.replied_at') }}</th>
+                            <th>{{ __('label.read_at') }}</th>
                             <th style="text-align:right">{{ __('label.actions') }}</th>
                         </tr>
                     </thead>

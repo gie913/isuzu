@@ -47,6 +47,29 @@ class NewsService extends BaseService
 
         return parent::update($id, $data);
     }
+    public function findPublishedActive(?int $limit = null): array
+    {
+        return [
+            'success' => true,
+            'data'    => $this->NewsRepository->findPublishedActive($limit),
+            'message' => 'Success',
+        ];
+    }
+
+    public function findPublishedBySlug(string $slug, bool $trackView = false): array
+    {
+        $news = $this->NewsRepository->findPublishedBySlug($slug);
+        if ($news && $trackView) {
+            $this->NewsRepository->incrementViews($news->id);
+        }
+
+        return [
+            'success' => $news !== null,
+            'data'    => $news,
+            'message' => $news ? 'Success' : 'News not found.',
+        ];
+    }
+
     public function findModuleCode(): string
     {
         return 'news';

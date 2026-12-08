@@ -532,12 +532,7 @@ use Illuminate\Support\Facades\Validator;
 
 class {$entity}Controller extends BaseController
 {
-    protected {$entity}Service \${$serviceVar};
-
-    public function __construct({$entity}Service \${$serviceVar})
-    {
-        \$this->{$serviceVar} = \${$serviceVar};
-    }
+    public function __construct(protected {$entity}Service \${$serviceVar}) {}
 
     public function index(): JsonResponse
     {
@@ -694,12 +689,7 @@ use Illuminate\View\View;
 
 class {$entity}Controller extends Controller
 {
-    protected {$entity}Service \${$serviceVar};
-
-    public function __construct({$entity}Service \${$serviceVar})
-    {
-        \$this->{$serviceVar} = \${$serviceVar};
-    }
+    public function __construct(protected {$entity}Service \${$serviceVar}) {}
 
     /**
      * Display client-side datatable list view.

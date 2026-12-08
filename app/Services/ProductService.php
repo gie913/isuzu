@@ -111,6 +111,29 @@ class ProductService extends BaseService
         }
     }
 
+    public function findPublishedActive(?int $limit = null): array
+    {
+        return [
+            'success' => true,
+            'data'    => $this->ProductRepository->findPublishedActive($limit),
+            'message' => 'Success',
+        ];
+    }
+
+    public function findPublishedBySlug(string $slug, bool $trackView = false): array
+    {
+        $product = $this->ProductRepository->findPublishedBySlug($slug);
+        if ($product && $trackView) {
+            $this->ProductRepository->incrementViews($product->id);
+        }
+
+        return [
+            'success' => $product !== null,
+            'data'    => $product,
+            'message' => $product ? 'Success' : 'Product not found.',
+        ];
+    }
+
     public function findModuleCode(): string
     {
         return 'product';

@@ -9,12 +9,7 @@ use Illuminate\Support\Facades\Validator;
 
 class ProductApplicationController extends BaseController
 {
-    protected ProductApplicationService $productApplicationService;
-
-    public function __construct(ProductApplicationService $productApplicationService)
-    {
-        $this->productApplicationService = $productApplicationService;
-    }
+    public function __construct(protected ProductApplicationService $productApplicationService) {}
 
     public function index(): JsonResponse
     {

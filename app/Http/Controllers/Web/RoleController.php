@@ -14,14 +14,10 @@ use Illuminate\View\View;
 
 class RoleController extends Controller
 {
-    protected RoleService $roleService;
-    protected ModuleService $moduleService;
-
-    public function __construct(RoleService $roleService, ModuleService $moduleService)
-    {
-        $this->roleService = $roleService;
-        $this->moduleService = $moduleService;
-    }
+    public function __construct(
+        protected RoleService $roleService,
+        protected ModuleService $moduleService
+    ) {}
 
     /**
      * Display client-side datatable list view.
@@ -39,7 +35,7 @@ class RoleController extends Controller
             'moduleName'  => $this->roleService->findModuleName(),
             'moduleCode'  => $this->roleService->findModuleCode(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Roles', 'url' => route('admin.roles.index')],
             ],
         ]);
@@ -58,9 +54,9 @@ class RoleController extends Controller
             'moduleName'  => $this->roleService->findModuleName(),
             'moduleCode'  => $this->roleService->findModuleCode(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Roles', 'url' => route('admin.roles.index')],
-                ['name' => 'Server-Side List', 'url' => route('admin.roles.list')],
+                ['name' => __('label.server_side_list'), 'url' => route('admin.roles.list')],
             ],
             'ajaxEndpoint' => route('admin.roles.list.data'),
         ]);
@@ -95,7 +91,7 @@ class RoleController extends Controller
             $avatarClass = 'ma-' . (($idx % 6) + 1);
 
             $actionsHtml = '<div class="data-cell-actions" style="justify-content: flex-end;">'
-                . btn_detail(route('admin.roles.show', $item->id), 'View details') . ' '
+                . btn_detail(route('admin.roles.show', $item->id), __('label.view_details')) . ' '
                 . btn_edit(route('admin.roles.edit', $item->id), 'Edit Role') . ' '
                 . btn_delete(route('admin.roles.destroy', $item->id), null, 'Delete Role', null, $item->name ?? 'Role')
                 . '</div>';
@@ -144,7 +140,7 @@ class RoleController extends Controller
             'moduleName'  => $this->roleService->findModuleName(),
             'moduleTree'  => $moduleTree,
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Roles', 'url' => route('admin.roles.index')],
                 ['name' => 'Add Role', 'url' => route('admin.roles.add')],
             ],
@@ -174,7 +170,7 @@ class RoleController extends Controller
             'moduleTree'     => $moduleTree,
             'existingAccess' => $existingAccess,
             'breadcrumbs'    => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Roles', 'url' => route('admin.roles.index')],
                 ['name' => 'Role Details', 'url' => route('admin.roles.show', $id)],
             ],
@@ -204,7 +200,7 @@ class RoleController extends Controller
             'moduleTree'     => $moduleTree,
             'existingAccess' => $existingAccess,
             'breadcrumbs'    => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Roles', 'url' => route('admin.roles.index')],
                 ['name' => 'Edit Role', 'url' => route('admin.roles.edit', $id)],
             ],

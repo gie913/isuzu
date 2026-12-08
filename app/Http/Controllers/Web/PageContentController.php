@@ -13,12 +13,7 @@ use Illuminate\View\View;
 
 class PageContentController extends Controller
 {
-    protected PageContentService $pageContentService;
-
-    public function __construct(PageContentService $pageContentService)
-    {
-        $this->pageContentService = $pageContentService;
-    }
+    public function __construct(protected PageContentService $pageContentService) {}
 
     /**
      * Display client-side datatable list view.
@@ -38,7 +33,7 @@ class PageContentController extends Controller
             'moduleCode'  => $this->pageContentService->findModuleCode(),
             'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->pageContentService->findModuleCode()),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Page Contents', 'url' => route('admin.page_contents.index')],
             ],
         ]);
@@ -60,9 +55,9 @@ class PageContentController extends Controller
             'moduleCode'  => $this->pageContentService->findModuleCode(),
             'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->pageContentService->findModuleCode()),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Page Contents', 'url' => route('admin.page_contents.index')],
-                ['name' => 'Server-Side List', 'url' => route('admin.page_contents.list')],
+                ['name' => __('label.server_side_list'), 'url' => route('admin.page_contents.list')],
             ],
             'ajaxEndpoint' => route('admin.page_contents.list.data'),
         ]);
@@ -111,7 +106,7 @@ class PageContentController extends Controller
 
             $actionsParts = [];
             if (!empty($access->can_read)) {
-                $actionsParts[] = btn_detail(route('admin.page_contents.show', $item->id), 'View details');
+                $actionsParts[] = btn_detail(route('admin.page_contents.show', $item->id), __('label.view_details'));
             }
             if (!empty($access->can_update)) {
                 $actionsParts[] = btn_edit(route('admin.page_contents.edit', $item->id), 'Edit Page Content');
@@ -165,7 +160,7 @@ class PageContentController extends Controller
         return view('admin.sections.page_contents.page_contents_add', [
             'moduleName'  => $this->pageContentService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Page Contents', 'url' => route('admin.page_contents.index')],
                 ['name' => 'Add Page Content', 'url' => route('admin.page_contents.add')],
             ],
@@ -187,7 +182,7 @@ class PageContentController extends Controller
             'item'        => $res['data'],
             'moduleName'  => $this->pageContentService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Page Contents', 'url' => route('admin.page_contents.index')],
                 ['name' => 'Page Content Details', 'url' => route('admin.page_contents.show', $id)],
             ],
@@ -209,7 +204,7 @@ class PageContentController extends Controller
             'item'        => $res['data'],
             'moduleName'  => $this->pageContentService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Page Contents', 'url' => route('admin.page_contents.index')],
                 ['name' => 'Edit Page Content', 'url' => route('admin.page_contents.edit', $id)],
             ],

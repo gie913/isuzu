@@ -45,7 +45,7 @@
                 <div class="form-grid">
                     <div class="field">
                         <label class="field-label" for="name">
-                            Module Code / Key <span class="req">*</span>
+                            {{ __('label.module_code_key') }} <span class="req">*</span>
                         </label>
                         <input id="name" name="name" class="input @error('name') is-invalid @enderror" type="text" placeholder="e.g. users, role" value="{{ old('name') }}" required>
                         <div class="field-help">Unique machine identifier used for permissions check.</div>
@@ -56,7 +56,7 @@
 
                     <div class="field">
                         <label class="field-label" for="label">
-                            Display Label <span class="req">*</span>
+                            {{ __('label.display_label') }} <span class="req">*</span>
                         </label>
                         <input id="label" name="label" class="input @error('label') is-invalid @enderror" type="text" placeholder="e.g. users, Master Data" value="{{ old('label') }}" required>
                         <div class="field-help">Human-readable label shown in navigation and headers.</div>
@@ -66,7 +66,7 @@
                     </div>
 
                     <div class="field">
-                        <label class="field-label" for="parent_id">Parent Module</label>
+                        <label class="field-label" for="parent_id">{{ __('label.parent_module') }}</label>
                         <select id="parent_id" name="parent_id" class="input @error('parent_id') is-invalid @enderror">
                             <option value="">-- Root Level (No Parent) --</option>
                             @foreach($modules as $m)
@@ -82,7 +82,7 @@
                     </div>
 
                     <div class="field">
-                        <label class="field-label" for="sort_number">Sort Number</label>
+                        <label class="field-label" for="sort_number">{{ __('label.sort_number') }}</label>
                         <input id="sort_number" name="sort_number" class="input @error('sort_number') is-invalid @enderror" type="number" step="0.1" placeholder="e.g. 1, 2, 10" value="{{ old('sort_number', 1) }}">
                         <div class="field-help">Ordering priority in the navigation list.</div>
                         @error('sort_number')
@@ -91,7 +91,7 @@
                     </div>
 
                     <div class="field">
-                        <label class="field-label" for="path">Route Path / URL</label>
+                        <label class="field-label" for="path">{{ __('label.route_path_url') }}</label>
                         <input id="path" name="path" class="input @error('path') is-invalid @enderror" type="text" placeholder="e.g. users, m-roles, #" value="{{ old('path') }}">
                         <div class="field-help">URL slug or route path (or '#' for pure parent folders).</div>
                         @error('path')
@@ -100,7 +100,7 @@
                     </div>
 
                     <div class="field">
-                        <label class="field-label" for="icon">Icon Identifier</label>
+                        <label class="field-label" for="icon">{{ __('label.icon_identifier') }}</label>
                         <input id="icon" name="icon" class="input @error('icon') is-invalid @enderror" type="text" placeholder="e.g. heroicon-o-users, feather-settings" value="{{ old('icon') }}">
                         <div class="field-help">Icon class or identifier used in the sidebar.</div>
                         @error('icon')
@@ -109,7 +109,7 @@
                     </div>
 
                     <div class="field span-2">
-                        <label class="field-label" for="resource_class">Resource / Controller Class</label>
+                        <label class="field-label" for="resource_class">{{ __('label.resource_controller_class') }}</label>
                         <input id="resource_class" name="resource_class" class="input @error('resource_class') is-invalid @enderror" type="text" placeholder="e.g. UserController@index or App\Http\Resources\UserResource" value="{{ old('resource_class') }}">
                         <div class="field-help">Optional controller class reference or API resource class name.</div>
                         @error('resource_class')

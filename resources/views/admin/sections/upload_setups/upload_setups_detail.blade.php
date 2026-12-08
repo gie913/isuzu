@@ -13,7 +13,7 @@
         <div class="hero-text">
             <span class="eyebrow">Workspace · Upload setups</span>
             <h1 class="hero-title">{{ $item->name ?? 'Record' }}</h1>
-            <p class="hero-sub">Complete details and metadata overview.</p>
+            <p class="hero-sub">{{ __('label.complete_details_overview') }}</p>
         </div>
         <div class="hero-actions">
             <a href="{{ route('admin.upload_setups.edit', $item->id) }}" class="btn btn--primary">
@@ -28,7 +28,7 @@
         <section class="col-12 card">
             <div class="card-head">
                 <div class="card-title-wrap">
-                    <span class="eyebrow">Information detail</span>
+                    <span class="eyebrow">{{ __('label.information_detail') }}</span>
                     <h2 class="card-title">Upload setup overview</h2>
                 </div>
                 @if($item->is_active)
@@ -40,74 +40,74 @@
 
             <div class="form-grid">
                 <div class="field">
-                    <label class="field-label">M Module Id</label>
+                    <label class="field-label">{{ __('label.m_module_id') }}</label>
                     <input class="input" type="text" value="{{ $item->m_module_id }}" readonly disabled>
                 </div>
                 <div class="field">
-                    <label class="field-label">Name</label>
+                    <label class="field-label">{{ __('label.name') }}</label>
                     <input class="input" type="text" value="{{ $item->name }}" readonly disabled>
                 </div>
                 <div class="field">
-                    <label class="field-label">Path</label>
+                    <label class="field-label">{{ __('label.path') }}</label>
                     <input class="input" type="text" value="{{ $item->path }}" readonly disabled>
                 </div>
                 <div class="field">
-                    <label class="field-label">Type</label>
+                    <label class="field-label">{{ __('label.type') }}</label>
                     <input class="input" type="text" value="{{ $item->type }}" readonly disabled>
                 </div>
                 <div class="field">
-                    <label class="field-label">Allowed Files</label>
+                    <label class="field-label">{{ __('label.allowed_files') }}</label>
                     <input class="input" type="text" value="{{ $item->allowed_files }}" readonly disabled>
                 </div>
                 <div class="field">
-                    <label class="field-label">Is Resized</label>
+                    <label class="field-label">{{ __('label.is_resized') }}</label>
                     <input class="input" type="text" value="{{ $item->is_resized }}" readonly disabled>
                 </div>
                 <div class="field">
-                    <label class="field-label">Pic Height</label>
+                    <label class="field-label">{{ __('label.pic_height') }}</label>
                     <input class="input" type="text" value="{{ $item->pic_height }}" readonly disabled>
                 </div>
                 <div class="field">
-                    <label class="field-label">Pic Width</label>
+                    <label class="field-label">{{ __('label.pic_width') }}</label>
                     <input class="input" type="text" value="{{ $item->pic_width }}" readonly disabled>
                 </div>
                 <div class="field">
-                    <label class="field-label">Is Cropped</label>
+                    <label class="field-label">{{ __('label.is_cropped') }}</label>
                     <input class="input" type="text" value="{{ $item->is_cropped }}" readonly disabled>
                 </div>
                 <div class="field">
-                    <label class="field-label">Ratio Height</label>
+                    <label class="field-label">{{ __('label.ratio_height') }}</label>
                     <input class="input" type="text" value="{{ $item->ratio_height }}" readonly disabled>
                 </div>
                 <div class="field">
-                    <label class="field-label">Ratio Width</label>
+                    <label class="field-label">{{ __('label.ratio_width') }}</label>
                     <input class="input" type="text" value="{{ $item->ratio_width }}" readonly disabled>
                 </div>
                 <div class="field">
-                    <label class="field-label">Using Thumb</label>
+                    <label class="field-label">{{ __('label.using_thumb') }}</label>
                     <input class="input" type="text" value="{{ $item->using_thumb }}" readonly disabled>
                 </div>
                 <div class="field">
-                    <label class="field-label">Thumb Height</label>
+                    <label class="field-label">{{ __('label.thumb_height') }}</label>
                     <input class="input" type="text" value="{{ $item->thumb_height }}" readonly disabled>
                 </div>
                 <div class="field">
-                    <label class="field-label">Thumb Width</label>
+                    <label class="field-label">{{ __('label.thumb_width') }}</label>
                     <input class="input" type="text" value="{{ $item->thumb_width }}" readonly disabled>
                 </div>
                 <div class="field">
-                    <label class="field-label">Max Size</label>
+                    <label class="field-label">{{ __('label.max_size') }}</label>
                     <input class="input" type="text" value="{{ $item->max_size }}" readonly disabled>
                 </div>
                 <div class="field">
-                    <label class="field-label">Is External Storage</label>
+                    <label class="field-label">{{ __('label.is_external_storage') }}</label>
                     <input class="input" type="text" value="{{ $item->is_external_storage }}" readonly disabled>
                 </div>
 
                 <!-- Audit & System Meta Separator -->
                 <div class="field span-2" style="margin-top: 10px; padding-top: 16px; border-top: 1px dashed var(--border, #e2e8f0);">
                     <div style="display: flex; align-items: center; gap: 8px;">
-                        <span class="eyebrow" style="color: var(--t-light, #64748b);">Audit & System Information</span>
+                        <span class="eyebrow" style="color: var(--t-light, #64748b);">{{ __('label.audit_system_information') }}</span>
                     </div>
                 </div>
 
@@ -117,17 +117,17 @@
                 </div>
 
                 <div class="field">
-                    <label class="field-label">Created By</label>
+                    <label class="field-label">{{ __('label.created_by') }}</label>
                     <input class="input" type="text" value="{{ $item->creator ? ($item->creator->name . ($item->creator->username ? ' (@' . $item->creator->username . ')' : '')) : ($item->created_by ?? '-') }}" readonly disabled>
                 </div>
 
                 <div class="field">
-                    <label class="field-label">Updated At</label>
+                    <label class="field-label">{{ __('label.updated_at') }}</label>
                     <input class="input" type="text" value="{{ $item->updated_at ? $item->updated_at->format('Y-m-d H:i:s') : '-' }}" readonly disabled>
                 </div>
 
                 <div class="field">
-                    <label class="field-label">Updated By</label>
+                    <label class="field-label">{{ __('label.updated_by') }}</label>
                     <input class="input" type="text" value="{{ $item->updater ? ($item->updater->name . ($item->updater->username ? ' (@' . $item->updater->username . ')' : '')) : ($item->updated_by ?? '-') }}" readonly disabled>
                 </div>
             </div>

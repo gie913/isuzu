@@ -13,12 +13,7 @@ use Illuminate\View\View;
 
 class TestimonialController extends Controller
 {
-    protected TestimonialService $testimonialService;
-
-    public function __construct(TestimonialService $testimonialService)
-    {
-        $this->testimonialService = $testimonialService;
-    }
+    public function __construct(protected TestimonialService $testimonialService) {}
 
     /**
      * Display client-side datatable list view.
@@ -38,7 +33,7 @@ class TestimonialController extends Controller
             'moduleCode'  => $this->testimonialService->findModuleCode(),
             'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->testimonialService->findModuleCode()),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Testimonials', 'url' => route('admin.testimonials.index')],
             ],
         ]);
@@ -60,9 +55,9 @@ class TestimonialController extends Controller
             'moduleCode'  => $this->testimonialService->findModuleCode(),
             'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->testimonialService->findModuleCode()),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Testimonials', 'url' => route('admin.testimonials.index')],
-                ['name' => 'Server-Side List', 'url' => route('admin.testimonials.list')],
+                ['name' => __('label.server_side_list'), 'url' => route('admin.testimonials.list')],
             ],
             'ajaxEndpoint' => route('admin.testimonials.list.data'),
         ]);
@@ -121,7 +116,7 @@ class TestimonialController extends Controller
 
             $actionsParts = [];
             if (!empty($access->can_read)) {
-                $actionsParts[] = btn_detail(route('admin.testimonials.show', $item->id), 'View details');
+                $actionsParts[] = btn_detail(route('admin.testimonials.show', $item->id), __('label.view_details'));
             }
             if (!empty($access->can_update)) {
                 $actionsParts[] = btn_edit(route('admin.testimonials.edit', $item->id), 'Edit Testimonial');
@@ -178,7 +173,7 @@ class TestimonialController extends Controller
         return view('admin.sections.testimonials.testimonials_add', [
             'moduleName'  => $this->testimonialService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Testimonials', 'url' => route('admin.testimonials.index')],
                 ['name' => 'Add Testimonial', 'url' => route('admin.testimonials.add')],
             ],
@@ -200,7 +195,7 @@ class TestimonialController extends Controller
             'item'        => $res['data'],
             'moduleName'  => $this->testimonialService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Testimonials', 'url' => route('admin.testimonials.index')],
                 ['name' => 'Testimonial Details', 'url' => route('admin.testimonials.show', $id)],
             ],
@@ -222,7 +217,7 @@ class TestimonialController extends Controller
             'item'        => $res['data'],
             'moduleName'  => $this->testimonialService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Testimonials', 'url' => route('admin.testimonials.index')],
                 ['name' => 'Edit Testimonial', 'url' => route('admin.testimonials.edit', $id)],
             ],

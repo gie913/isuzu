@@ -78,6 +78,17 @@ class PageService extends BaseService
 
         return $result;
     }
+    public function findPublishedBySlug(string $slug): array
+    {
+        $page = $this->PageRepository->findPublishedBySlug($slug);
+
+        return [
+            'success' => $page !== null,
+            'data'    => $page,
+            'message' => $page ? 'Success' : 'Page not found.',
+        ];
+    }
+
     public function findModuleCode(): string
     {
         return 'page';

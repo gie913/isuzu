@@ -9,12 +9,7 @@ use Illuminate\Support\Facades\Validator;
 
 class GeneralDataController extends BaseController
 {
-    protected GeneralDataService $generalDataService;
-
-    public function __construct(GeneralDataService $generalDataService)
-    {
-        $this->generalDataService = $generalDataService;
-    }
+    public function __construct(protected GeneralDataService $generalDataService) {}
 
     public function index(): JsonResponse
     {

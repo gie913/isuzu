@@ -9,12 +9,7 @@ use Illuminate\Support\Facades\Validator;
 
 class NewsController extends BaseController
 {
-    protected NewsService $newsService;
-
-    public function __construct(NewsService $newsService)
-    {
-        $this->newsService = $newsService;
-    }
+    public function __construct(protected NewsService $newsService) {}
 
     public function index(): JsonResponse
     {

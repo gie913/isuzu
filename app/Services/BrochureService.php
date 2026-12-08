@@ -32,6 +32,15 @@ class BrochureService extends BaseService
         return parent::update($id, $data);
     }
 
+    public function findPublishedActive(): array
+    {
+        return [
+            'success' => true,
+            'data'    => $this->BrochureRepository->findPublishedActive(),
+            'message' => 'Success',
+        ];
+    }
+
     public function findModuleCode(): string
     {
         return 'brochure';

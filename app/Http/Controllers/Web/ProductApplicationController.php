@@ -13,12 +13,7 @@ use Illuminate\View\View;
 
 class ProductApplicationController extends Controller
 {
-    protected ProductApplicationService $productApplicationService;
-
-    public function __construct(ProductApplicationService $productApplicationService)
-    {
-        $this->productApplicationService = $productApplicationService;
-    }
+    public function __construct(protected ProductApplicationService $productApplicationService) {}
 
     /**
      * Display client-side datatable list view.
@@ -38,7 +33,7 @@ class ProductApplicationController extends Controller
             'moduleCode'  => $this->productApplicationService->findModuleCode(),
             'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->productApplicationService->findModuleCode()),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Aplikasi Produks', 'url' => route('admin.product_applications.index')],
             ],
         ]);
@@ -60,9 +55,9 @@ class ProductApplicationController extends Controller
             'moduleCode'  => $this->productApplicationService->findModuleCode(),
             'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->productApplicationService->findModuleCode()),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Aplikasi Produks', 'url' => route('admin.product_applications.index')],
-                ['name' => 'Server-Side List', 'url' => route('admin.product_applications.list')],
+                ['name' => __('label.server_side_list'), 'url' => route('admin.product_applications.list')],
             ],
             'ajaxEndpoint' => route('admin.product_applications.list.data'),
         ]);
@@ -111,7 +106,7 @@ class ProductApplicationController extends Controller
 
             $actionsParts = [];
             if (!empty($access->can_read)) {
-                $actionsParts[] = btn_detail(route('admin.product_applications.show', $item->id), 'View details');
+                $actionsParts[] = btn_detail(route('admin.product_applications.show', $item->id), __('label.view_details'));
             }
             if (!empty($access->can_update)) {
                 $actionsParts[] = btn_edit(route('admin.product_applications.edit', $item->id), 'Edit Aplikasi Produk');
@@ -165,7 +160,7 @@ class ProductApplicationController extends Controller
         return view('admin.sections.product_applications.product_applications_add', [
             'moduleName'  => $this->productApplicationService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Aplikasi Produks', 'url' => route('admin.product_applications.index')],
                 ['name' => 'Add Aplikasi Produk', 'url' => route('admin.product_applications.add')],
             ],
@@ -187,7 +182,7 @@ class ProductApplicationController extends Controller
             'item'        => $res['data'],
             'moduleName'  => $this->productApplicationService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Aplikasi Produks', 'url' => route('admin.product_applications.index')],
                 ['name' => 'Aplikasi Produk Details', 'url' => route('admin.product_applications.show', $id)],
             ],
@@ -209,7 +204,7 @@ class ProductApplicationController extends Controller
             'item'        => $res['data'],
             'moduleName'  => $this->productApplicationService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Aplikasi Produks', 'url' => route('admin.product_applications.index')],
                 ['name' => 'Edit Aplikasi Produk', 'url' => route('admin.product_applications.edit', $id)],
             ],

@@ -79,9 +79,9 @@
 <main class="content">
     <section class="hero">
         <div class="hero-text">
-            <span class="eyebrow">Workspace · Management</span>
+            <span class="eyebrow">{{ __('label.workspace') }} · {{ __('label.management') }}</span>
             <h1 class="hero-title">Base Setups</h1>
-            <p class="hero-sub">Manage and browse Base Setups records.</p>
+            <p class="hero-sub">{{ __('label.manage_and_browse_records', ['module' => __('label.base_setup')]) }}</p>
         </div>
         <div class="hero-actions">
            
@@ -130,8 +130,8 @@
                             <th style="width:32px">
                                 <label class="check"><input type="checkbox" id="selectAll"><span class="box"></span></label>
                             </th>
-                            <th>Title</th>            
-                            <th>Using Dual Lang</th>            
+                            <th>{{ __('label.title') }}</th>            
+                            <th>{{ __('label.using_dual_lang') }}</th>            
                             <th style="text-align:right">{{ __('label.actions') }}</th>
                         </tr>
                     </thead>

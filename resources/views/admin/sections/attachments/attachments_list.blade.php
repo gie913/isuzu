@@ -11,9 +11,9 @@
 <main class="content">
     <section class="hero">
         <div class="hero-text">
-            <span class="eyebrow">Workspace · Management</span>
+            <span class="eyebrow">{{ __('label.workspace') }} · {{ __('label.management') }}</span>
             <h1 class="hero-title">Attachments</h1>
-            <p class="hero-sub">Manage and browse Attachments records.</p>
+            <p class="hero-sub">{{ __('label.manage_and_browse_records', ['module' => __('label.attachment')]) }}</p>
         </div>
         <div class="hero-actions">
             <a href="{{ route('admin.attachments.list') }}" class="btn btn--ghost">
@@ -61,17 +61,17 @@
                             <th style="width:32px">
                                 <label class="check"><input type="checkbox" id="selectAll"><span class="box"></span></label>
                             </th>
-                            <th>Category</th>
-                            <th>Title</th>
-                            <th>Subtitle</th>
-                            <th>Description</th>
-                            <th>File</th>
-                            <th>Period Month</th>
-                            <th>Period Year</th>
-                            <th>Is Published</th>
-                            <th>Published At</th>
-                            <th>Published By</th>
-                            <th>Published By Name</th>
+                            <th>{{ __('label.category') }}</th>
+                            <th>{{ __('label.title') }}</th>
+                            <th>{{ __('label.subtitle') }}</th>
+                            <th>{{ __('label.description') }}</th>
+                            <th>{{ __('label.file') }}</th>
+                            <th>{{ __('label.period_month') }}</th>
+                            <th>{{ __('label.period_year') }}</th>
+                            <th>{{ __('label.is_published') }}</th>
+                            <th>{{ __('label.published_at') }}</th>
+                            <th>{{ __('label.published_by') }}</th>
+                            <th>{{ __('label.published_by_name') }}</th>
                             <th style="text-align:right">{{ __('label.actions') }}</th>
                         </tr>
                     </thead>

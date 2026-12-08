@@ -11,12 +11,7 @@ use Illuminate\View\View;
 
 class AuthController extends Controller
 {
-    protected SidebarMenuService $sidebarMenuService;
-
-    public function __construct(SidebarMenuService $sidebarMenuService)
-    {
-        $this->sidebarMenuService = $sidebarMenuService;
-    }
+    public function __construct(protected SidebarMenuService $sidebarMenuService) {}
     /**
      * Show the admin signin view.
      *

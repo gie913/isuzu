@@ -11,9 +11,9 @@
 <main class="content">
     <section class="hero">
         <div class="hero-text">
-            <span class="eyebrow">Workspace · Management</span>
+            <span class="eyebrow">{{ __('label.workspace') }} · {{ __('label.management') }}</span>
             <h1 class="hero-title">Uploads</h1>
-            <p class="hero-sub">Manage and browse Uploads records.</p>
+            <p class="hero-sub">{{ __('label.manage_and_browse_records', ['module' => __('label.upload')]) }}</p>
         </div>
         <div class="hero-actions">
             <a href="{{ route('admin.uploads.list') }}" class="btn btn--ghost">
@@ -61,14 +61,14 @@
                             <th style="width:32px">
                                 <label class="check"><input type="checkbox" id="selectAll"><span class="box"></span></label>
                             </th>
-                            <th>M Upload Setup Id</th>
-                            <th>M Module Id</th>
-                            <th>Name</th>
-                            <th>Path</th>
-                            <th>Type</th>
-                            <th>File Source</th>
-                            <th>Is External Storage</th>
-                            <th>Is Temporary</th>
+                            <th>{{ __('label.m_upload_setup_id') }}</th>
+                            <th>{{ __('label.m_module_id') }}</th>
+                            <th>{{ __('label.name') }}</th>
+                            <th>{{ __('label.path') }}</th>
+                            <th>{{ __('label.type') }}</th>
+                            <th>{{ __('label.file_source') }}</th>
+                            <th>{{ __('label.is_external_storage') }}</th>
+                            <th>{{ __('label.is_temporary') }}</th>
                             <th style="text-align:right">{{ __('label.actions') }}</th>
                         </tr>
                     </thead>

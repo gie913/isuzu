@@ -13,7 +13,7 @@
         <div class="hero-text">
             <span class="eyebrow">Workspace · General Datas</span>
             <h1 class="hero-title">Add General Data</h1>
-            <p class="hero-sub">Create a new record in General Datas.</p>
+            <p class="hero-sub">{{ __('label.create_new_record_in', ['module' => __('label.general_data')]) }}</p>
         </div>
         <div class="hero-actions">
             {{ btn_save(null, 'addForm') }}
@@ -38,7 +38,7 @@
         <section class="col-12 card">
             <div class="card-head">
                 <div class="card-title-wrap">
-                    <span class="eyebrow">Information</span>
+                    <span class="eyebrow">{{ __('label.information') }}</span>
                     <h2 class="card-title">General Data details</h2>
                 </div>
             </div>
@@ -48,7 +48,7 @@
                 <div class="form-grid">
                     <div class="field">
                         <label class="field-label" for="group_">
-                            Group <span class="req">*</span>
+                            {{ __('label.group') }} <span class="req">*</span>
                         </label>
                         <input id="group_" name="group_" class="input @error('group_') is-invalid @enderror" type="text" placeholder="Enter Group" value="{{ old('group_') }}" required>
                         @error('group_')
@@ -57,7 +57,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="code">
-                            Code <span class="req">*</span>
+                            {{ __('label.code') }} <span class="req">*</span>
                         </label>
                         <input id="code" name="code" class="input @error('code') is-invalid @enderror" type="text" placeholder="Enter Code" value="{{ old('code') }}" required>
                         @error('code')
@@ -66,7 +66,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="sort_number">
-                            Sort Number <span class="req">*</span>
+                            {{ __('label.sort_number') }} <span class="req">*</span>
                         </label>
                         <input id="sort_number" name="sort_number" class="input @error('sort_number') is-invalid @enderror" type="text" placeholder="Enter Sort Number" value="{{ old('sort_number') }}" required>
                         @error('sort_number')
@@ -75,7 +75,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="list_data">
-                            List Data <span class="req">*</span>
+                            {{ __('label.list_data') }} <span class="req">*</span>
                         </label>
                         <input id="list_data" name="list_data" class="input @error('list_data') is-invalid @enderror" type="text" placeholder="Enter List Data" value="{{ old('list_data') }}" required>
                         @error('list_data')
@@ -83,7 +83,7 @@
                         @enderror
                     </div>
                     <div class="field span-2">
-                        <label class="field-label" for="description">Description</label>
+                        <label class="field-label" for="description">{{ __('label.description') }}</label>
                         <textarea id="description" name="description" class="textarea @error('description') is-invalid @enderror" placeholder="Optional details...">{{ old('description') }}</textarea>
                         @error('description')
                             <div class="field-error">{{ $message }}</div>

@@ -328,7 +328,7 @@
         <div class="hero-text">
             <span class="eyebrow">Workspace · roles</span>
             <h1 class="hero-title">Add role</h1>
-            <p class="hero-sub">Create a new record in roles and configure module permissions.</p>
+            <p class="hero-sub">{{ __('label.create_new_record_in', ['module' => 'roles and configure module permissions']) }}</p>
         </div>
         <div class="hero-actions">
             {{ btn_save(null, 'addForm') }}
@@ -353,7 +353,7 @@
         <section class="col-12 card">
             <div class="card-head">
                 <div class="card-title-wrap">
-                    <span class="eyebrow">Information</span>
+                    <span class="eyebrow">{{ __('label.information') }}</span>
                     <h2 class="card-title">role details</h2>
                 </div>
             </div>
@@ -363,7 +363,7 @@
                 <div class="form-grid">
                     <div class="field">
                         <label class="field-label" for="code">
-                            Code <span class="req">*</span>
+                            {{ __('label.code') }} <span class="req">*</span>
                         </label>
                         <input id="code" name="code" class="input @error('code') is-invalid @enderror" type="text" placeholder="Enter Code" value="{{ old('code') }}" required>
                         @error('code')
@@ -372,7 +372,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="name">
-                            Name <span class="req">*</span>
+                            {{ __('label.name') }} <span class="req">*</span>
                         </label>
                         <input id="name" name="name" class="input @error('name') is-invalid @enderror" type="text" placeholder="Enter Name" value="{{ old('name') }}" required>
                         @error('name')
@@ -381,7 +381,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="order_number">
-                            Order Number <span class="req">*</span>
+                            {{ __('label.order_number') }} <span class="req">*</span>
                         </label>
                         <input id="order_number" name="order_number" class="input @error('order_number') is-invalid @enderror" type="number" placeholder="Enter Order Number" value="{{ old('order_number', '1') }}" required>
                         @error('order_number')

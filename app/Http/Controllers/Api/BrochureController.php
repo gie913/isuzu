@@ -9,12 +9,7 @@ use Illuminate\Support\Facades\Validator;
 
 class BrochureController extends BaseController
 {
-    protected BrochureService $brochureService;
-
-    public function __construct(BrochureService $brochureService)
-    {
-        $this->brochureService = $brochureService;
-    }
+    public function __construct(protected BrochureService $brochureService) {}
 
     public function index(): JsonResponse
     {

@@ -79,7 +79,7 @@
 <main class="content">
     <section class="hero">
         <div class="hero-text">
-            <span class="eyebrow">Workspace · Management</span>
+            <span class="eyebrow">{{ __('label.workspace') }} · {{ __('label.management') }}</span>
             <h1 class="hero-title">{{ __('label.users') }}</h1>
             <p class="hero-sub">Manage system users, credentials, role assignments, and active account statuses.</p>
         </div>

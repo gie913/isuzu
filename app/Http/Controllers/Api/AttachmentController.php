@@ -9,12 +9,7 @@ use Illuminate\Support\Facades\Validator;
 
 class AttachmentController extends BaseController
 {
-    protected AttachmentService $attachmentService;
-
-    public function __construct(AttachmentService $attachmentService)
-    {
-        $this->attachmentService = $attachmentService;
-    }
+    public function __construct(protected AttachmentService $attachmentService) {}
 
     public function index(): JsonResponse
     {

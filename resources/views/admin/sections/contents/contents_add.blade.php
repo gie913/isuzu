@@ -14,7 +14,7 @@
         <div class="hero-text">
             <span class="eyebrow">Workspace · Contents</span>
             <h1 class="hero-title">Add Content</h1>
-            <p class="hero-sub">Create a new record in Contents.</p>
+            <p class="hero-sub">{{ __('label.create_new_record_in', ['module' => __('label.content')]) }}</p>
         </div>
         <div class="hero-actions">
             {{ btn_save(null, 'addForm') }}
@@ -42,7 +42,7 @@
         <section class="col-12 card">
             <div class="card-head">
                 <div class="card-title-wrap">
-                    <span class="eyebrow">Information</span>
+                    <span class="eyebrow">{{ __('label.information') }}</span>
                     <h2 class="card-title">Content details</h2>
                 </div>
             </div>
@@ -52,7 +52,7 @@
                 <div class="form-grid">
                     <div class="field">
                         <label class="field-label" for="title">
-                            Title <span class="req">*</span>
+                            {{ __('label.title') }} <span class="req">*</span>
                         </label>
                         <input id="title" name="title" class="input @error('title') is-invalid @enderror" type="text" placeholder="Enter Title" value="{{ old('title') }}" required>
                         @error('title')
@@ -61,7 +61,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="subtitle">
-                            Subtitle
+                            {{ __('label.subtitle') }}
                         </label>
                         <input id="subtitle" name="subtitle" class="input @error('subtitle') is-invalid @enderror" type="text" placeholder="Enter Subtitle" value="{{ old('subtitle') }}">
                         @error('subtitle')
@@ -69,7 +69,7 @@
                         @enderror
                     </div>
                     <div class="field span-2">
-                        <label class="field-label" for="description">Description</label>
+                        <label class="field-label" for="description">{{ __('label.description') }}</label>
                         <textarea id="description" name="description" class="textarea @error('description') is-invalid @enderror" placeholder="Optional details...">{{ old('description') }}</textarea>
                         @error('description')
                             <div class="field-error">{{ $message }}</div>
@@ -108,7 +108,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="image_description">
-                            Image Description
+                            {{ __('label.image_description') }}
                         </label>
                         <input id="image_description" name="image_description" class="input @error('image_description') is-invalid @enderror" type="text" placeholder="Enter Image Description" value="{{ old('image_description') }}">
                         @error('image_description')
@@ -117,7 +117,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="file_image_large">
-                            Image Large
+                            {{ __('label.image_large') }}
                         </label>
                         <div id="preview_image_large" class="upload-preview-container">
                             @if(old('image_large'))
@@ -127,8 +127,8 @@
                                         <img src="{{ $currentImg }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0); cursor:pointer;">
                                     </a>
                                     <div style="font-size:12px; line-height:1.4;">
-                                        <div style="font-weight:600; color:var(--success, #10b981);">Image Ready</div>
-                                        <a href="{{ $currentImg }}" class="glightbox" data-gallery="contents-add-images" data-title="Image Large" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                        <div style="font-weight:600; color:var(--success, #10b981);">{{ __('label.image_ready') }}</div>
+                                        <a href="{{ $currentImg }}" class="glightbox" data-gallery="contents-add-images" data-title="Image Large" style="color:var(--t-body, #1e293b); text-decoration:underline;">{{ __('label.view_full_image') }}</a>
                                     </div>
                                 </div>
                             @endif
@@ -146,7 +146,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="file_image_small">
-                            Image Small
+                            {{ __('label.image_small') }}
                         </label>
                         <div id="preview_image_small" class="upload-preview-container">
                             @if(old('image_small'))
@@ -156,8 +156,8 @@
                                         <img src="{{ $currentImg }}" alt="Preview" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border, #e2e8f0); cursor:pointer;">
                                     </a>
                                     <div style="font-size:12px; line-height:1.4;">
-                                        <div style="font-weight:600; color:var(--success, #10b981);">Image Ready</div>
-                                        <a href="{{ $currentImg }}" class="glightbox" data-gallery="contents-add-images" data-title="Image Small" style="color:var(--t-body, #1e293b); text-decoration:underline;">View full image</a>
+                                        <div style="font-weight:600; color:var(--success, #10b981);">{{ __('label.image_ready') }}</div>
+                                        <a href="{{ $currentImg }}" class="glightbox" data-gallery="contents-add-images" data-title="Image Small" style="color:var(--t-body, #1e293b); text-decoration:underline;">{{ __('label.view_full_image') }}</a>
                                     </div>
                                 </div>
                             @endif
@@ -175,7 +175,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="file_file">
-                            File
+                            {{ __('label.file') }}
                         </label>
                         <div id="preview_file" class="upload-preview-container">
                             @if(old('file'))
@@ -185,8 +185,8 @@
                                         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
                                     </div>
                                     <div style="font-size:12px; line-height:1.4;">
-                                        <div style="font-weight:600; color:var(--success, #10b981);">File Ready</div>
-                                        <a href="{{ \Illuminate\Support\Str::startsWith($currentFile, ['http://', 'https://', '//']) ? $currentFile : asset($currentFile) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">Download file</a>
+                                        <div style="font-weight:600; color:var(--success, #10b981);">{{ __('label.file_ready') }}</div>
+                                        <a href="{{ \Illuminate\Support\Str::startsWith($currentFile, ['http://', 'https://', '//']) ? $currentFile : asset($currentFile) }}" target="_blank" style="color:var(--t-body, #1e293b); text-decoration:underline;">{{ __('label.download_file') }}</a>
                                     </div>
                                 </div>
                             @endif
@@ -204,7 +204,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="activity_datetime">
-                            Activity Datetime
+                            {{ __('label.activity_datetime') }}
                         </label>
                         <input id="activity_datetime" name="activity_datetime" class="input @error('activity_datetime') is-invalid @enderror" type="datetime-local" value="{{ old('activity_datetime', now()->format('Y-m-d\TH:i')) }}">
                         @error('activity_datetime')
@@ -238,7 +238,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="redirect_to">
-                            Redirect To
+                            {{ __('label.redirect_to') }}
                         </label>
                         <input id="redirect_to" name="redirect_to" class="input @error('redirect_to') is-invalid @enderror" type="text" placeholder="Enter Redirect To" value="{{ old('redirect_to') }}">
                         @error('redirect_to')
@@ -247,7 +247,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="location">
-                            Location
+                            {{ __('label.location') }}
                         </label>
                         <input id="location" name="location" class="input @error('location') is-invalid @enderror" type="text" placeholder="Enter Location" value="{{ old('location') }}">
                         @error('location')

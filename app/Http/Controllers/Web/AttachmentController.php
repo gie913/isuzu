@@ -12,12 +12,7 @@ use Illuminate\View\View;
 
 class AttachmentController extends Controller
 {
-    protected AttachmentService $attachmentService;
-
-    public function __construct(AttachmentService $attachmentService)
-    {
-        $this->attachmentService = $attachmentService;
-    }
+    public function __construct(protected AttachmentService $attachmentService) {}
 
     /**
      * Display client-side datatable list view.
@@ -35,7 +30,7 @@ class AttachmentController extends Controller
             'moduleName'  => $this->attachmentService->findModuleName(),
             'moduleCode'  => $this->attachmentService->findModuleCode(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Attachments', 'url' => route('admin.attachments.index')],
             ],
         ]);
@@ -54,9 +49,9 @@ class AttachmentController extends Controller
             'moduleName'  => $this->attachmentService->findModuleName(),
             'moduleCode'  => $this->attachmentService->findModuleCode(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Attachments', 'url' => route('admin.attachments.index')],
-                ['name' => 'Server-Side List', 'url' => route('admin.attachments.list')],
+                ['name' => __('label.server_side_list'), 'url' => route('admin.attachments.list')],
             ],
             'ajaxEndpoint' => route('admin.attachments.list.data'),
         ]);
@@ -117,7 +112,7 @@ class AttachmentController extends Controller
             $avatarClass = 'ma-' . (($idx % 6) + 1);
 
             $actionsHtml = '<div class="data-cell-actions" style="justify-content: flex-end;">'
-                . btn_detail(route('admin.attachments.show', $item->id), 'View details') . ' '
+                . btn_detail(route('admin.attachments.show', $item->id), __('label.view_details')) . ' '
                 . btn_edit(route('admin.attachments.edit', $item->id), 'Edit Attachment') . ' '
                 . btn_delete(route('admin.attachments.destroy', $item->id), null, 'Delete Attachment', null, $item->category ?? 'Attachment')
                 . '</div>';
@@ -171,7 +166,7 @@ class AttachmentController extends Controller
         return view('admin.sections.attachments.attachments_add', [
             'moduleName'  => $this->attachmentService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Attachments', 'url' => route('admin.attachments.index')],
                 ['name' => 'Add Attachment', 'url' => route('admin.attachments.add')],
             ],
@@ -193,7 +188,7 @@ class AttachmentController extends Controller
             'item'        => $res['data'],
             'moduleName'  => $this->attachmentService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Attachments', 'url' => route('admin.attachments.index')],
                 ['name' => 'Attachment Details', 'url' => route('admin.attachments.show', $id)],
             ],
@@ -215,7 +210,7 @@ class AttachmentController extends Controller
             'item'        => $res['data'],
             'moduleName'  => $this->attachmentService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Attachments', 'url' => route('admin.attachments.index')],
                 ['name' => 'Edit Attachment', 'url' => route('admin.attachments.edit', $id)],
             ],

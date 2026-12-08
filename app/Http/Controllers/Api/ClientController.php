@@ -9,12 +9,7 @@ use Illuminate\Support\Facades\Validator;
 
 class ClientController extends BaseController
 {
-    protected ClientService $clientService;
-
-    public function __construct(ClientService $clientService)
-    {
-        $this->clientService = $clientService;
-    }
+    public function __construct(protected ClientService $clientService) {}
 
     public function index(): JsonResponse
     {

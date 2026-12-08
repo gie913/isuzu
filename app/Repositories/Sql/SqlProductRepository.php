@@ -82,4 +82,56 @@ class SqlProductRepository extends SqlBaseRepository
             ->where('is_active', true)
             ->first();
     }
+
+    /**
+     * Get active and published products with relations.
+     */
+    public function findPublishedActive(?int $limit = null)
+    {
+        $query = $this->model->newQuery()
+            ->with(['productTypeRelation', 'productCategoryRelation', 'productApplications'])
+            ->where('is_active', true)
+            ->where('is_published', true)
+            ->orderByDesc('published_at')
+            ->orderByDesc('created_at');
+
+        if ($limit !== null) {
+            $query->limit($limit);
+        }
+
+        return $query->get();
+    }
+
+    /**
+     * Find an active and published product by slug.
+     */
+    public function findPublishedBySlug(string $slug): ?\Illuminate\Database\Eloquent\Model
+    {
+        return $this->model->newQuery()
+            ->with([
+                'productTypeRelation',
+                'productCategoryRelation',
+                'wheelConfigurationRelation',
+                'loadCapacityRelation',
+                'wheelbaseRelation',
+                'horsePowerRelation',
+                'seatingCapacityRelation',
+                'tagRelation',
+                'productApplications',
+            ])
+            ->where('is_active', true)
+            ->where('is_published', true)
+            ->where('slug', $slug)
+            ->first();
+    }
+
+    /**
+     * Increment total_views for a product record.
+     */
+    public function incrementViews(string $id): void
+    {
+        $this->model->newQuery()
+            ->where('id', $id)
+            ->increment('total_views');
+    }
 }

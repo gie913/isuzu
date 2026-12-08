@@ -9,12 +9,7 @@ use Illuminate\Support\Facades\Validator;
 
 class UploadSetupController extends BaseController
 {
-    protected UploadSetupService $uploadSetupService;
-
-    public function __construct(UploadSetupService $uploadSetupService)
-    {
-        $this->uploadSetupService = $uploadSetupService;
-    }
+    public function __construct(protected UploadSetupService $uploadSetupService) {}
 
     public function index(): JsonResponse
     {

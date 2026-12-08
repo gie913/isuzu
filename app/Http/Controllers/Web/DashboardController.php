@@ -8,12 +8,7 @@ use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    protected DashboardService $dashboardService;
-
-    public function __construct(DashboardService $dashboardService)
-    {
-        $this->dashboardService = $dashboardService;
-    }
+    public function __construct(protected DashboardService $dashboardService) {}
 
     /**
      * Display the admin dashboard with live metrics.
@@ -28,9 +23,9 @@ class DashboardController extends Controller
             'mostViewedProducts'  => $data['most_viewed_products'] ?? collect(),
             'mostViewedNews'      => $data['most_viewed_news'] ?? collect(),
             'mostViewedContents'  => $data['most_viewed_contents'] ?? collect(),
-            'moduleName'          => 'Dashboard',
+            'moduleName'          => __('label.dashboard'),
             'breadcrumbs'         => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
             ],
         ]);
     }

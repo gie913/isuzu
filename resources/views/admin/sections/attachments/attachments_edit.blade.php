@@ -13,7 +13,7 @@
         <div class="hero-text">
             <span class="eyebrow">Workspace · Attachments</span>
             <h1 class="hero-title">Edit Attachment</h1>
-            <p class="hero-sub">Update record details for <strong>{{ $item->name ?? 'Record' }}</strong>.</p>
+            <p class="hero-sub">{!! __('label.update_record_details_for', ['name' => e($item->name ?? __('label.record'))]) !!}</p>
         </div>
         <div class="hero-actions">
             {{ btn_update(null, 'editForm') }}
@@ -38,7 +38,7 @@
         <section class="col-12 card">
             <div class="card-head">
                 <div class="card-title-wrap">
-                    <span class="eyebrow">Information</span>
+                    <span class="eyebrow">{{ __('label.information') }}</span>
                     <h2 class="card-title">Edit Attachment</h2>
                 </div>
                 <span class="badge {{ $item->is_active ? 'success dot' : 'dot' }}">
@@ -52,7 +52,7 @@
                 <div class="form-grid">
                     <div class="field">
                         <label class="field-label" for="category">
-                            Category <span class="req">*</span>
+                            {{ __('label.category') }} <span class="req">*</span>
                         </label>
                         <input id="category" name="category" class="input @error('category') is-invalid @enderror" type="text" value="{{ old('category', $item->category) }}" required>
                         @error('category')
@@ -61,7 +61,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="title">
-                            Title <span class="req">*</span>
+                            {{ __('label.title') }} <span class="req">*</span>
                         </label>
                         <input id="title" name="title" class="input @error('title') is-invalid @enderror" type="text" value="{{ old('title', $item->title) }}" required>
                         @error('title')
@@ -70,7 +70,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="subtitle">
-                            Subtitle <span class="req">*</span>
+                            {{ __('label.subtitle') }} <span class="req">*</span>
                         </label>
                         <input id="subtitle" name="subtitle" class="input @error('subtitle') is-invalid @enderror" type="text" value="{{ old('subtitle', $item->subtitle) }}" required>
                         @error('subtitle')
@@ -78,7 +78,7 @@
                         @enderror
                     </div>
                     <div class="field span-2">
-                        <label class="field-label" for="description">Description</label>
+                        <label class="field-label" for="description">{{ __('label.description') }}</label>
                         <textarea id="description" name="description" class="textarea @error('description') is-invalid @enderror">{{ old('description', $item->description) }}</textarea>
                         @error('description')
                             <div class="field-error">{{ $message }}</div>
@@ -86,7 +86,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="file">
-                            File <span class="req">*</span>
+                            {{ __('label.file') }} <span class="req">*</span>
                         </label>
                         <input id="file" name="file" class="input @error('file') is-invalid @enderror" type="text" value="{{ old('file', $item->file) }}" required>
                         @error('file')
@@ -95,7 +95,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="period_month">
-                            Period Month <span class="req">*</span>
+                            {{ __('label.period_month') }} <span class="req">*</span>
                         </label>
                         <input id="period_month" name="period_month" class="input @error('period_month') is-invalid @enderror" type="text" value="{{ old('period_month', $item->period_month) }}" required>
                         @error('period_month')
@@ -104,7 +104,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="period_year">
-                            Period Year <span class="req">*</span>
+                            {{ __('label.period_year') }} <span class="req">*</span>
                         </label>
                         <input id="period_year" name="period_year" class="input @error('period_year') is-invalid @enderror" type="text" value="{{ old('period_year', $item->period_year) }}" required>
                         @error('period_year')
@@ -113,7 +113,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="is_published">
-                            Is Published <span class="req">*</span>
+                            {{ __('label.is_published') }} <span class="req">*</span>
                         </label>
                         <input id="is_published" name="is_published" class="input @error('is_published') is-invalid @enderror" type="text" value="{{ old('is_published', $item->is_published) }}" required>
                         @error('is_published')
@@ -122,7 +122,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="published_at">
-                            Published At <span class="req">*</span>
+                            {{ __('label.published_at') }} <span class="req">*</span>
                         </label>
                         <input id="published_at" name="published_at" class="input @error('published_at') is-invalid @enderror" type="text" value="{{ old('published_at', $item->published_at) }}" required>
                         @error('published_at')
@@ -131,7 +131,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="published_by">
-                            Published By <span class="req">*</span>
+                            {{ __('label.published_by') }} <span class="req">*</span>
                         </label>
                         <input id="published_by" name="published_by" class="input @error('published_by') is-invalid @enderror" type="text" value="{{ old('published_by', $item->published_by) }}" required>
                         @error('published_by')
@@ -140,7 +140,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="published_by_name">
-                            Published By Name <span class="req">*</span>
+                            {{ __('label.published_by_name') }} <span class="req">*</span>
                         </label>
                         <input id="published_by_name" name="published_by_name" class="input @error('published_by_name') is-invalid @enderror" type="text" value="{{ old('published_by_name', $item->published_by_name) }}" required>
                         @error('published_by_name')

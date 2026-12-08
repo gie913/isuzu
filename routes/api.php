@@ -171,19 +171,6 @@ Route::prefix('v1')->group(function () {
             Route::delete('/delete/{id}', [\App\Http\Controllers\Api\AttachmentController::class, 'destroy']);
             Route::delete('/{id}', [\App\Http\Controllers\Api\AttachmentController::class, 'destroy']);
         });
-        // Menu Resource API
-        Route::prefix('menus')->group(function () {
-            Route::get('/', [\App\Http\Controllers\Api\MenuController::class, 'index']);
-            Route::get('/list', [\App\Http\Controllers\Api\MenuController::class, 'index']);
-            Route::get('/list/data', [\App\Http\Controllers\Api\MenuController::class, 'index']);
-            Route::post('/create', [\App\Http\Controllers\Api\MenuController::class, 'store']);
-            Route::post('/', [\App\Http\Controllers\Api\MenuController::class, 'store']);
-            Route::get('/{id}', [\App\Http\Controllers\Api\MenuController::class, 'show']);
-            Route::put('/update/{id}', [\App\Http\Controllers\Api\MenuController::class, 'update']);
-            Route::put('/{id}', [\App\Http\Controllers\Api\MenuController::class, 'update']);
-            Route::delete('/delete/{id}', [\App\Http\Controllers\Api\MenuController::class, 'destroy']);
-            Route::delete('/{id}', [\App\Http\Controllers\Api\MenuController::class, 'destroy']);
-        });
         // Message Resource API
         Route::prefix('messages')->group(function () {
             Route::get('/', [\App\Http\Controllers\Api\MessageController::class, 'index']);
@@ -313,6 +300,19 @@ Route::prefix('v1')->group(function () {
             Route::put('/{id}', [\App\Http\Controllers\Api\PageContentController::class, 'update']);
             Route::delete('/delete/{id}', [\App\Http\Controllers\Api\PageContentController::class, 'destroy']);
             Route::delete('/{id}', [\App\Http\Controllers\Api\PageContentController::class, 'destroy']);
+        });
+                // Menu Resource API
+        Route::prefix('menus')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Api\MenuController::class, 'index']);
+            Route::get('/list', [\App\Http\Controllers\Api\MenuController::class, 'index']);
+            Route::get('/list/data', [\App\Http\Controllers\Api\MenuController::class, 'index']);
+            Route::post('/create', [\App\Http\Controllers\Api\MenuController::class, 'store']);
+            Route::post('/', [\App\Http\Controllers\Api\MenuController::class, 'store']);
+            Route::get('/{id}', [\App\Http\Controllers\Api\MenuController::class, 'show']);
+            Route::put('/update/{id}', [\App\Http\Controllers\Api\MenuController::class, 'update']);
+            Route::put('/{id}', [\App\Http\Controllers\Api\MenuController::class, 'update']);
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Api\MenuController::class, 'destroy']);
+            Route::delete('/{id}', [\App\Http\Controllers\Api\MenuController::class, 'destroy']);
         });
         /*==new route==*/
 

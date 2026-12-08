@@ -25,4 +25,17 @@ class SqlBrochureRepository extends SqlBaseRepository
             ->where('is_active', true)
             ->first();
     }
+
+    /**
+     * Get active and published brochures ordered by latest brochure_date / created_at.
+     */
+    public function findPublishedActive()
+    {
+        return $this->model->newQuery()
+            ->where('is_active', true)
+            ->where('is_published', true)
+            ->orderByDesc('brochure_date')
+            ->orderByDesc('created_at')
+            ->get();
+    }
 }

@@ -13,12 +13,7 @@ use Illuminate\View\View;
 
 class BaseSetupController extends Controller
 {
-    protected BaseSetupService $baseSetupService;
-
-    public function __construct(BaseSetupService $baseSetupService)
-    {
-        $this->baseSetupService = $baseSetupService;
-    }
+    public function __construct(protected BaseSetupService $baseSetupService) {}
 
     /**
      * Display client-side datatable list view.
@@ -36,7 +31,7 @@ class BaseSetupController extends Controller
             'moduleCode'  => $this->baseSetupService->findModuleCode(),
             'access'      =>  ModuleAccess::findByMRoleIdByMCMSModuleCode($user->m_role_id,$this->baseSetupService->findModuleCode()),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Base Setups', 'url' => route('admin.base_setups.index')],
             ],
         ]);
@@ -58,9 +53,9 @@ class BaseSetupController extends Controller
             'moduleCode'  => $this->baseSetupService->findModuleCode(),
             'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->baseSetupService->findModuleCode()),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Base Setups', 'url' => route('admin.base_setups.index')],
-                ['name' => 'Server-Side List', 'url' => route('admin.base_setups.list')],
+                ['name' => __('label.server_side_list'), 'url' => route('admin.base_setups.list')],
             ],
             'ajaxEndpoint' => route('admin.base_setups.list.data'),
         ]);
@@ -139,7 +134,7 @@ class BaseSetupController extends Controller
 
             $actionsParts = [];
             if ($access->can_read) {
-                $actionsParts[] = btn_detail(route('admin.base_setups.show', $item->id), 'View details');
+                $actionsParts[] = btn_detail(route('admin.base_setups.show', $item->id), __('label.view_details'));
             }
             if ($access->can_update) {
                 $actionsParts[] = btn_edit(route('admin.base_setups.edit', $item->id), 'Edit Base Setup');
@@ -208,7 +203,7 @@ class BaseSetupController extends Controller
         return view('admin.sections.base_setups.base_setups_add', [
             'moduleName'  => $this->baseSetupService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Base Setups', 'url' => route('admin.base_setups.index')],
                 ['name' => 'Add Base Setup', 'url' => route('admin.base_setups.add')],
             ],
@@ -230,7 +225,7 @@ class BaseSetupController extends Controller
             'item'        => $res['data'],
             'moduleName'  => $this->baseSetupService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Base Setups', 'url' => route('admin.base_setups.index')],
                 ['name' => 'Base Setup Details', 'url' => route('admin.base_setups.show', $id)],
             ],
@@ -252,7 +247,7 @@ class BaseSetupController extends Controller
             'item'        => $res['data'],
             'moduleName'  => $this->baseSetupService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Base Setups', 'url' => route('admin.base_setups.index')],
                 ['name' => 'Edit Base Setup', 'url' => route('admin.base_setups.edit', $id)],
             ],

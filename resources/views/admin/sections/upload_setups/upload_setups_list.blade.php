@@ -11,9 +11,9 @@
 <main class="content">
     <section class="hero">
         <div class="hero-text">
-            <span class="eyebrow">Workspace · Management</span>
+            <span class="eyebrow">{{ __('label.workspace') }} · {{ __('label.management') }}</span>
             <h1 class="hero-title">Upload setups</h1>
-            <p class="hero-sub">Manage and browse Upload setups records.</p>
+            <p class="hero-sub">{{ __('label.manage_and_browse_records', ['module' => __('label.upload_setup')]) }}</p>
         </div>
         <div class="hero-actions">
             <a href="{{ route('admin.upload_setups.list') }}" class="btn btn--ghost">
@@ -61,22 +61,22 @@
                             <th style="width:32px">
                                 <label class="check"><input type="checkbox" id="selectAll"><span class="box"></span></label>
                             </th>
-                            <th>M Module Id</th>
-                            <th>Name</th>
-                            <th>Path</th>
-                            <th>Type</th>
-                            <th>Allowed Files</th>
-                            <th>Is Resized</th>
-                            <th>Pic Height</th>
-                            <th>Pic Width</th>
-                            <th>Is Cropped</th>
-                            <th>Ratio Height</th>
-                            <th>Ratio Width</th>
-                            <th>Using Thumb</th>
-                            <th>Thumb Height</th>
-                            <th>Thumb Width</th>
-                            <th>Max Size</th>
-                            <th>Is External Storage</th>
+                            <th>{{ __('label.m_module_id') }}</th>
+                            <th>{{ __('label.name') }}</th>
+                            <th>{{ __('label.path') }}</th>
+                            <th>{{ __('label.type') }}</th>
+                            <th>{{ __('label.allowed_files') }}</th>
+                            <th>{{ __('label.is_resized') }}</th>
+                            <th>{{ __('label.pic_height') }}</th>
+                            <th>{{ __('label.pic_width') }}</th>
+                            <th>{{ __('label.is_cropped') }}</th>
+                            <th>{{ __('label.ratio_height') }}</th>
+                            <th>{{ __('label.ratio_width') }}</th>
+                            <th>{{ __('label.using_thumb') }}</th>
+                            <th>{{ __('label.thumb_height') }}</th>
+                            <th>{{ __('label.thumb_width') }}</th>
+                            <th>{{ __('label.max_size') }}</th>
+                            <th>{{ __('label.is_external_storage') }}</th>
                             <th style="text-align:right">{{ __('label.actions') }}</th>
                         </tr>
                     </thead>

@@ -13,7 +13,7 @@
         <div class="hero-text">
             <span class="eyebrow">Workspace · Attachments</span>
             <h1 class="hero-title">{{ $item->name ?? 'Record' }}</h1>
-            <p class="hero-sub">Complete details and metadata overview.</p>
+            <p class="hero-sub">{{ __('label.complete_details_overview') }}</p>
         </div>
         <div class="hero-actions">
             <a href="{{ route('admin.attachments.edit', $item->id) }}" class="btn btn--primary">
@@ -28,7 +28,7 @@
         <section class="col-12 card">
             <div class="card-head">
                 <div class="card-title-wrap">
-                    <span class="eyebrow">Information detail</span>
+                    <span class="eyebrow">{{ __('label.information_detail') }}</span>
                     <h2 class="card-title">Attachment overview</h2>
                 </div>
                 @if($item->is_active)
@@ -40,54 +40,54 @@
 
             <div class="form-grid">
                 <div class="field">
-                    <label class="field-label">Category</label>
+                    <label class="field-label">{{ __('label.category') }}</label>
                     <input class="input" type="text" value="{{ $item->category }}" readonly disabled>
                 </div>
                 <div class="field">
-                    <label class="field-label">Title</label>
+                    <label class="field-label">{{ __('label.title') }}</label>
                     <input class="input" type="text" value="{{ $item->title }}" readonly disabled>
                 </div>
                 <div class="field">
-                    <label class="field-label">Subtitle</label>
+                    <label class="field-label">{{ __('label.subtitle') }}</label>
                     <input class="input" type="text" value="{{ $item->subtitle }}" readonly disabled>
                 </div>
                 <div class="field span-2">
-                    <label class="field-label">Description</label>
+                    <label class="field-label">{{ __('label.description') }}</label>
                     <textarea class="textarea" readonly disabled>{{ $item->description ?? '-' }}</textarea>
                 </div>
                 <div class="field">
-                    <label class="field-label">File</label>
+                    <label class="field-label">{{ __('label.file') }}</label>
                     <input class="input" type="text" value="{{ $item->file }}" readonly disabled>
                 </div>
                 <div class="field">
-                    <label class="field-label">Period Month</label>
+                    <label class="field-label">{{ __('label.period_month') }}</label>
                     <input class="input" type="text" value="{{ $item->period_month }}" readonly disabled>
                 </div>
                 <div class="field">
-                    <label class="field-label">Period Year</label>
+                    <label class="field-label">{{ __('label.period_year') }}</label>
                     <input class="input" type="text" value="{{ $item->period_year }}" readonly disabled>
                 </div>
                 <div class="field">
-                    <label class="field-label">Is Published</label>
+                    <label class="field-label">{{ __('label.is_published') }}</label>
                     <input class="input" type="text" value="{{ $item->is_published }}" readonly disabled>
                 </div>
                 <div class="field">
-                    <label class="field-label">Published At</label>
+                    <label class="field-label">{{ __('label.published_at') }}</label>
                     <input class="input" type="text" value="{{ $item->published_at }}" readonly disabled>
                 </div>
                 <div class="field">
-                    <label class="field-label">Published By</label>
+                    <label class="field-label">{{ __('label.published_by') }}</label>
                     <input class="input" type="text" value="{{ $item->published_by }}" readonly disabled>
                 </div>
                 <div class="field">
-                    <label class="field-label">Published By Name</label>
+                    <label class="field-label">{{ __('label.published_by_name') }}</label>
                     <input class="input" type="text" value="{{ $item->published_by_name }}" readonly disabled>
                 </div>
 
                 <!-- Audit & System Meta Separator -->
                 <div class="field span-2" style="margin-top: 10px; padding-top: 16px; border-top: 1px dashed var(--border, #e2e8f0);">
                     <div style="display: flex; align-items: center; gap: 8px;">
-                        <span class="eyebrow" style="color: var(--t-light, #64748b);">Audit & System Information</span>
+                        <span class="eyebrow" style="color: var(--t-light, #64748b);">{{ __('label.audit_system_information') }}</span>
                     </div>
                 </div>
 
@@ -97,17 +97,17 @@
                 </div>
 
                 <div class="field">
-                    <label class="field-label">Created By</label>
+                    <label class="field-label">{{ __('label.created_by') }}</label>
                     <input class="input" type="text" value="{{ $item->creator ? ($item->creator->name . ($item->creator->username ? ' (@' . $item->creator->username . ')' : '')) : ($item->created_by ?? '-') }}" readonly disabled>
                 </div>
 
                 <div class="field">
-                    <label class="field-label">Updated At</label>
+                    <label class="field-label">{{ __('label.updated_at') }}</label>
                     <input class="input" type="text" value="{{ $item->updated_at ? $item->updated_at->format('Y-m-d H:i:s') : '-' }}" readonly disabled>
                 </div>
 
                 <div class="field">
-                    <label class="field-label">Updated By</label>
+                    <label class="field-label">{{ __('label.updated_by') }}</label>
                     <input class="input" type="text" value="{{ $item->updater ? ($item->updater->name . ($item->updater->username ? ' (@' . $item->updater->username . ')' : '')) : ($item->updated_by ?? '-') }}" readonly disabled>
                 </div>
             </div>

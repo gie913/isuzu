@@ -25,7 +25,7 @@
         <section class="col-12 card">
             <div class="card-head">
                 <div class="card-title-wrap">
-                    <span class="eyebrow">Information detail</span>
+                    <span class="eyebrow">{{ __('label.information_detail') }}</span>
                     <h2 class="card-title">Module Information</h2>
                 </div>
                 <div style="display: flex; gap: 8px;">
@@ -42,44 +42,44 @@
 
             <div class="form-grid">
                 <div class="field">
-                    <label class="field-label">Module Code / Key</label>
+                    <label class="field-label">{{ __('label.module_code_key') }}</label>
                     <input class="input" type="text" value="{{ $item->name }}" readonly disabled style="font-family: var(--font-mono, monospace);">
                 </div>
 
                 <div class="field">
-                    <label class="field-label">Display Label</label>
+                    <label class="field-label">{{ __('label.display_label') }}</label>
                     <input class="input" type="text" value="{{ $item->label ?? '-' }}" readonly disabled>
                 </div>
 
                 <div class="field">
-                    <label class="field-label">Parent Module</label>
+                    <label class="field-label">{{ __('label.parent_module') }}</label>
                     <input class="input" type="text" value="{{ $item->parent ? ($item->parent->label ?? $item->parent->name) . ' (' . $item->parent->name . ')' : 'None (Root Level)' }}" readonly disabled>
                 </div>
 
                 <div class="field">
-                    <label class="field-label">Sort Number</label>
+                    <label class="field-label">{{ __('label.sort_number') }}</label>
                     <input class="input" type="text" value="{{ $item->sort_number ?? '-' }}" readonly disabled>
                 </div>
 
                 <div class="field">
-                    <label class="field-label">Route Path / URL</label>
+                    <label class="field-label">{{ __('label.route_path_url') }}</label>
                     <input class="input" type="text" value="{{ $item->path ?? '-' }}" readonly disabled style="font-family: var(--font-mono, monospace);">
                 </div>
 
                 <div class="field">
-                    <label class="field-label">Icon Identifier</label>
+                    <label class="field-label">{{ __('label.icon_identifier') }}</label>
                     <input class="input" type="text" value="{{ $item->icon ?? '-' }}" readonly disabled>
                 </div>
 
                 <div class="field span-2">
-                    <label class="field-label">Resource / Controller Class</label>
+                    <label class="field-label">{{ __('label.resource_controller_class') }}</label>
                     <input class="input" type="text" value="{{ $item->resource_class ?? '-' }}" readonly disabled style="font-family: var(--font-mono, monospace);">
                 </div>
 
                 <!-- Audit & System Meta Separator -->
                 <div class="field span-2" style="margin-top: 10px; padding-top: 16px; border-top: 1px dashed var(--border, #e2e8f0);">
                     <div style="display: flex; align-items: center; gap: 8px;">
-                        <span class="eyebrow" style="color: var(--t-light, #64748b);">Audit & System Information</span>
+                        <span class="eyebrow" style="color: var(--t-light, #64748b);">{{ __('label.audit_system_information') }}</span>
                     </div>
                 </div>
 
@@ -89,17 +89,17 @@
                 </div>
 
                 <div class="field">
-                    <label class="field-label">Created By</label>
+                    <label class="field-label">{{ __('label.created_by') }}</label>
                     <input class="input" type="text" value="{{ $item->creator ? ($item->creator->name . ($item->creator->username ? ' (@' . $item->creator->username . ')' : '')) : ($item->created_by ?? '-') }}" readonly disabled>
                 </div>
 
                 <div class="field">
-                    <label class="field-label">Updated At</label>
+                    <label class="field-label">{{ __('label.updated_at') }}</label>
                     <input class="input" type="text" value="{{ $item->updated_at ? $item->updated_at->format('Y-m-d H:i:s') : '-' }}" readonly disabled>
                 </div>
 
                 <div class="field">
-                    <label class="field-label">Updated By</label>
+                    <label class="field-label">{{ __('label.updated_by') }}</label>
                     <input class="input" type="text" value="{{ $item->updater ? ($item->updater->name . ($item->updater->username ? ' (@' . $item->updater->username . ')' : '')) : ($item->updated_by ?? '-') }}" readonly disabled>
                 </div>
             </div>

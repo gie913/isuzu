@@ -15,14 +15,10 @@ use Illuminate\View\View;
 
 class UserController extends Controller
 {
-    protected UserService $userService;
-    protected RoleService $roleService;
-
-    public function __construct(UserService $userService, RoleService $roleService)
-    {
-        $this->userService = $userService;
-        $this->roleService = $roleService;
-    }
+    public function __construct(
+        protected UserService $userService,
+        protected RoleService $roleService
+    ) {}
 
     /**
      * Display users list view.
@@ -46,7 +42,7 @@ class UserController extends Controller
             'moduleName'  => $this->userService->findModuleName(),
             'moduleCode'  => $this->userService->findModuleCode(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Users', 'url' => route('admin.users.index')],
             ],
             'apiEndpoints' => [
@@ -73,9 +69,9 @@ class UserController extends Controller
             'moduleName'  => $this->userService->findModuleName(),
             'moduleCode'  => $this->userService->findModuleCode(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Users', 'url' => route('admin.users.index')],
-                ['name' => 'Server-Side List', 'url' => route('admin.users.list')],
+                ['name' => __('label.server_side_list'), 'url' => route('admin.users.list')],
             ],
             'ajaxEndpoint' => route('admin.users.list.data'),
         ]);
@@ -121,7 +117,7 @@ class UserController extends Controller
             $avatarClass = 'ma-' . (($idx % 6) + 1);
 
             $actionsHtml = '<div class="data-cell-actions" style="justify-content: flex-end;">'
-                . btn_detail(route('admin.users.show', $user->id), 'View details') . ' '
+                . btn_detail(route('admin.users.show', $user->id), __('label.view_details')) . ' '
                 . btn_edit(route('admin.users.edit', $user->id), 'Edit user') . ' '
                 . btn_delete(route('admin.users.destroy', $user->id), null, 'Delete user', null, $user->name ?? $user->username ?? 'this user')
                 . '</div>';
@@ -179,7 +175,7 @@ class UserController extends Controller
             'roles'       => $roles,
             'moduleName'  => $this->userService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Users', 'url' => route('admin.users.index')],
                 ['name' => 'Add User', 'url' => route('admin.users.add')],
             ],
@@ -211,7 +207,7 @@ class UserController extends Controller
             'roles'       => $roles,
             'moduleName'  => $this->userService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Users', 'url' => route('admin.users.index')],
                 ['name' => 'Edit User', 'url' => route('admin.users.edit', $id)],
             ],
@@ -298,7 +294,7 @@ class UserController extends Controller
             'user'        => $res['data'],
             'moduleName'  => $this->userService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Users', 'url' => route('admin.users.index')],
                 ['name' => 'User Details', 'url' => route('admin.users.show', $id)],
             ],
@@ -343,7 +339,7 @@ class UserController extends Controller
             'user'        => $user,
             'moduleName'  => 'My Profile',
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'My Profile', 'url' => route('admin.my-profile')],
             ],
         ]);
@@ -389,7 +385,7 @@ class UserController extends Controller
             'user'        => $user,
             'moduleName'  => 'Change Password',
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Change Password', 'url' => route('admin.change-password')],
             ],
         ]);

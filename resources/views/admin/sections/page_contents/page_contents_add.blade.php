@@ -13,7 +13,7 @@
         <div class="hero-text">
             <span class="eyebrow">Workspace · Page Contents</span>
             <h1 class="hero-title">Add Page Content</h1>
-            <p class="hero-sub">Create a new record in Page Contents.</p>
+            <p class="hero-sub">{{ __('label.create_new_record_in', ['module' => __('label.page_content')]) }}</p>
         </div>
         <div class="hero-actions">
             {{ btn_save(null, 'addForm') }}
@@ -38,7 +38,7 @@
         <section class="col-12 card">
             <div class="card-head">
                 <div class="card-title-wrap">
-                    <span class="eyebrow">Information</span>
+                    <span class="eyebrow">{{ __('label.information') }}</span>
                     <h2 class="card-title">Page Content details</h2>
                 </div>
             </div>
@@ -48,7 +48,7 @@
                 <div class="form-grid">
                     <div class="field">
                         <label class="field-label" for="t_content_id">
-                            T Content Id <span class="req">*</span>
+                            {{ __('label.t_content_id') }} <span class="req">*</span>
                         </label>
                         <input id="t_content_id" name="t_content_id" class="input @error('t_content_id') is-invalid @enderror" type="text" placeholder="Enter T Content Id" value="{{ old('t_content_id') }}" required>
                         @error('t_content_id')
@@ -57,7 +57,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="t_page_id">
-                            T Page Id <span class="req">*</span>
+                            {{ __('label.t_page_id') }} <span class="req">*</span>
                         </label>
                         <input id="t_page_id" name="t_page_id" class="input @error('t_page_id') is-invalid @enderror" type="text" placeholder="Enter T Page Id" value="{{ old('t_page_id') }}" required>
                         @error('t_page_id')
@@ -66,7 +66,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="sort_number">
-                            Sort Number <span class="req">*</span>
+                            {{ __('label.sort_number') }} <span class="req">*</span>
                         </label>
                         <input id="sort_number" name="sort_number" class="input @error('sort_number') is-invalid @enderror" type="text" placeholder="Enter Sort Number" value="{{ old('sort_number') }}" required>
                         @error('sort_number')

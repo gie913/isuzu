@@ -9,12 +9,7 @@ use Illuminate\Support\Facades\Validator;
 
 class MenuController extends BaseController
 {
-    protected MenuService $menuService;
-
-    public function __construct(MenuService $menuService)
-    {
-        $this->menuService = $menuService;
-    }
+    public function __construct(protected MenuService $menuService) {}
 
     public function index(): JsonResponse
     {

@@ -11,9 +11,9 @@
 <main class="content">
     <section class="hero">
         <div class="hero-text">
-            <span class="eyebrow">Workspace · Management</span>
+            <span class="eyebrow">{{ __('label.workspace') }} · {{ __('label.management') }}</span>
             <h1 class="hero-title">roles</h1>
-            <p class="hero-sub">Manage and browse roles records.</p>
+            <p class="hero-sub">{{ __('label.manage_and_browse_records', ['module' => __('label.role')]) }}</p>
         </div>
         <div class="hero-actions">
             <a href="{{ route('admin.roles.list') }}" class="btn btn--ghost">
@@ -62,7 +62,7 @@
                                 <label class="check"><input type="checkbox" id="selectAll"><span class="box"></span></label>
                             </th>
                             <th>{{ __('label.name') }}</th>
-                            <th>Description</th>
+                            <th>{{ __('label.description') }}</th>
                             <th style="text-align:right">{{ __('label.actions') }}</th>
                         </tr>
                     </thead>

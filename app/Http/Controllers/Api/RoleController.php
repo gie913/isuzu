@@ -9,12 +9,7 @@ use Illuminate\Support\Facades\Validator;
 
 class RoleController extends BaseController
 {
-    protected RoleService $roleService;
-
-    public function __construct(RoleService $roleService)
-    {
-        $this->roleService = $roleService;
-    }
+    public function __construct(protected RoleService $roleService) {}
 
     public function index(): JsonResponse
     {

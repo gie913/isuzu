@@ -25,4 +25,17 @@ class SqlBannerRepository extends SqlBaseRepository
             ->where('is_active', true)
             ->first();
     }
+
+    /**
+     * Get active and published banners ordered by latest created_at.
+     */
+    public function findPublishedActive()
+    {
+        return $this->model->newQuery()
+            ->where('is_active', true)
+            ->where('is_published', true)
+            ->orderByDesc('published_at')
+            ->orderByDesc('created_at')
+            ->get();
+    }
 }

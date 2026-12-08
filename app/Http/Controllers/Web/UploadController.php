@@ -12,12 +12,7 @@ use Illuminate\View\View;
 
 class UploadController extends Controller
 {
-    protected UploadService $uploadService;
-
-    public function __construct(UploadService $uploadService)
-    {
-        $this->uploadService = $uploadService;
-    }
+    public function __construct(protected UploadService $uploadService) {}
 
     /**
      * Display client-side datatable list view.
@@ -35,7 +30,7 @@ class UploadController extends Controller
             'moduleName'  => $this->uploadService->findModuleName(),
             'moduleCode'  => $this->uploadService->findModuleCode(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Uploads', 'url' => route('admin.uploads.index')],
             ],
         ]);
@@ -54,9 +49,9 @@ class UploadController extends Controller
             'moduleName'  => $this->uploadService->findModuleName(),
             'moduleCode'  => $this->uploadService->findModuleCode(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Uploads', 'url' => route('admin.uploads.index')],
-                ['name' => 'Server-Side List', 'url' => route('admin.uploads.list')],
+                ['name' => __('label.server_side_list'), 'url' => route('admin.uploads.list')],
             ],
             'ajaxEndpoint' => route('admin.uploads.list.data'),
         ]);
@@ -111,7 +106,7 @@ class UploadController extends Controller
             $avatarClass = 'ma-' . (($idx % 6) + 1);
 
             $actionsHtml = '<div class="data-cell-actions" style="justify-content: flex-end;">'
-                . btn_detail(route('admin.uploads.show', $item->id), 'View details') . ' '
+                . btn_detail(route('admin.uploads.show', $item->id), __('label.view_details')) . ' '
                 . btn_edit(route('admin.uploads.edit', $item->id), 'Edit Uploads') . ' '
                 . btn_delete(route('admin.uploads.destroy', $item->id), null, 'Delete Uploads', null, $item->m_upload_setup_id ?? 'Uploads')
                 . '</div>';
@@ -162,7 +157,7 @@ class UploadController extends Controller
         return view('admin.sections.uploads.uploads_add', [
             'moduleName'  => $this->uploadService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Uploads', 'url' => route('admin.uploads.index')],
                 ['name' => 'Add Uploads', 'url' => route('admin.uploads.add')],
             ],
@@ -184,7 +179,7 @@ class UploadController extends Controller
             'item'        => $res['data'],
             'moduleName'  => $this->uploadService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Uploads', 'url' => route('admin.uploads.index')],
                 ['name' => 'Uploads Details', 'url' => route('admin.uploads.show', $id)],
             ],
@@ -206,7 +201,7 @@ class UploadController extends Controller
             'item'        => $res['data'],
             'moduleName'  => $this->uploadService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Uploads', 'url' => route('admin.uploads.index')],
                 ['name' => 'Edit Uploads', 'url' => route('admin.uploads.edit', $id)],
             ],

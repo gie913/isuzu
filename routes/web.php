@@ -10,58 +10,15 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-// Frontend Landing Page (Index)
-Route::get('/', function () {
-    return view('frontend.index');
-})->name('index');
+
 
 include('dynamic_web_route.php');
 
-
-// Backward compatibility for /mockup
-Route::get('/mockup', function () {
-    return redirect()->route('index');
-});
-
-// Frontend Produk Page
-Route::get('/produk', function () {
-    return view('frontend.produk');
-})->name('produk');
-
-// Frontend Detail Produk Page
-Route::get('/detail-produk', function () {
-    return view('frontend.detail_produk');
-})->name('detail-produk');
-
-// Frontend Layanan Page
-Route::get('/layanan', function () {
-    return view('frontend.layanan');
-})->name('layanan');
-
-// Frontend Sparepart Page
-Route::get('/sparepart', function () {
-    return view('frontend.sparepart');
-})->name('sparepart');
-
-// Frontend Berita / News Page
-Route::get('/news', function () {
-    return view('frontend.news');
-})->name('news');
-
-// Frontend Brosur Page
-Route::get('/brosur', function () {
-    return view('frontend.brosur');
-})->name('brosur');
-
-// Frontend Kontak Page
-Route::get('/kontak', function () {
-    return view('frontend.kontak');
-})->name('kontak');
-
-// Fallback named route for standard Laravel auth redirection
-Route::get('/login', function () {
-    return redirect()->route('admin.login');
-})->name('login');
+// Supplementary frontend routes for views not yet in t_page and contact form submit
+Route::get('/detail-produk', [\App\Http\Controllers\Web\FEProductController::class, 'detail'])->name('detail-produk');
+Route::get('/brosur', [\App\Http\Controllers\Web\FEBrochureController::class, 'index'])->name('brosur');
+Route::get('/sparepart', [\App\Http\Controllers\Web\FESparepartController::class, 'index'])->name('sparepart');
+Route::post('/kontak', [\App\Http\Controllers\Web\ContactController::class, 'submit'])->name('kontak.submit');
 
 Route::prefix('admin')->name('admin.')->group(function () {
     // Auth Routes (Guest)
@@ -245,21 +202,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::delete('/delete/{id}', [\App\Http\Controllers\Web\AttachmentController::class, 'destroy'])->name('delete');
             Route::delete('/{id}', [\App\Http\Controllers\Web\AttachmentController::class, 'destroy'])->name('destroy');
         });
-        // Menu Module
-        Route::prefix('menus')->name('menus.')->group(function () {
-            Route::get('/', [\App\Http\Controllers\Web\MenuController::class, 'index'])->name('index');
-            Route::get('/list', [\App\Http\Controllers\Web\MenuController::class, 'listAjaxView'])->name('list');
-            Route::get('/list/data', [\App\Http\Controllers\Web\MenuController::class, 'listAjaxData'])->name('list.data');
-            Route::get('/add', [\App\Http\Controllers\Web\MenuController::class, 'add'])->name('add');
-            Route::post('/create', [\App\Http\Controllers\Web\MenuController::class, 'store'])->name('create');
-            Route::post('/', [\App\Http\Controllers\Web\MenuController::class, 'store'])->name('store');
-            Route::get('/{id}', [\App\Http\Controllers\Web\MenuController::class, 'show'])->name('show');
-            Route::get('/{id}/edit', [\App\Http\Controllers\Web\MenuController::class, 'edit'])->name('edit');
-            Route::put('/update/{id}', [\App\Http\Controllers\Web\MenuController::class, 'update'])->name('update');
-            Route::match(['put', 'post'], '/{id}', [\App\Http\Controllers\Web\MenuController::class, 'update'])->name('update.legacy');
-            Route::delete('/delete/{id}', [\App\Http\Controllers\Web\MenuController::class, 'destroy'])->name('delete');
-            Route::delete('/{id}', [\App\Http\Controllers\Web\MenuController::class, 'destroy'])->name('destroy');
-        });
         // Message Module
         Route::prefix('messages')->name('messages.')->group(function () {
             Route::get('/', [\App\Http\Controllers\Web\MessageController::class, 'index'])->name('index');
@@ -421,6 +363,22 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::delete('/delete/{id}', [\App\Http\Controllers\Web\PageContentController::class, 'destroy'])->name('delete');
             Route::delete('/delete/{id}', [\App\Http\Controllers\Web\PageContentController::class, 'destroy'])->name('destroy');
             Route::delete('/{id}', [\App\Http\Controllers\Web\PageContentController::class, 'destroy']);
+        });
+                // Menu Module
+        Route::prefix('menus')->name('menus.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Web\MenuController::class, 'index'])->name('index');
+            Route::get('/list', [\App\Http\Controllers\Web\MenuController::class, 'listAjaxView'])->name('list');
+            Route::get('/list/data', [\App\Http\Controllers\Web\MenuController::class, 'listAjaxData'])->name('list.data');
+            Route::get('/add', [\App\Http\Controllers\Web\MenuController::class, 'add'])->name('add');
+            Route::post('/create', [\App\Http\Controllers\Web\MenuController::class, 'store'])->name('create');
+            Route::post('/', [\App\Http\Controllers\Web\MenuController::class, 'store'])->name('store');
+            Route::get('/{id}', [\App\Http\Controllers\Web\MenuController::class, 'show'])->name('show');
+            Route::get('/{id}/edit', [\App\Http\Controllers\Web\MenuController::class, 'edit'])->name('edit');
+            Route::put('/update/{id}', [\App\Http\Controllers\Web\MenuController::class, 'update'])->name('update');
+            Route::match(['put', 'post'], '/{id}', [\App\Http\Controllers\Web\MenuController::class, 'update']);
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Web\MenuController::class, 'destroy'])->name('delete');
+            Route::delete('/delete/{id}', [\App\Http\Controllers\Web\MenuController::class, 'destroy'])->name('destroy');
+            Route::delete('/{id}', [\App\Http\Controllers\Web\MenuController::class, 'destroy']);
         });
         /*==new route==*/
     });

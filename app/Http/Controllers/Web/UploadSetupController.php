@@ -12,12 +12,7 @@ use Illuminate\View\View;
 
 class UploadSetupController extends Controller
 {
-    protected UploadSetupService $uploadSetupService;
-
-    public function __construct(UploadSetupService $uploadSetupService)
-    {
-        $this->uploadSetupService = $uploadSetupService;
-    }
+    public function __construct(protected UploadSetupService $uploadSetupService) {}
 
     /**
      * Display client-side datatable list view.
@@ -35,7 +30,7 @@ class UploadSetupController extends Controller
             'moduleName'  => $this->uploadSetupService->findModuleName(),
             'moduleCode'  => $this->uploadSetupService->findModuleCode(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Upload setups', 'url' => route('admin.upload_setups.index')],
             ],
         ]);
@@ -54,9 +49,9 @@ class UploadSetupController extends Controller
             'moduleName'  => $this->uploadSetupService->findModuleName(),
             'moduleCode'  => $this->uploadSetupService->findModuleCode(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Upload setups', 'url' => route('admin.upload_setups.index')],
-                ['name' => 'Server-Side List', 'url' => route('admin.upload_setups.list')],
+                ['name' => __('label.server_side_list'), 'url' => route('admin.upload_setups.list')],
             ],
             'ajaxEndpoint' => route('admin.upload_setups.list.data'),
         ]);
@@ -127,7 +122,7 @@ class UploadSetupController extends Controller
             $avatarClass = 'ma-' . (($idx % 6) + 1);
 
             $actionsHtml = '<div class="data-cell-actions" style="justify-content: flex-end;">'
-                . btn_detail(route('admin.upload_setups.show', $item->id), 'View details') . ' '
+                . btn_detail(route('admin.upload_setups.show', $item->id), __('label.view_details')) . ' '
                 . btn_edit(route('admin.upload_setups.edit', $item->id), 'Edit Upload setup') . ' '
                 . btn_delete(route('admin.upload_setups.destroy', $item->id), null, 'Delete Upload setup', null, $item->m_module_id ?? 'Upload setup')
                 . '</div>';
@@ -186,7 +181,7 @@ class UploadSetupController extends Controller
         return view('admin.sections.upload_setups.upload_setups_add', [
             'moduleName'  => $this->uploadSetupService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Upload setups', 'url' => route('admin.upload_setups.index')],
                 ['name' => 'Add Upload setup', 'url' => route('admin.upload_setups.add')],
             ],
@@ -208,7 +203,7 @@ class UploadSetupController extends Controller
             'item'        => $res['data'],
             'moduleName'  => $this->uploadSetupService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Upload setups', 'url' => route('admin.upload_setups.index')],
                 ['name' => 'Upload setup Details', 'url' => route('admin.upload_setups.show', $id)],
             ],
@@ -230,7 +225,7 @@ class UploadSetupController extends Controller
             'item'        => $res['data'],
             'moduleName'  => $this->uploadSetupService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Upload setups', 'url' => route('admin.upload_setups.index')],
                 ['name' => 'Edit Upload setup', 'url' => route('admin.upload_setups.edit', $id)],
             ],

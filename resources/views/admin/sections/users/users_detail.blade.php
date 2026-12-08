@@ -25,7 +25,7 @@
         <section class="col-12 card">
             <div class="card-head">
                 <div class="card-title-wrap">
-                    <span class="eyebrow">Information detail</span>
+                    <span class="eyebrow">{{ __('label.information_detail') }}</span>
                     <h2 class="card-title">User overview</h2>
                 </div>
                 @if($user->is_active)
@@ -57,7 +57,7 @@
                 </div>
 
                 <div class="field">
-                    <label class="field-label">User ID (UUID)</label>
+                    <label class="field-label">{{ __('label.user_id_uuid') }}</label>
                     <input class="input" type="text" value="{{ $user->id }}" readonly disabled style="font-family: var(--font-mono, monospace); font-size: 12px;">
                 </div>
 
@@ -72,7 +72,7 @@
                 </div>
 
                 <div class="field">
-                    <label class="field-label">Last Updated</label>
+                    <label class="field-label">{{ __('label.last_updated') }}</label>
                     <input class="input" type="text" value="{{ $user->updated_at ? $user->updated_at->format('Y-m-d H:i:s') : '-' }}" readonly disabled>
                 </div>
             </div>

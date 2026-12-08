@@ -9,12 +9,7 @@ use Illuminate\Support\Facades\Validator;
 
 class ContentDtlController extends BaseController
 {
-    protected ContentDtlService $contentDtlService;
-
-    public function __construct(ContentDtlService $contentDtlService)
-    {
-        $this->contentDtlService = $contentDtlService;
-    }
+    public function __construct(protected ContentDtlService $contentDtlService) {}
 
     public function index(): JsonResponse
     {

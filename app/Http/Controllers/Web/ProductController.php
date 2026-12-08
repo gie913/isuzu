@@ -14,17 +14,10 @@ use Illuminate\View\View;
 
 class ProductController extends Controller
 {
-    protected ProductService $productService;
-
-    protected SqlGeneralDataRepository $generalDataRepository;
-
     public function __construct(
-        ProductService $productService,
-        SqlGeneralDataRepository $generalDataRepository
-    ) {
-        $this->productService = $productService;
-        $this->generalDataRepository = $generalDataRepository;
-    }
+        protected ProductService $productService,
+        protected SqlGeneralDataRepository $generalDataRepository
+    ) {}
 
     /**
      * Display client-side datatable list view.
@@ -44,7 +37,7 @@ class ProductController extends Controller
             'moduleCode' => $this->productService->findModuleCode(),
             'access' => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->productService->findModuleCode()),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Products', 'url' => route('admin.products.index')],
             ],
         ]);
@@ -66,9 +59,9 @@ class ProductController extends Controller
             'moduleCode' => $this->productService->findModuleCode(),
             'access' => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->productService->findModuleCode()),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Products', 'url' => route('admin.products.index')],
-                ['name' => 'Server-Side List', 'url' => route('admin.products.list')],
+                ['name' => __('label.server_side_list'), 'url' => route('admin.products.list')],
             ],
             'ajaxEndpoint' => route('admin.products.list.data'),
         ]);
@@ -163,7 +156,7 @@ class ProductController extends Controller
 
             $actionsParts = [];
             if (! empty($access->can_read)) {
-                $actionsParts[] = btn_detail(route('admin.products.show', $item->id), 'View details');
+                $actionsParts[] = btn_detail(route('admin.products.show', $item->id), __('label.view_details'));
             }
             if (! empty($access->can_update)) {
                 $actionsParts[] = btn_edit(route('admin.products.edit', $item->id), 'Edit Product');
@@ -238,7 +231,7 @@ class ProductController extends Controller
         return view('admin.sections.products.products_add', array_merge([
             'moduleName' => $this->productService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Products', 'url' => route('admin.products.index')],
                 ['name' => 'Add Products', 'url' => route('admin.products.add')],
             ],
@@ -260,7 +253,7 @@ class ProductController extends Controller
             'item' => $res['data'],
             'moduleName' => $this->productService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Products', 'url' => route('admin.products.index')],
                 ['name' => 'Products Details', 'url' => route('admin.products.show', $id)],
             ],
@@ -282,7 +275,7 @@ class ProductController extends Controller
             'item' => $res['data'],
             'moduleName' => $this->productService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Products', 'url' => route('admin.products.index')],
                 ['name' => 'Edit Products', 'url' => route('admin.products.edit', $id)],
             ],

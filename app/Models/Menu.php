@@ -17,8 +17,22 @@ class Menu extends Model
 
     protected $fillable = [
         'id',
+        'code',
         'name',
-        'description',
+        'redirect_to',
+        'type',
+        'category',
+        'sort_number',
+        'is_devider',
+        'is_submenu',
+        'submenu_from_id',
+        'icon',
+        'submenu_level',
+        'text',
+        'text_lang_eng',
+        'text_lang_ina',
+        'is_published',
+        'is_footer',
         'is_active',
         'created_by',
         'updated_by',
@@ -27,7 +41,11 @@ class Menu extends Model
     protected function casts(): array
     {
         return [
-            'is_active' => 'boolean',
+            'is_active'    => 'boolean',
+            'is_published' => 'boolean',
+            'is_submenu'   => 'boolean',
+            'is_footer'    => 'boolean',
+            'submenu_level'=> 'integer',
         ];
     }
 
@@ -45,5 +63,23 @@ class Menu extends Model
     public function updater()
     {
         return $this->belongsTo(User::class, 'updated_by', 'id');
+    }
+
+    /**
+     * Parent menu item.
+     */
+    public function parent()
+    {
+        return $this->belongsTo(Menu::class, 'submenu_from_id', 'id');
+    }
+
+    /**
+     * Direct child menu items ordered by sort_number.
+     */
+    public function children()
+    {
+        return $this->hasMany(Menu::class, 'submenu_from_id', 'id')
+            ->where('is_active', true)
+            ->orderBy('sort_number', 'asc');
     }
 }

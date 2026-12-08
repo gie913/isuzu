@@ -13,7 +13,7 @@
         <div class="hero-text">
             <span class="eyebrow">Workspace · Messages</span>
             <h1 class="hero-title">Add Message</h1>
-            <p class="hero-sub">Create a new record in Messages.</p>
+            <p class="hero-sub">{{ __('label.create_new_record_in', ['module' => __('label.message')]) }}</p>
         </div>
         <div class="hero-actions">
             {{ btn_save(null, 'addForm') }}
@@ -38,7 +38,7 @@
         <section class="col-12 card">
             <div class="card-head">
                 <div class="card-title-wrap">
-                    <span class="eyebrow">Information</span>
+                    <span class="eyebrow">{{ __('label.information') }}</span>
                     <h2 class="card-title">Message details</h2>
                 </div>
             </div>
@@ -48,7 +48,7 @@
                 <div class="form-grid">
                     <div class="field">
                         <label class="field-label" for="from_user_id">
-                            From User Id <span class="req">*</span>
+                            {{ __('label.from_user_id') }} <span class="req">*</span>
                         </label>
                         <input id="from_user_id" name="from_user_id" class="input @error('from_user_id') is-invalid @enderror" type="text" placeholder="Enter From User Id" value="{{ old('from_user_id') }}" required>
                         @error('from_user_id')
@@ -57,7 +57,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="to_user_id">
-                            To User Id <span class="req">*</span>
+                            {{ __('label.to_user_id') }} <span class="req">*</span>
                         </label>
                         <input id="to_user_id" name="to_user_id" class="input @error('to_user_id') is-invalid @enderror" type="text" placeholder="Enter To User Id" value="{{ old('to_user_id') }}" required>
                         @error('to_user_id')
@@ -66,7 +66,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="name">
-                            Name <span class="req">*</span>
+                            {{ __('label.name') }} <span class="req">*</span>
                         </label>
                         <input id="name" name="name" class="input @error('name') is-invalid @enderror" type="text" placeholder="Enter Name" value="{{ old('name') }}" required>
                         @error('name')
@@ -75,7 +75,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="phone">
-                            Phone <span class="req">*</span>
+                            {{ __('label.phone') }} <span class="req">*</span>
                         </label>
                         <input id="phone" name="phone" class="input @error('phone') is-invalid @enderror" type="text" placeholder="Enter Phone" value="{{ old('phone') }}" required>
                         @error('phone')
@@ -84,7 +84,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="email">
-                            Email <span class="req">*</span>
+                            {{ __('label.email') }} <span class="req">*</span>
                         </label>
                         <input id="email" name="email" class="input @error('email') is-invalid @enderror" type="text" placeholder="Enter Email" value="{{ old('email') }}" required>
                         @error('email')
@@ -93,7 +93,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="address">
-                            Address <span class="req">*</span>
+                            {{ __('label.address') }} <span class="req">*</span>
                         </label>
                         <input id="address" name="address" class="input @error('address') is-invalid @enderror" type="text" placeholder="Enter Address" value="{{ old('address') }}" required>
                         @error('address')
@@ -102,7 +102,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="category">
-                            Category <span class="req">*</span>
+                            {{ __('label.category') }} <span class="req">*</span>
                         </label>
                         <input id="category" name="category" class="input @error('category') is-invalid @enderror" type="text" placeholder="Enter Category" value="{{ old('category') }}" required>
                         @error('category')
@@ -111,7 +111,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="message">
-                            Message <span class="req">*</span>
+                            {{ __('label.message') }} <span class="req">*</span>
                         </label>
                         <input id="message" name="message" class="input @error('message') is-invalid @enderror" type="text" placeholder="Enter Message" value="{{ old('message') }}" required>
                         @error('message')
@@ -120,7 +120,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="status">
-                            Status <span class="req">*</span>
+                            {{ __('label.status') }} <span class="req">*</span>
                         </label>
                         <input id="status" name="status" class="input @error('status') is-invalid @enderror" type="text" placeholder="Enter Status" value="{{ old('status') }}" required>
                         @error('status')
@@ -129,7 +129,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="is_replied">
-                            Is Replied <span class="req">*</span>
+                            {{ __('label.is_replied') }} <span class="req">*</span>
                         </label>
                         <input id="is_replied" name="is_replied" class="input @error('is_replied') is-invalid @enderror" type="text" placeholder="Enter Is Replied" value="{{ old('is_replied') }}" required>
                         @error('is_replied')
@@ -138,7 +138,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="replied_at">
-                            Replied At <span class="req">*</span>
+                            {{ __('label.replied_at') }} <span class="req">*</span>
                         </label>
                         <input id="replied_at" name="replied_at" class="input @error('replied_at') is-invalid @enderror" type="text" placeholder="Enter Replied At" value="{{ old('replied_at') }}" required>
                         @error('replied_at')
@@ -147,7 +147,7 @@
                     </div>
                     <div class="field">
                         <label class="field-label" for="read_at">
-                            Read At <span class="req">*</span>
+                            {{ __('label.read_at') }} <span class="req">*</span>
                         </label>
                         <input id="read_at" name="read_at" class="input @error('read_at') is-invalid @enderror" type="text" placeholder="Enter Read At" value="{{ old('read_at') }}" required>
                         @error('read_at')

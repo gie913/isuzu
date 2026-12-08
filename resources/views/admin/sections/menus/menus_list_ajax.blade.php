@@ -85,14 +85,8 @@
                             <th class="is-sortable" data-sort="category" style="cursor:pointer;">
                                 Category <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
                             </th>
-                            <th class="is-sortable" data-sort="t_page_id" style="cursor:pointer;">
-                                T Page Id <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
-                            </th>
                             <th class="is-sortable" data-sort="sort_number" style="cursor:pointer;">
                                 Sort Number <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
-                            </th>
-                            <th class="is-sortable" data-sort="is_devider" style="cursor:pointer;">
-                                Is Devider <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
                             </th>
                             <th class="is-sortable" data-sort="is_submenu" style="cursor:pointer;">
                                 Is Submenu <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
@@ -109,17 +103,8 @@
                             <th class="is-sortable" data-sort="text" style="cursor:pointer;">
                                 Text <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
                             </th>
-                            <th class="is-sortable" data-sort="text_lang_eng" style="cursor:pointer;">
-                                Text Lang Eng <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
-                            </th>
-                            <th class="is-sortable" data-sort="text_lang_ina" style="cursor:pointer;">
-                                Text Lang Ina <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
-                            </th>
-                            <th class="is-sortable" data-sort="slug" style="cursor:pointer;">
-                                Slug <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
-                            </th>
                             <th class="is-sortable" data-sort="is_published" style="cursor:pointer;">
-                                Is Published <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+                                {{ __('general.is_published') }} <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
                             </th>
                             <th class="is-sortable" data-sort="is_footer" style="cursor:pointer;">
                                 Is Footer <span class="sort"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
@@ -129,7 +114,7 @@
                     </thead>
                     <tbody id="ajaxTableBody">
                         <tr>
-                            <td colspan="20" style="text-align:center;padding:32px;color:var(--t-light);">
+                            <td colspan="15" style="text-align:center;padding:32px;color:var(--t-light);">
                                 Loading data from server…
                             </td>
                         </tr>
@@ -207,7 +192,7 @@ document.addEventListener('DOMContentLoaded', function () {
         })
         .catch(err => {
             console.error('Ajax Table Error:', err);
-            tbody.innerHTML = `<tr><td colspan="20" style="text-align:center;padding:32px;color:var(--danger,#ef4444);">Failed to load data from server.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="15" style="text-align:center;padding:32px;color:var(--danger,#ef4444);">Failed to load data from server.</td></tr>`;
             if (spinner) spinner.style.display = 'none';
         });
     }
@@ -217,7 +202,7 @@ document.addEventListener('DOMContentLoaded', function () {
         totalBadge.textContent = `${response.total} items`;
 
         if (response.total === 0 || rows.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="20" style="text-align:center;padding:32px;color:var(--t-light);">No records found.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="15" style="text-align:center;padding:32px;color:var(--t-light);">No records found.</td></tr>`;
             pagingInfo.innerHTML = `Showing <strong style="color:var(--t-base)">0</strong> of <strong style="color:var(--t-base)">0</strong>`;
             return;
         }
@@ -247,18 +232,13 @@ document.addEventListener('DOMContentLoaded', function () {
                     <td>${item.redirect_to ?? '-'}</td>
                     <td>${item.type ?? '-'}</td>
                     <td>${item.category ?? '-'}</td>
-                    <td>${item.t_page_id ?? '-'}</td>
                     <td>${item.sort_number ?? '-'}</td>
-                    <td>${item.is_devider ?? '-'}</td>
                     <td>${item.is_submenu ?? '-'}</td>
                     <td>${item.submenu_from_id ?? '-'}</td>
                     <td>${item.icon ?? '-'}</td>
                     <td>${item.submenu_level ?? '-'}</td>
                     <td>${item.text ?? '-'}</td>
-                    <td>${item.text_lang_eng ?? '-'}</td>
-                    <td>${item.text_lang_ina ?? '-'}</td>
-                    <td>${item.slug ?? '-'}</td>
-                    <td>${item.is_published ?? '-'}</td>
+                    <td>${item.is_published_html ?? '-'}</td>
                     <td>${item.is_footer ?? '-'}</td>
                     <td>${item.actions}</td>
                 </tr>

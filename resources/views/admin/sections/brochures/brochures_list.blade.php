@@ -11,9 +11,9 @@
 <main class="content">
     <section class="hero">
         <div class="hero-text">
-            <span class="eyebrow">Workspace · Management</span>
+            <span class="eyebrow">{{ __('label.workspace') }} · {{ __('label.management') }}</span>
             <h1 class="hero-title">Brosurs</h1>
-            <p class="hero-sub">Manage and browse Brosurs records.</p>
+            <p class="hero-sub">{{ __('label.manage_and_browse_records', ['module' => __('label.brochure')]) }}</p>
         </div>
         <div class="hero-actions">
             
@@ -61,12 +61,12 @@
                             <th style="width:32px">
                                 <label class="check"><input type="checkbox" id="selectAll"><span class="box"></span></label>
                             </th>
-                            <th>Title</th>
-                            <th>Description</th>
-                            <th>File</th>
-                            <th>Brochure Date</th>
-                            <th>Total Downloads</th>
-                            <th>Is Published</th>
+                            <th>{{ __('label.title') }}</th>
+                            <th>{{ __('label.description') }}</th>
+                            <th>{{ __('label.file') }}</th>
+                            <th>{{ __('label.brochure_date') }}</th>
+                            <th>{{ __('label.total_downloads') }}</th>
+                            <th>{{ __('label.is_published') }}</th>
                             <th style="text-align:right">{{ __('label.actions') }}</th>
                         </tr>
                     </thead>

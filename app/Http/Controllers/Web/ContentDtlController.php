@@ -13,12 +13,7 @@ use Illuminate\View\View;
 
 class ContentDtlController extends Controller
 {
-    protected ContentDtlService $contentDtlService;
-
-    public function __construct(ContentDtlService $contentDtlService)
-    {
-        $this->contentDtlService = $contentDtlService;
-    }
+    public function __construct(protected ContentDtlService $contentDtlService) {}
 
     /**
      * Display client-side datatable list view.
@@ -38,7 +33,7 @@ class ContentDtlController extends Controller
             'moduleCode'  => $this->contentDtlService->findModuleCode(),
             'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->contentDtlService->findModuleCode()),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Content details', 'url' => route('admin.content_dtls.index')],
             ],
         ]);
@@ -60,9 +55,9 @@ class ContentDtlController extends Controller
             'moduleCode'  => $this->contentDtlService->findModuleCode(),
             'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->contentDtlService->findModuleCode()),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Content details', 'url' => route('admin.content_dtls.index')],
-                ['name' => 'Server-Side List', 'url' => route('admin.content_dtls.list')],
+                ['name' => __('label.server_side_list'), 'url' => route('admin.content_dtls.list')],
             ],
             'ajaxEndpoint' => route('admin.content_dtls.list.data'),
         ]);
@@ -125,7 +120,7 @@ class ContentDtlController extends Controller
 
             $actionsParts = [];
             if (!empty($access->can_read)) {
-                $actionsParts[] = btn_detail(route('admin.content_dtls.show', $item->id), 'View details');
+                $actionsParts[] = btn_detail(route('admin.content_dtls.show', $item->id), __('label.view_details'));
             }
             if (!empty($access->can_update)) {
                 $actionsParts[] = btn_edit(route('admin.content_dtls.edit', $item->id), 'Edit Content detail');
@@ -188,7 +183,7 @@ class ContentDtlController extends Controller
         return view('admin.sections.content_dtls.content_dtls_add', [
             'moduleName'  => $this->contentDtlService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Content details', 'url' => route('admin.content_dtls.index')],
                 ['name' => 'Add Content detail', 'url' => route('admin.content_dtls.add')],
             ],
@@ -210,7 +205,7 @@ class ContentDtlController extends Controller
             'item'        => $res['data'],
             'moduleName'  => $this->contentDtlService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Content details', 'url' => route('admin.content_dtls.index')],
                 ['name' => 'Content detail Details', 'url' => route('admin.content_dtls.show', $id)],
             ],
@@ -232,7 +227,7 @@ class ContentDtlController extends Controller
             'item'        => $res['data'],
             'moduleName'  => $this->contentDtlService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Content details', 'url' => route('admin.content_dtls.index')],
                 ['name' => 'Edit Content detail', 'url' => route('admin.content_dtls.edit', $id)],
             ],

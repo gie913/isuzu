@@ -13,7 +13,7 @@
         <div class="hero-text">
             <span class="eyebrow">Workspace · roles</span>
             <h1 class="hero-title">{{ $item->name ?? 'Record' }}</h1>
-            <p class="hero-sub">Complete details and metadata overview.</p>
+            <p class="hero-sub">{{ __('label.complete_details_overview') }}</p>
         </div>
         <div class="hero-actions">
             <a href="{{ route('admin.roles.edit', $item->id) }}" class="btn btn--primary">
@@ -28,7 +28,7 @@
         <section class="col-12 card">
             <div class="card-head">
                 <div class="card-title-wrap">
-                    <span class="eyebrow">Information detail</span>
+                    <span class="eyebrow">{{ __('label.information_detail') }}</span>
                     <h2 class="card-title">role overview</h2>
                 </div>
                 @if($item->is_active)
@@ -40,26 +40,26 @@
 
             <div class="form-grid">
                 <div class="field">
-                    <label class="field-label">Code</label>
+                    <label class="field-label">{{ __('label.code') }}</label>
                     <input class="input" type="text" value="{{ $item->code }}" readonly disabled>
                 </div>
                 <div class="field">
-                    <label class="field-label">Name</label>
+                    <label class="field-label">{{ __('label.name') }}</label>
                     <input class="input" type="text" value="{{ $item->name }}" readonly disabled>
                 </div>
                 <div class="field">
-                    <label class="field-label">Is Verifier</label>
+                    <label class="field-label">{{ __('label.is_verifier') }}</label>
                     <input class="input" type="text" value="{{ $item->is_verifier }}" readonly disabled>
                 </div>
                 <div class="field">
-                    <label class="field-label">Order Number</label>
+                    <label class="field-label">{{ __('label.order_number') }}</label>
                     <input class="input" type="text" value="{{ $item->order_number }}" readonly disabled>
                 </div>
 
                 <!-- Audit & System Meta Separator -->
                 <div class="field span-2" style="margin-top: 10px; padding-top: 16px; border-top: 1px dashed var(--border, #e2e8f0);">
                     <div style="display: flex; align-items: center; gap: 8px;">
-                        <span class="eyebrow" style="color: var(--t-light, #64748b);">Audit & System Information</span>
+                        <span class="eyebrow" style="color: var(--t-light, #64748b);">{{ __('label.audit_system_information') }}</span>
                     </div>
                 </div>
 
@@ -69,17 +69,17 @@
                 </div>
 
                 <div class="field">
-                    <label class="field-label">Created By</label>
+                    <label class="field-label">{{ __('label.created_by') }}</label>
                     <input class="input" type="text" value="{{ $item->creator ? ($item->creator->name . ($item->creator->username ? ' (@' . $item->creator->username . ')' : '')) : ($item->created_by ?? '-') }}" readonly disabled>
                 </div>
 
                 <div class="field">
-                    <label class="field-label">Updated At</label>
+                    <label class="field-label">{{ __('label.updated_at') }}</label>
                     <input class="input" type="text" value="{{ $item->updated_at ? $item->updated_at->format('Y-m-d H:i:s') : '-' }}" readonly disabled>
                 </div>
 
                 <div class="field">
-                    <label class="field-label">Updated By</label>
+                    <label class="field-label">{{ __('label.updated_by') }}</label>
                     <input class="input" type="text" value="{{ $item->updater ? ($item->updater->name . ($item->updater->username ? ' (@' . $item->updater->username . ')' : '')) : ($item->updated_by ?? '-') }}" readonly disabled>
                 </div>
             </div>

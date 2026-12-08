@@ -9,12 +9,7 @@ use Illuminate\Support\Facades\Validator;
 
 class UserController extends BaseController
 {
-    protected UserService $userService;
-
-    public function __construct(UserService $userService)
-    {
-        $this->userService = $userService;
-    }
+    public function __construct(protected UserService $userService) {}
 
     public function index(): JsonResponse
     {

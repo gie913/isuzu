@@ -9,12 +9,7 @@ use Illuminate\Support\Facades\Validator;
 
 class PageContentController extends BaseController
 {
-    protected PageContentService $pageContentService;
-
-    public function __construct(PageContentService $pageContentService)
-    {
-        $this->pageContentService = $pageContentService;
-    }
+    public function __construct(protected PageContentService $pageContentService) {}
 
     public function index(): JsonResponse
     {

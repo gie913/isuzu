@@ -9,12 +9,7 @@ use Illuminate\Support\Facades\Validator;
 
 class BannerController extends BaseController
 {
-    protected BannerService $bannerService;
-
-    public function __construct(BannerService $bannerService)
-    {
-        $this->bannerService = $bannerService;
-    }
+    public function __construct(protected BannerService $bannerService) {}
 
     public function index(): JsonResponse
     {

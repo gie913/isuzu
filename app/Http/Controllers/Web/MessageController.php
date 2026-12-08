@@ -13,12 +13,7 @@ use Illuminate\View\View;
 
 class MessageController extends Controller
 {
-    protected MessageService $messageService;
-
-    public function __construct(MessageService $messageService)
-    {
-        $this->messageService = $messageService;
-    }
+    public function __construct(protected MessageService $messageService) {}
 
     /**
      * Display client-side datatable list view.
@@ -38,7 +33,7 @@ class MessageController extends Controller
             'moduleCode'  => $this->messageService->findModuleCode(),
             'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->messageService->findModuleCode()),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Messages', 'url' => route('admin.messages.index')],
             ],
         ]);
@@ -60,9 +55,9 @@ class MessageController extends Controller
             'moduleCode'  => $this->messageService->findModuleCode(),
             'access'      => ModuleAccess::findByMRoleIdByMCMSModuleCode($user?->m_role_id, $this->messageService->findModuleCode()),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Messages', 'url' => route('admin.messages.index')],
-                ['name' => 'Server-Side List', 'url' => route('admin.messages.list')],
+                ['name' => __('label.server_side_list'), 'url' => route('admin.messages.list')],
             ],
             'ajaxEndpoint' => route('admin.messages.list.data'),
         ]);
@@ -129,7 +124,7 @@ class MessageController extends Controller
 
             $actionsParts = [];
             if (!empty($access->can_read)) {
-                $actionsParts[] = btn_detail(route('admin.messages.show', $item->id), 'View details');
+                $actionsParts[] = btn_detail(route('admin.messages.show', $item->id), __('label.view_details'));
             }
             if (!empty($access->can_update)) {
                 $actionsParts[] = btn_edit(route('admin.messages.edit', $item->id), 'Edit Message');
@@ -190,7 +185,7 @@ class MessageController extends Controller
         return view('admin.sections.messages.messages_add', [
             'moduleName'  => $this->messageService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Messages', 'url' => route('admin.messages.index')],
                 ['name' => 'Add Message', 'url' => route('admin.messages.add')],
             ],
@@ -212,7 +207,7 @@ class MessageController extends Controller
             'item'        => $res['data'],
             'moduleName'  => $this->messageService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Messages', 'url' => route('admin.messages.index')],
                 ['name' => 'Message Details', 'url' => route('admin.messages.show', $id)],
             ],
@@ -234,7 +229,7 @@ class MessageController extends Controller
             'item'        => $res['data'],
             'moduleName'  => $this->messageService->findModuleName(),
             'breadcrumbs' => [
-                ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
+                ['name' => __('label.dashboard'), 'url' => route('admin.dashboard')],
                 ['name' => 'Messages', 'url' => route('admin.messages.index')],
                 ['name' => 'Edit Message', 'url' => route('admin.messages.edit', $id)],
             ],
