@@ -4,6 +4,7 @@ namespace App\Repositories\Sql;
 
 use App\Models\Module;
 use App\Models\ModuleAccess;
+use Illuminate\Support\Facades\DB;
 
 class SqlModuleAccessRepository extends SqlBaseRepository
 {
@@ -82,5 +83,63 @@ class SqlModuleAccessRepository extends SqlBaseRepository
     public function findByMRoleIdByMCMSMenuCode(string $m_role_id, string $m_cms_menu_code): ?object
     {
         return $this->findByMRoleIdByMCMSModuleCode($m_role_id, $m_cms_menu_code);
+    }
+
+    /**
+     * Resolve a user's role ID from m_user.
+     */
+    public function findRoleIdByUserId(string $userId): ?string
+    {
+        $user = DB::table('m_user')
+            ->where('id', $userId)
+            ->select('m_role_id')
+            ->first();
+
+        return $user?->m_role_id;
+    }
+
+    /**
+     * Fetch active menubar modules accessible by the given role ID,
+     * including any missing parent modules, ordered by sort_number.
+     *
+     * @param string $roleId
+     * @return array<int, object>
+     */
+    public function findSidebarMenusByRoleId(string $roleId): array
+    {
+        $rows = DB::select("
+            select m_m.id, m_m.icon, m_m.path, m_m.resource_class, m_m.parent_id, m_m.sort_number, m_m.label
+            from t_module_access tma
+            inner join m_module m_m on tma.m_module_id = m_m.id
+            where tma.m_role_id = ?
+              and m_m.is_active = 1
+              and tma.is_active = 1
+              and m_m.is_menubar = 1
+            order by m_m.sort_number
+        ", [$roleId]);
+
+        $existingIds = array_column($rows, 'id');
+        $missingParentIds = [];
+        foreach ($rows as $r) {
+            if (!empty($r->parent_id) && !in_array($r->parent_id, $existingIds)) {
+                $missingParentIds[] = $r->parent_id;
+            }
+        }
+        $missingParentIds = array_unique($missingParentIds);
+
+        if (!empty($missingParentIds)) {
+            $parentRows = Module::whereIn('id', $missingParentIds)
+                ->where('is_active', 1)
+                ->select('id', 'icon', 'path', 'resource_class', 'parent_id', 'sort_number', 'label')
+                ->get();
+
+            foreach ($parentRows as $pr) {
+                $rows[] = $pr;
+            }
+
+            usort($rows, fn ($a, $b) => ($a->sort_number ?? 0) <=> ($b->sort_number ?? 0));
+        }
+
+        return $rows;
     }
 }

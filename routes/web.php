@@ -72,14 +72,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     // Protected Admin Routes
     Route::middleware('auth')->group(function () {
         // Dashboard
-        Route::get('/dashboard', function () {
-            return view('admin.dashboard', [
-                'moduleName'  => 'Dashboard',
-                'breadcrumbs' => [
-                    ['name' => 'Dashboard', 'url' => route('admin.dashboard')],
-                ],
-            ]);
-        })->name('dashboard');
+        Route::get('/dashboard', [\App\Http\Controllers\Web\DashboardController::class, 'index'])->name('dashboard');
 
         // My Profile & Change Password
         Route::get('/my-profile', [UserController::class, 'myProfile'])->name('my-profile');

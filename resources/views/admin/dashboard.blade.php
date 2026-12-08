@@ -5,5 +5,186 @@
 ])
 
 @section('content')
-<main class="content"><section class="hero"><div class="hero-text"><span class="eyebrow" id="heroDate">{{ __('label.dashboard') }} · April 2026</span><h1 class="hero-title">Welcome back, <span class="accent">{{ Auth::user()?->name ?? 'Administrator' }}</span></h1><p class="hero-sub">Total visits are <strong>+10%</strong> week over week, unique visitors steady, and bounce rate holding at 33%. Two new regions came online overnight.</p></div><div class="hero-actions"><button class="btn btn--ghost"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Export</button> <button class="btn btn--primary"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> New report</button></div></section><section class="kpi-grid" aria-label="Key metrics"><article class="kpi-card c-success"><div class="kpi-top"><div class="kpi-identity"><div class="kpi-icon success"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="kpi-label">Total visits</div></div><span class="kpi-pill up"><svg viewBox="0 0 24 24"><path d="M7 17l10-10M7 7h10v10"/></svg> +10%</span></div><div class="kpi-value">1.24<sup>M</sup></div><div class="kpi-compare"><svg class="up" viewBox="0 0 24 24"><path d="M7 17l10-10M7 7h10v10"/></svg> up from <strong>1.12M</strong> <span class="sep">·</span> last week</div></article><article class="kpi-card c-danger"><div class="kpi-top"><div class="kpi-identity"><div class="kpi-icon danger"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg></div><div class="kpi-label">Page views</div></div><span class="kpi-pill down"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M7 17h10V7"/></svg> −7%</span></div><div class="kpi-value">4.08<sup>M</sup></div><div class="kpi-compare"><svg class="down" viewBox="0 0 24 24"><path d="M7 7l10 10M7 17h10V7"/></svg> down from <strong>4.39M</strong> <span class="sep">·</span> last week</div></article><article class="kpi-card c-purple"><div class="kpi-top"><div class="kpi-identity"><div class="kpi-icon purple"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div><div class="kpi-label">Unique visitors</div></div><span class="kpi-pill flat"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg> ~12%</span></div><div class="kpi-value">842<sup>K</sup></div><div class="kpi-compare"><svg class="flat" viewBox="0 0 24 24"><path d="M5 12h14"/></svg> holding around <strong>835K</strong> <span class="sep">·</span> last week</div></article><article class="kpi-card c-primary"><div class="kpi-top"><div class="kpi-identity"><div class="kpi-icon primary"><svg viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4"/></svg></div><div class="kpi-label">Bounce rate</div></div><span class="kpi-pill info"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg> steady</span></div><div class="kpi-value">33<sup>%</sup></div><div class="kpi-compare"><svg class="info" viewBox="0 0 24 24"><path d="M5 12h14"/></svg> matching <strong>33%</strong> <span class="sep">·</span> last week</div></article></section><div class="grid"><section class="col-12 card"><div class="card-head"><div class="card-title-wrap"><span class="eyebrow">Geography</span><h2 class="card-title">Site visits</h2></div><a class="card-action" href="#">View report <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div><div class="sv-regions"><div class="sv-region"><div class="sv-region-head"><span class="marker" style="background:var(--purple)"></span> United States</div><div class="sv-region-value">100K<span class="pct">50%</span></div><div class="sv-region-bar"><div class="sv-region-bar-fill" style="width:50%;background:var(--purple)"></div></div></div><div class="sv-region"><div class="sv-region-head"><span class="marker" style="background:var(--success)"></span> Europe</div><div class="sv-region-value">1M<span class="pct">80%</span></div><div class="sv-region-bar"><div class="sv-region-bar-fill" style="width:80%;background:var(--success)"></div></div></div><div class="sv-region"><div class="sv-region-head"><span class="marker" style="background:var(--info)"></span> Australia</div><div class="sv-region-value">450K<span class="pct">40%</span></div><div class="sv-region-bar"><div class="sv-region-bar-fill" style="width:40%;background:var(--info)"></div></div></div><div class="sv-region"><div class="sv-region-head"><span class="marker" style="background:#64748b"></span> India</div><div class="sv-region-value">1B<span class="pct">90%</span></div><div class="sv-region-bar"><div class="sv-region-bar-fill" style="width:90%;background:#64748b"></div></div></div></div><div class="sv-divider"></div><div class="sv-radials"><div class="sv-radial"><div class="sv-radial-chart"><svg viewBox="0 0 80 80"><circle class="radial-track" cx="40" cy="40" r="32"/><circle class="radial-fill danger" cx="40" cy="40" r="32" stroke-dasharray="201.06" stroke-dashoffset="50.27"/></svg> <span class="pct">75%</span></div><div class="sv-radial-text"><div class="sv-radial-name">New users</div><div class="sv-radial-caption">first-time visitors</div></div></div><div class="sv-radial"><div class="sv-radial-chart"><svg viewBox="0 0 80 80"><circle class="radial-track" cx="40" cy="40" r="32"/><circle class="radial-fill info" cx="40" cy="40" r="32" stroke-dasharray="201.06" stroke-dashoffset="100.53"/></svg> <span class="pct">50%</span></div><div class="sv-radial-text"><div class="sv-radial-name">New purchases</div><div class="sv-radial-caption">from new visits</div></div></div><div class="sv-radial"><div class="sv-radial-chart"><svg viewBox="0 0 80 80"><circle class="radial-track" cx="40" cy="40" r="32"/><circle class="radial-fill warning" cx="40" cy="40" r="32" stroke-dasharray="201.06" stroke-dashoffset="20.11"/></svg> <span class="pct">90%</span></div><div class="sv-radial-text"><div class="sv-radial-name">Bounce rate</div><div class="sv-radial-caption">avg engagement</div></div></div></div></section><section class="col-6 card"><div class="card-head"><div class="card-title-wrap"><span class="eyebrow">Performance</span><h2 class="card-title">Monthly stats</h2></div><span class="card-action">April 2026</span></div><div class="chart-canvas-wrap" style="height:240px"><canvas data-chart-key="dashboard-monthly"></canvas></div><div class="monthly-footer"><div class="stat-cell"><div class="stat-cell-label">Sales growth</div><div class="stat-cell-value">54% <svg class="trend-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17l10-10M7 7h10v10"/></svg></div></div><div class="stat-cell"><div class="stat-cell-label">Dec sales</div><div class="stat-cell-value">$185K <svg class="trend-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17l10-10M7 7h10v10"/></svg></div></div><div class="stat-cell"><div class="stat-cell-label">Profit growth</div><div class="stat-cell-value">60% <svg class="trend-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17l10-10M7 7h10v10"/></svg></div></div><div class="stat-cell"><div class="stat-cell-label">Dec profit</div><div class="stat-cell-value">$72K <svg class="trend-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17l10-10M7 7h10v10"/></svg></div></div></div></section><section class="col-6 card"><div class="card-head"><div class="card-title-wrap"><span class="eyebrow">Personal</span><h2 class="card-title">Todo list</h2></div><a class="card-action" href="#">Add task <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></a></div><ul class="todo-list"><li class="todo-item"><input type="checkbox" class="todo-check" id="td1"> <label for="td1" class="todo-text">Call John for dinner</label> <span class="todo-badge low">ANYTIME</span></li><li class="todo-item"><input type="checkbox" class="todo-check" id="td2"> <label for="td2" class="todo-text">Book boss flight</label> <span class="todo-badge upcoming">2 DAYS</span></li><li class="todo-item"><input type="checkbox" class="todo-check" id="td3"> <label for="td3" class="todo-text">Hit the gym</label> <span class="todo-badge urgent">3 MIN</span></li><li class="todo-item"><input type="checkbox" class="todo-check" id="td4"> <label for="td4" class="todo-text">Give purchase report</label> <span class="todo-badge warn">LOW PRIORITY</span></li><li class="todo-item"><input type="checkbox" class="todo-check" id="td5"> <label for="td5" class="todo-text">Watch Foundation S03E04</label> <span class="todo-badge upcoming">TOMORROW</span></li><li class="todo-item is-done"><input type="checkbox" class="todo-check" id="td6" checked="checked"> <label for="td6" class="todo-text">Give purchase report</label> <span class="todo-badge done">DONE</span></li></ul></section><section class="col-6 card"><div class="card-head"><div class="card-title-wrap"><span class="eyebrow">Commerce</span><h2 class="card-title">Sales report</h2></div></div><div class="sales-summary"><div class="sales-summary-label"><span class="eyebrow">Period</span><h4>April 2026</h4></div><div class="sales-summary-total"><sup>$</sup>6,000</div></div><table class="table"><thead><tr><th>Name</th><th>Status</th><th>Date</th><th style="text-align:right">Price</th></tr></thead><tbody><tr><td class="cell-name">Item #1</td><td><span class="tag t-unavail">Unavailable</span></td><td class="cell-date">Apr 18</td><td class="cell-price pos">$12</td></tr><tr><td class="cell-name">Item #2</td><td><span class="tag t-new">New</span></td><td class="cell-date">Apr 19</td><td class="cell-price pos">$34</td></tr><tr><td class="cell-name">Item #3</td><td><span class="tag t-new">New</span></td><td class="cell-date">Apr 20</td><td class="cell-price neg">−$45</td></tr><tr><td class="cell-name">Item #4</td><td><span class="tag t-unavail">Unavailable</span></td><td class="cell-date">Apr 21</td><td class="cell-price pos">$65</td></tr><tr><td class="cell-name">Item #5</td><td><span class="tag t-used">Used</span></td><td class="cell-date">Apr 22</td><td class="cell-price pos">$78</td></tr><tr><td class="cell-name">Item #6</td><td><span class="tag t-used">Used</span></td><td class="cell-date">Apr 23</td><td class="cell-price neg">−$88</td></tr><tr><td class="cell-name">Item #7</td><td><span class="tag t-old">Old</span></td><td class="cell-date">Apr 22</td><td class="cell-price pos">$56</td></tr></tbody></table><div class="sales-all"><a href="#">Check all sales <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div></section><section class="col-6 card"><div class="card-head"><div class="card-title-wrap"><span class="eyebrow">Today</span><h2 class="card-title">Weather</h2></div><span class="card-action">Rīga, LV</span></div><div class="wx-hero"><div class="wx-temp-block"><div class="wx-icon"><svg viewBox="0 0 64 64"><circle cx="22" cy="22" r="8"/><path d="M22 6v4M22 34v4M6 22h4M34 22h4M10 10l3 3M31 31l3 3M34 10l-3 3M13 31l-3 3"/><path d="M18 44a10 10 0 0 1 10-10 10 10 0 0 1 9.5 7 8 8 0 0 1-1.5 16H20a8 8 0 0 1-2-13z"/></svg></div><div><div class="wx-temp">32<sup>°F</sup></div><div class="wx-condition">Partly <strong>cloudy</strong> · light breeze</div></div></div><div class="wx-date"><h5>Thursday</h5><p>APR 23, 2026</p></div></div><div class="wx-stats"><div><div class="wx-stat-label">Wind</div><div class="wx-stat-value">10<span class="unit">km/h</span></div></div><div><div class="wx-stat-label">Sunrise</div><div class="wx-stat-value">05:32<span class="unit">am</span></div></div><div><div class="wx-stat-label">Pressure</div><div class="wx-stat-value">1013<span class="unit">hPa</span></div></div></div><div class="wx-forecast"><div class="wx-day is-today"><div class="wx-day-name">THU</div><div class="wx-day-icon"><svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 20 11.5 4.5 4.5 0 0 1 19 20.5"/></svg></div><div class="wx-day-temp">32°</div></div><div class="wx-day"><div class="wx-day-name">FRI</div><div class="wx-day-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div><div class="wx-day-temp">30°</div></div><div class="wx-day"><div class="wx-day-name">SAT</div><div class="wx-day-icon"><svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 20 11.5 4.5 4.5 0 0 1 19 20.5"/></svg></div><div class="wx-day-temp">28°</div></div><div class="wx-day"><div class="wx-day-name">SUN</div><div class="wx-day-icon"><svg viewBox="0 0 24 24"><path d="M18 10a6 6 0 0 0-12 0 5 5 0 0 0 0 10h12a5 5 0 0 0 0-10"/></svg></div><div class="wx-day-temp">32°</div></div><div class="wx-day"><div class="wx-day-name">MON</div><div class="wx-day-icon"><svg viewBox="0 0 24 24"><path d="M8 19v-9M8 14l3 3M8 14l-3 3M16 19v-9M16 14l3 3M16 14l-3 3M20 6a6 6 0 0 0-12 0 5 5 0 0 0 0 10"/></svg></div><div class="wx-day-temp">24°</div></div><div class="wx-day"><div class="wx-day-name">TUE</div><div class="wx-day-icon"><svg viewBox="0 0 24 24"><path d="M17.7 7.7a6 6 0 1 0-9.1 7.3M3 12h4M15 8h5M18 16h-6M9.5 20h7"/></svg></div><div class="wx-day-temp">28°</div></div><div class="wx-day"><div class="wx-day-name">WED</div><div class="wx-day-icon"><svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 20 11.5 4.5 4.5 0 0 1 19 20.5"/></svg></div><div class="wx-day-temp">32°</div></div></div></section><section class="col-12 card"><div class="card-head"><div class="card-title-wrap"><span class="eyebrow">Conversations</span><h2 class="card-title">Quick chat</h2></div><a class="card-action" href="#">Open chat <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div><div class="chat-frame"><div class="chat-messages"><div class="chat-row"><div class="chat-avatar">LK</div><div class="chat-stack"><div class="chat-bubble">Morning — just pushed the dependency bump to master.</div><div class="chat-bubble">All 10 stale Dependabot PRs are closed 🎉</div><div class="chat-ts">10:04 AM</div></div></div><div class="chat-row me"><div class="chat-avatar me">JD</div><div class="chat-stack"><div class="chat-bubble">Nice work. Any breaking changes?</div><div class="chat-ts">10:06 AM</div></div></div></div><div class="chat-input-row"><input class="chat-input" type="text" placeholder="Reply to Leo…"> <button class="chat-send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></button></div></div></section></div></main>
+<main class="content">
+    <section class="hero">
+        <div class="hero-text">
+            <span class="eyebrow" id="heroDate">{{ __('label.dashboard') }} · {{ now()->format('F Y') }}</span>
+            <h1 class="hero-title">Welcome back, <span class="accent">{{ Auth::user()?->name ?? 'Administrator' }}</span></h1>
+            <p class="hero-sub">Overview of active products, brochures, news, banners, downloads, and most viewed items.</p>
+        </div>
+    </section>
+
+    {{-- Summary KPI Cards --}}
+    <section class="kpi-grid" aria-label="Dashboard summary metrics" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+        <article class="kpi-card c-primary">
+            <div class="kpi-top">
+                <div class="kpi-identity">
+                    <div class="kpi-icon primary">
+                        <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                    </div>
+                    <div class="kpi-label">Total Products</div>
+                </div>
+                <span class="kpi-pill info">Active</span>
+            </div>
+            <div class="kpi-value">{{ number_format($stats['total_products'] ?? 0) }}</div>
+            <div class="kpi-compare"><strong>{{ number_format($stats['product_views'] ?? 0) }}</strong> total product views</div>
+        </article>
+
+        <article class="kpi-card c-success">
+            <div class="kpi-top">
+                <div class="kpi-identity">
+                    <div class="kpi-icon success">
+                        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    </div>
+                    <div class="kpi-label">Total Brochures</div>
+                </div>
+                <span class="kpi-pill up">Active</span>
+            </div>
+            <div class="kpi-value">{{ number_format($stats['total_brochures'] ?? 0) }}</div>
+            <div class="kpi-compare"><strong>{{ number_format($stats['brochure_downloads'] ?? 0) }}</strong> total downloads</div>
+        </article>
+
+        <article class="kpi-card c-purple">
+            <div class="kpi-top">
+                <div class="kpi-identity">
+                    <div class="kpi-icon purple">
+                        <svg viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></svg>
+                    </div>
+                    <div class="kpi-label">Total News</div>
+                </div>
+                <span class="kpi-pill flat">Active</span>
+            </div>
+            <div class="kpi-value">{{ number_format($stats['total_news'] ?? 0) }}</div>
+            <div class="kpi-compare"><strong>{{ number_format($stats['news_views'] ?? 0) }}</strong> total news views</div>
+        </article>
+
+        <article class="kpi-card c-primary">
+            <div class="kpi-top">
+                <div class="kpi-identity">
+                    <div class="kpi-icon primary">
+                        <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    </div>
+                    <div class="kpi-label">Total Contents</div>
+                </div>
+                <span class="kpi-pill info">Active</span>
+            </div>
+            <div class="kpi-value">{{ number_format($stats['total_contents'] ?? 0) }}</div>
+            <div class="kpi-compare"><strong>{{ number_format($stats['content_views'] ?? 0) }}</strong> total content views</div>
+        </article>
+    </section>
+
+    {{-- Most Viewed Leaderboards --}}
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px;">
+        {{-- Most Viewed Products --}}
+        <section class="card">
+            <div class="card-head">
+                <div class="card-title-wrap">
+                    <span class="eyebrow">Top 5</span>
+                    <h2 class="card-title">Most Viewed Products</h2>
+                </div>
+                <a class="card-action" href="{{ route('admin.products.index') }}">View all <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+            </div>
+            @if(isset($mostViewedProducts) && $mostViewedProducts->isNotEmpty())
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th style="width:40px;">#</th>
+                            <th>Product</th>
+                            <th style="text-align:right;">Views</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($mostViewedProducts as $idx => $product)
+                            <tr>
+                                <td><span class="badge">{{ $idx + 1 }}</span></td>
+                                <td class="cell-name">
+                                    <a href="{{ route('admin.products.show', $product->id) }}" style="color:inherit; text-decoration:none;">
+                                        {{ $product->name ?? '-' }}
+                                    </a>
+                                </td>
+                                <td style="text-align:right; font-weight:600;">{{ number_format((int) ($product->total_views ?? 0)) }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            @else
+                <p style="color:var(--t-muted, #64748b); font-size:13px; margin:12px 0 0;">No product views recorded yet.</p>
+            @endif
+        </section>
+
+        {{-- Most Viewed News --}}
+        <section class="card">
+            <div class="card-head">
+                <div class="card-title-wrap">
+                    <span class="eyebrow">Top 5</span>
+                    <h2 class="card-title">Most Viewed News</h2>
+                </div>
+                <a class="card-action" href="{{ route('admin.news.index') }}">View all <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+            </div>
+            @if(isset($mostViewedNews) && $mostViewedNews->isNotEmpty())
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th style="width:40px;">#</th>
+                            <th>News</th>
+                            <th style="text-align:right;">Views</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($mostViewedNews as $idx => $newsItem)
+                            <tr>
+                                <td><span class="badge">{{ $idx + 1 }}</span></td>
+                                <td class="cell-name">
+                                    <a href="{{ route('admin.news.show', $newsItem->id) }}" style="color:inherit; text-decoration:none;">
+                                        {{ $newsItem->title ?? '-' }}
+                                    </a>
+                                </td>
+                                <td style="text-align:right; font-weight:600;">{{ number_format((int) ($newsItem->total_views ?? 0)) }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            @else
+                <p style="color:var(--t-muted, #64748b); font-size:13px; margin:12px 0 0;">No news views recorded yet.</p>
+            @endif
+        </section>
+
+        {{-- Most Viewed Contents --}}
+        <section class="card">
+            <div class="card-head">
+                <div class="card-title-wrap">
+                    <span class="eyebrow">Top 5</span>
+                    <h2 class="card-title">Most Viewed Contents</h2>
+                </div>
+                <a class="card-action" href="{{ route('admin.contents.index') }}">View all <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+            </div>
+            @if(isset($mostViewedContents) && $mostViewedContents->isNotEmpty())
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th style="width:40px;">#</th>
+                            <th>Content</th>
+                            <th style="text-align:right;">Views</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($mostViewedContents as $idx => $contentItem)
+                            <tr>
+                                <td><span class="badge">{{ $idx + 1 }}</span></td>
+                                <td class="cell-name">
+                                    <a href="{{ route('admin.contents.show', $contentItem->id) }}" style="color:inherit; text-decoration:none;">
+                                        {{ $contentItem->title ?? '-' }}
+                                    </a>
+                                </td>
+                                <td style="text-align:right; font-weight:600;">{{ number_format((int) ($contentItem->total_views ?? 0)) }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            @else
+                <p style="color:var(--t-muted, #64748b); font-size:13px; margin:12px 0 0;">No content views recorded yet.</p>
+            @endif
+        </section>
+    </div>
+</main>
 @endsection

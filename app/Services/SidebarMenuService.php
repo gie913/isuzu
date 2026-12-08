@@ -2,11 +2,18 @@
 
 namespace App\Services;
 
-use Illuminate\Support\Facades\DB;
+use App\Repositories\Sql\SqlModuleAccessRepository;
 use Illuminate\Support\Facades\File;
 
 class SidebarMenuService
 {
+    protected SqlModuleAccessRepository $moduleAccessRepository;
+
+    public function __construct(SqlModuleAccessRepository $moduleAccessRepository)
+    {
+        $this->moduleAccessRepository = $moduleAccessRepository;
+    }
+
     /**
      * Generate the sidebarmenu HTML file in storage/app/private.
      * Generates a role-specific file: sidebarmenu_{roleId}.html
@@ -20,47 +27,13 @@ class SidebarMenuService
     {
         // Resolve role ID from user ID if user ID is given or if role ID is empty
         if ($userId && empty($roleId)) {
-            $user = DB::table('m_user')->where('id', $userId)->first();
-            $roleId = $user?->m_role_id;
+            $roleId = $this->moduleAccessRepository->findRoleIdByUserId($userId);
         }
 
-        // Query specified by requirements (filtering by logged-in role_id, is_active=1, is_menubar=1)
-        $rows = [];
-        if (!empty($roleId)) {
-            $rows = DB::select("
-                select m_m.id, m_m.icon, m_m.path, m_m.resource_class, m_m.parent_id, m_m.sort_number, m_m.label
-                from t_module_access tma
-                inner join m_module m_m on tma.m_module_id = m_m.id
-                where tma.m_role_id = ?
-                  and m_m.is_active = 1
-                  and tma.is_active = 1
-                  and m_m.is_menubar = 1
-                order by m_m.sort_number
-            ", [$roleId]);
-
-            // Auto-include parents if child modules are accessible but parent module access entry is missing
-            $existingIds = array_column($rows, 'id');
-            $missingParentIds = [];
-            foreach ($rows as $r) {
-                if (!empty($r->parent_id) && !in_array($r->parent_id, $existingIds)) {
-                    $missingParentIds[] = $r->parent_id;
-                }
-            }
-            $missingParentIds = array_unique($missingParentIds);
-
-            if (!empty($missingParentIds)) {
-                $parentRows = DB::table('m_module')
-                    ->whereIn('id', $missingParentIds)
-                    ->where('is_active', 1)
-                    ->select('id', 'icon', 'path', 'resource_class', 'parent_id', 'sort_number', 'label')
-                    ->get();
-                foreach ($parentRows as $pr) {
-                    $rows[] = $pr;
-                }
-                // Sort by sort_number
-                usort($rows, fn($a, $b) => ($a->sort_number ?? 0) <=> ($b->sort_number ?? 0));
-            }
-        }
+        // Fetch accessible menubar modules via repository
+        $rows = !empty($roleId)
+            ? $this->moduleAccessRepository->findSidebarMenusByRoleId($roleId)
+            : [];
 
         // Organize tree structure
         $parents = [];
@@ -230,6 +203,14 @@ class SidebarMenuService
 
             case 'heroicon-o-arrows-right-left':
                 return '<svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 5h18"/><polyline points="7 23 3 19 7 15"/><path d="M21 19H3"/></svg>';
+
+            case 'heroicon-o-server-stack':
+            case 'server-stack':
+                return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 14.25h13.5m-13.5 0a3 3 0 0 1-3-3m3 3a3 3 0 1 0 0 6h13.5a3 3 0 1 0 0-6m-16.5-3a3 3 0 0 1 3-3h13.5a3 3 0 0 1 3 3m-19.5 0a4.5 4.5 0 0 1 .9-2.7L5.737 5.1a3.375 3.375 0 0 1 2.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 0 1 .9 2.7m0 0a3 3 0 0 1-3 3m0 3h.008v.008h-.008v-.008Zm0-6h.008v.008h-.008v-.008Zm-3 6h.008v.008h-.008v-.008Zm0-6h.008v.008h-.008v-.008Z"/></svg>';
+
+            case 'heroicon-o-squares-plus':
+            case 'squares-plus':
+                return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 16.875h3.375m0 0h3.375m-3.375 0V13.5m0 3.375v3.375M6 10.5h2.25a2.25 2.25 0 0 0 2.25-2.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v2.25A2.25 2.25 0 0 0 6 10.5Zm0 9.75h2.25A2.25 2.25 0 0 0 10.5 18v-2.25a2.25 2.25 0 0 0-2.25-2.25H6a2.25 2.25 0 0 0-2.25 2.25V18A2.25 2.25 0 0 0 6 20.25Zm9.75-9.75H18a2.25 2.25 0 0 0 2.25-2.25V6A2.25 2.25 0 0 0 18 3.75h-2.25A2.25 2.25 0 0 0 13.5 6v2.25a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>';
 
             default:
                 if (str_starts_with($icon, '<svg') && str_ends_with($icon, '</svg>')) {

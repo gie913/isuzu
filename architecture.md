@@ -8,7 +8,7 @@ Copy and paste the prompt below into any AI coding assistant or give it to your 
 You are a senior software architect. Implement the following project architecture pattern based on a robust Laravel Service-Repository and modular Layered Architecture.
 
 ### 1. High-Level Architectural Rules
-- **No queries in Controllers or Services**: All DB interactions, queries, and persistence belong in **Repositories**.
+- **No queries in Controllers or Services (`app/Services/`)**: Never run `DB::*`, `Model::where(...)`, or any database queries inside `app/Http/Controllers/` or `app/Services/`. All DB interactions, queries, joins, and persistence MUST live in **Repositories** (`app/Repositories/`).
 - **No business logic in Controllers or Repositories**: All domain logic, external API calls, orchestration, and business checks belong in **Services**.
 - **Dual Controllers**: Strict separation between **Web Controllers** (returns Blade views, handles session/web auth, breadcrumbs, ACL) and **API Controllers** (stateless, returns standardized JSON response).
 - **Audit & Soft Deletion**: Models and base repositories track UUIDs, `created_by`, `updated_by`, and soft-status `is_active`.
@@ -34,7 +34,8 @@ You are a senior software architect. Implement the following project architectur
   - Built-in permission and access helpers:
     - `getAccess(?string $roleId = null)`: Fetches the `ModuleAccess` permissions object (`can_read`, `can_create`, `can_update`, `can_delete`) for the module and current user's role via `ModuleAccess::findByMRoleIdByMCMSModuleCode(...)`.
     - `can(string $action = 'can_read', ?string $roleId = null)`: Convenient boolean check directly on the service.
-- Concrete service classes (e.g. `[Entity]Service` extends `BaseService`):
+- Concrete service classes (e.g. `[Entity]Service` extends `BaseService`, `SidebarMenuService`):
+  - **Strictly zero database queries** (no `DB::table()`, `DB::select()`, or direct Eloquent queries). Always inject and delegate data access to the appropriate Repository in `app/Repositories/Sql/`.
   - Handle business validation, authorization decisions, status transitions, data transformation.
   - Return standardized response structures, e.g. `['success' => bool, 'data' => mixed, 'message' => string]`.
   - Provide module metadata (`findModuleCode()`, `findModuleName()`).
